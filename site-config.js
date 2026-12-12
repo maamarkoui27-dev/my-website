@@ -3,6 +3,7 @@
 
 window.ECLIPSE_CONFIG = {
   serverName: "𝑬𝑪𝑳𝑰𝑷𝑺𝑬 𝑬𝑪 🌑",
+  siteUrl: "https://eclipse-ec.netlify.app/",
   guildId: "1348700932367454249",
   inviteCode: "Xsfa9tuRNf",
   guildIconUrl: "https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=1024",

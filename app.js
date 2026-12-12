@@ -1,34 +1,34 @@
 (function () {
   const cfg = window.ECLIPSE_CONFIG || {};
   const GAMES = [
-    { name: "Free Fire", emoji: "🔥", cat: "mobile", ch: "#free-fire-chat", col: "#FF5722" },
-    { name: "Blood Strike", emoji: "🩸", cat: "mobile", ch: "#blood-strike-chat", col: "#06B6D4" },
-    { name: "PUBG Mobile", emoji: "🪂", cat: "mobile", ch: "#pubg-mobile-chat", col: "#F59E0B" },
-    { name: "Call of Duty Mobile", emoji: "🎖️", cat: "mobile", ch: "#call-of-duty-mobile-chat", col: "#E5E7EB" },
-    { name: "Brawl Stars", emoji: "⭐", cat: "mobile", ch: "#brawl-stars-chat", col: "#FACC15" },
-    { name: "Stumble Guys", emoji: "👑", cat: "mobile", ch: "#stumble-guys-chat", col: "#EC4899" },
-    { name: "eFootball (PES)", emoji: "🏟️", cat: "mobile", ch: "#efootball-chat", col: "#2563EB" },
-    { name: "Mobile Legends", emoji: "⚡", cat: "mobile", ch: "#mobile-legends-chat", col: "#D4843D" },
-    { name: "Arena Breakout", emoji: "🪖", cat: "mobile", ch: "#arena-breakout-chat", col: "#0EA5E9" },
-    { name: "Car Parking Multiplayer", emoji: "🚘", cat: "mobile", ch: "#car-parking-multiplayer", col: "#94A3B8" },
-    { name: "Valorant", emoji: "🎯", cat: "pc", ch: "#valorant-chat", col: "#F43F5E" },
-    { name: "Minecraft", emoji: "⛏️", cat: "pc", ch: "#minecraft-chat", col: "#22C55E" },
-    { name: "GTA V (RP)", emoji: "🌴", cat: "pc", ch: "#grand-theft-auto-v-chat", col: "#10B981" },
-    { name: "Fortnite", emoji: "🏗️", cat: "pc", ch: "#fortnite-chat", col: "#38BDF8" },
-    { name: "Roblox", emoji: "🧱", cat: "pc", ch: "#roblox-chat", col: "#EF4444" },
-    { name: "Counter-Strike 2", emoji: "💣", cat: "pc", ch: "#counter-strike-2-chat", col: "#FACC15" },
-    { name: "Rocket League", emoji: "🚀", cat: "pc", ch: "#rocket-league-chat", col: "#3B82F6" },
-    { name: "Apex Legends", emoji: "🦊", cat: "pc", ch: "#apex-legends-chat", col: "#DC2626" },
-    { name: "League of Legends", emoji: "🧙", cat: "pc", ch: "#league-of-legends-chat", col: "#C29A45" },
-    { name: "Dota 2", emoji: "🛡️", cat: "pc", ch: "#dota-2-chat", col: "#E11D48" },
-    { name: "Overwatch 2", emoji: "🦾", cat: "pc", ch: "#overwatch-2-chat", col: "#F97316" },
-    { name: "Phasmophobia", emoji: "👻", cat: "pc", ch: "#phasmophobia-chat", col: "#4CADD0" },
-    { name: "R.E.P.O.", emoji: "🤖", cat: "pc", ch: "#repo-chat", col: "#22D3EE" },
-    { name: "Elden Ring", emoji: "💍", cat: "pc", ch: "#elden-ring-chat", col: "#E6D7D7" },
-    { name: "Left 4 Dead 2", emoji: "🧟", cat: "pc", ch: "#left-4-dead-2-chat", col: "#D4843D" },
-    { name: "Forza Horizon", emoji: "🏎️", cat: "pc", ch: "#forza-horizon-chat", col: "#A855F7" },
-    { name: "FIFA / EA FC", emoji: "⚽", cat: "pc", ch: "#fifa-chat", col: "#16A34A" },
-    { name: "Among Us", emoji: "🔪", cat: "pc", ch: "#among-us-chat", col: "#EF4444" },
+    { name: "Free Fire", ar: "فري فاير", slug: "free_fire", emoji: "🔥", cat: "mobile", ch: "#🔥・free-fire-chat", col: "#FF5722" },
+    { name: "Blood Strike", ar: "بلود سترايك", slug: "blood_strike", emoji: "🩸", cat: "mobile", ch: "#🩸・blood-strike-chat", col: "#06B6D4" },
+    { name: "PUBG Mobile", ar: "ببجي موبايل", slug: "pubg_mobile", emoji: "🪂", cat: "mobile", ch: "#🪂・pubg-mobile-chat", col: "#F59E0B" },
+    { name: "Call of Duty Mobile", ar: "كول أوف ديوتي موبايل", slug: "cod_mobile", emoji: "🎖️", cat: "mobile", ch: "#🎖️・call-of-duty-mobile-chat", col: "#E5E7EB" },
+    { name: "Brawl Stars", ar: "براول ستارز", slug: "brawl_stars", emoji: "⭐", cat: "mobile", ch: "#⭐・brawl-stars-chat", col: "#FACC15" },
+    { name: "Stumble Guys", ar: "ستمبل غايز", slug: "stumble_guys", emoji: "👑", cat: "mobile", ch: "#👑・stumble-guys-chat", col: "#EC4899" },
+    { name: "eFootball (PES)", ar: "إي فوتبول بيس", slug: "efootball", emoji: "🏟️", cat: "mobile", ch: "#🏟️・efootball-chat", col: "#2563EB" },
+    { name: "Mobile Legends", ar: "موبايل ليجندز", slug: "mobile_legends", emoji: "⚡", cat: "mobile", ch: "#⚡・mobile-legends-chat", col: "#D4843D" },
+    { name: "Arena Breakout", ar: "أرينا بريك أوت", slug: "arena_breakout", emoji: "🪖", cat: "mobile", ch: "#🪖・arena-breakout-chat", col: "#0EA5E9" },
+    { name: "Car Parking Multiplayer", ar: "كار باركينغ", slug: "car_parking", emoji: "🚘", cat: "mobile", ch: "#🚘・car-parking-multiplayer", col: "#94A3B8" },
+    { name: "Valorant", ar: "فالورانت", slug: "valorant", emoji: "🎯", cat: "pc", ch: "#🎯・valorant-chat", col: "#F43F5E" },
+    { name: "Minecraft", ar: "ماينكرافت", slug: "minecraft", emoji: "⛏️", cat: "pc", ch: "#⛏️・minecraft-chat", col: "#22C55E" },
+    { name: "GTA V (RP)", ar: "قراند 5", slug: "gta_v", emoji: "🌴", cat: "pc", ch: "#🌴・grand-theft-auto-v-chat", col: "#10B981" },
+    { name: "Fortnite", ar: "فورتنايت", slug: "fortnite", emoji: "🏗️", cat: "pc", ch: "#🏗️・fortnite-chat", col: "#38BDF8" },
+    { name: "Roblox", ar: "روبلوكس", slug: "roblox", emoji: "🧱", cat: "pc", ch: "#🧱・roblox-chat", col: "#EF4444" },
+    { name: "Counter-Strike 2", ar: "كاونتر سترايك 2", slug: "cs2", emoji: "💣", cat: "pc", ch: "#💣・counter-strike-2-chat", col: "#FACC15" },
+    { name: "Rocket League", ar: "روكيت ليغ", slug: "rocket_league", emoji: "🚀", cat: "pc", ch: "#🚀・rocket-league-chat", col: "#3B82F6" },
+    { name: "Apex Legends", ar: "أبيكس ليجندز", slug: "apex_legends", emoji: "🦅", cat: "pc", ch: "#🦅・apex-legends-chat", col: "#DC2626" },
+    { name: "League of Legends", ar: "ليغ أوف ليجندز", slug: "league_of_legends", emoji: "🧙", cat: "pc", ch: "#🧙・league-of-legends-chat", col: "#C29A45" },
+    { name: "Dota 2", ar: "دوتا 2", slug: "dota2", emoji: "🛡️", cat: "pc", ch: "#🛡️・dota-2-chat", col: "#E11D48" },
+    { name: "Overwatch 2", ar: "أوفرواتش 2", slug: "overwatch2", emoji: "🦾", cat: "pc", ch: "#🦾・overwatch-2-chat", col: "#F97316" },
+    { name: "Phasmophobia", ar: "فازمو فوبيا", slug: "phasmophobia", emoji: "👻", cat: "pc", ch: "#👻・phasmophobia-chat", col: "#4CADD0" },
+    { name: "R.E.P.O.", ar: "ريبو", slug: "repo", emoji: "🤖", cat: "pc", ch: "#🤖・repo-chat", col: "#22D3EE" },
+    { name: "Elden Ring", ar: "إلدن رينغ", slug: "elden_ring", emoji: "💍", cat: "pc", ch: "#💍・elden-ring-chat", col: "#E6D7D7" },
+    { name: "Left 4 Dead 2", ar: "ليفت فور ديد 2", slug: "l4d2", emoji: "🧟", cat: "pc", ch: "#🧟・left-4-dead-2-chat", col: "#D4843D" },
+    { name: "Forza Horizon", ar: "فورزا هورايزن", slug: "forza_horizon", emoji: "🏎️", cat: "pc", ch: "#🏎️・forza-horizon-chat", col: "#A855F7" },
+    { name: "FIFA / EA FC", ar: "فيفا", slug: "fifa", emoji: "⚽", cat: "pc", ch: "#⚽・fifa-chat", col: "#16A34A" },
+    { name: "Among Us", ar: "أمونغ أس", slug: "among_us", emoji: "🔪", cat: "pc", ch: "#🔪・among-us-chat", col: "#EF4444" },
   ];
 
   const RANKS = [
@@ -94,15 +94,22 @@
     },
     {
       qAr: "كيف أفتح تذكرة مساعدة أو بلاغ أو طلب شراكة؟",
-      aAr: "توجه إلى قناة التذاكر العامة #open-ticket واختر القسم المناسب من القائمة (دعم عام، بلاغ، التماس، تقديم، أو شراكة) وستُفتح لك تذكرة خاصة.",
+      aAr: "توجه إلى قناة التذاكر العامة #eclipse-tickets واختر القسم المناسب من القائمة (دعم عام، بلاغ، التماس، تقديم، أو شراكة) وستُفتح لك تذكرة خاصة.",
       qEn: "How do I open a Support Ticket or Partnership request?",
-      aEn: "Go to #open-ticket and choose a category from the dropdown menu to open a private ticket with our team."
+      aEn: "Go to #eclipse-tickets and choose a category from the dropdown menu to open a private ticket with our team."
     }
   ];
 
   const I18N = {
     ar: {
+      pageTitle: "ECLIPSE EC 🌑 — مجتمع الألعاب والسهرات",
+      pageDesc: "الموقع الرسمي لمجتمع ECLIPSE EC — ديسكورد، 28 لعبة، رتب تفاعل مجانية، سجل Steam، بطولات، وأداة طلب السكواد.",
       brandSub: "مجتمع السهرات والألعاب",
+      navAria: "التنقل الرئيسي",
+      navLogoAlt: "شعار إكليبس",
+      menuAria: "فتح القائمة",
+      heroBgAlt: "خلفية إكليبس الليلية",
+      backTopAria: "العودة للأعلى",
       navSocials: "مواقعنا",
       navFeatures: "المميزات",
       navLevels: "الرتب",
@@ -110,8 +117,20 @@
       navTools: "أدوات السكواد",
       navFaq: "الأسئلة",
       navJoinBtn: "دخول الديسكورد",
-      ambientOff: "أجواء هادئة",
-      ambientOn: "قيد التشغيل",
+      quranNavOff: "تلاوات قرآنية",
+      quranNavOn: "إيقاف التلاوة",
+      quranNavTitle: "تلاوات قرآنية هادئة",
+      quranAriaCard: "مشغل التلاوات القرآنية",
+      quranAriaPlay: "تشغيل أو إيقاف",
+      quranAriaSeek: "التقدم في التلاوة",
+      quranAriaMute: "كتم الصوت",
+      quranAriaVol: "مستوى الصوت",
+      quranTitle: "تلاوات قرآنية هادئة",
+      quranReady: "اضغط للاستماع",
+      quranPlaying: "يُتلى الآن",
+      quranPlayErr: "⚠️ تعذّر تشغيل التلاوة تلقائياً، اضغط مرة أخرى",
+      reciter1: "الشيخ بندر بليلة • التائبون العابدون",
+      reciter2: "الشيخ ناصر القطامي • تلاوة خاشعة",
       heroSubtitle: "عالمك الليلي الهادئ للعب والسهرات وتكوين الفرق — 28 لعبة متخصصة، رتب تفاعل مجانية، سجل حسابات اللاعبين، وبطولات أسبوعية في مكان واحد.",
       ctaJoin: "انضم للسيرفر الآن",
       ctaCopy: "نسخ رابط الدعوة",
@@ -121,6 +140,10 @@
       socialsTag: "مواقع السيرفر الرسمية",
       socialsTitle: "تواصل معنا في كل المنصات",
       socialsDesc: "تابع آخر اللقطات والبطولات والسهرات اليومية عبر الحسابات الرسمية للمجتمع",
+      socialDiscordTitle: "ديسكورد الرسمي",
+      socialIgTitle: "إنستغرام",
+      socialTtTitle: "تيك توك",
+      socialYtTitle: "يوتيوب",
       pillDiscord: "المجتمع الرئيسي على مدار الساعة",
       pillIg: "يوميات وأقوى اللقطات",
       pillTt: "مقاطع يومية ومونتاج",
@@ -133,8 +156,8 @@
       f1Desc: "احفظ نبذتك ورابط حسابك على Steam أو Riot وألعاب الموبايل عبر أمر /setbio وتعرّف على لاعبين يشاركونك نفس الاهتمامات.",
       f2Title: "بحث عن فريق وأزرار فورية",
       f2Desc: "داخل كل غرفة لعبة تجد أزراراً مباشرة لأخذ الرتبة، معرفة المتواجدين في الصوت، وإرسال دعوة فورية لطلب السكواد.",
-      f3Title: "غرف صوتية متخصصة وموسيقى",
-      f3Desc: "غرف سهرة هادئة، غرف كاميرا مخصصة، وغرف خاصة يديرها بوت فويس مخصص مع بوتات أغاني متعددة للاستمتاع باللعب.",
+      f3Title: "غرف صوتية هادئة وتلاوات بالموقع",
+      f3Desc: "غرف سهرة هادئة، غرف كاميرا مخصصة، وغرف خاصة يديرها بوت فويس مخصص لتجربة صوتية مريحة.",
       f4Title: "رتب تفاعل مجانية وبطولات",
       f4Desc: "ارتقِ بمستواك مجاناً لتحصل على رتب التفاعل والقدامى تلقائياً، وشارك في البطولات الأسبوعية وسهرات الألعاب الجماعية.",
       f5Title: "أمان متواصل ونظام تذاكر منظم",
@@ -157,6 +180,10 @@
       lblGame: "اللعبة",
       lblNeed: "العدد المطلوب",
       lblMode: "نمط اللعب",
+      optFullSquad: "سكواد كامل",
+      optRanked: "تحدي وتصنيف",
+      optChill: "لعب ممتع وهادئ",
+      optCustom: "غرفة مخصصة",
       copyLfgBtn: "📋 نسخ رسالة السكواد",
       cmdsBoxTitle: "⚡ دليل الأوامر السريعة (اضغط للنسخ)",
       faqTag: "الأسئلة الشائعة",
@@ -164,14 +191,26 @@
       finalTitle: "مكانك محجوز تحت ضوء الخسوف 🌑",
       finalDesc: "ادخل للسيرفر الآن، اختر ألعابك المفضلة، أضف حسابك وشاركنا السهرة!",
       footerCopy: "— جميع الحقوق محفوظة لمجتمع Eclipse",
+      footDiscord: "ديسكورد",
+      footIg: "إنستغرام",
+      footTt: "تيك توك",
+      footYt: "يوتيوب",
+      noGamesMsg: "🔍 لا توجد لعبة مطابقة لبحثك، جرّب اسماً آخر.",
       copiedMsg: "✅ تم نسخ رابط الدعوة: " + (cfg.socials?.discord?.handle || "discord.gg/Xsfa9tuRNf"),
       copiedLfg: "✅ تم نسخ رسالة السكواد بنجاح! الصقها في السيرفر 🔥",
       copiedCmd: "✅ تم نسخ الأمر: ",
       ytSoonToast: "🎥 أضف رابط اليوتيوب داخل ملف site-config.js لتفعيله مباشرة!",
-      searchPh: "ابحث عن لعبة... (مثال: Valorant, Free Fire, Among Us)",
+      searchPh: "ابحث عن لعبة... (مثال: Valorant, ببجي, فري فاير)",
     },
     en: {
+      pageTitle: "ECLIPSE EC 🌑 — Gaming & Night Chill Community",
+      pageDesc: "Official website of ECLIPSE EC — Discord, 28 game arenas, free XP roles, Steam directory, tournaments & squad builder.",
       brandSub: "Gaming & Night Chill Hub",
+      navAria: "Main Navigation",
+      navLogoAlt: "ECLIPSE EC Logo",
+      menuAria: "Open Navigation Menu",
+      heroBgAlt: "ECLIPSE Night Sky Backdrop",
+      backTopAria: "Back to Top",
       navSocials: "Socials",
       navFeatures: "Features",
       navLevels: "Ranks",
@@ -179,8 +218,20 @@
       navTools: "Squad Tools",
       navFaq: "FAQ",
       navJoinBtn: "Join Discord",
-      ambientOff: "Chill Audio",
-      ambientOn: "Playing",
+      quranNavOff: "Quran Audio",
+      quranNavOn: "Playing Quran",
+      quranNavTitle: "Peaceful Quran Recitations",
+      quranAriaCard: "Quran Recitations Player",
+      quranAriaPlay: "Play or Pause",
+      quranAriaSeek: "Seek Recitation",
+      quranAriaMute: "Mute Audio",
+      quranAriaVol: "Audio Volume",
+      quranTitle: "Peaceful Quran Recitations",
+      quranReady: "Ready to Play",
+      quranPlaying: "Playing",
+      quranPlayErr: "⚠️ Tap Play again to start the Quran recitation",
+      reciter1: "Sheikh Bandar Balilah • At-Ta'ibun",
+      reciter2: "Sheikh Nasser Al-Qatami • Humble Recitation",
       heroSubtitle: "Your late-night sanctuary for chill vibes, squads, and gaming — 28 dedicated arenas, free XP roles, Steam profiles, and weekly tournaments.",
       ctaJoin: "Join Discord Server",
       ctaCopy: "Copy Invite Link",
@@ -190,6 +241,10 @@
       socialsTag: "OFFICIAL LINKS",
       socialsTitle: "Connect Across All Platforms",
       socialsDesc: "Catch our latest highlights, tournaments, and community moments across ECLIPSE EC socials",
+      socialDiscordTitle: "Official Discord",
+      socialIgTitle: "Instagram",
+      socialTtTitle: "TikTok",
+      socialYtTitle: "YouTube",
       pillDiscord: "Main Community • 24/7",
       pillIg: "Stories & Highlights",
       pillTt: "Daily Clips & Edits",
@@ -202,12 +257,12 @@
       f1Desc: "Share your Bio, Steam profile, Riot ID & mobile IDs via /setbio and browse squadmates inside #player-profiles.",
       f2Title: "Instant Squad & Role Buttons",
       f2Desc: "Every game chat has one-click buttons to grab roles, check who's in voice, or send an instant /lfg invite.",
-      f3Title: "Chill Voice, Cam & Music Lounges",
+      f3Title: "Chill Voice, Cam & Dedicated Lounges",
       f3Desc: "Night lounges, Cam Only, automated Moving room, plus custom temporary voice rooms powered by a dedicated voice bot.",
       f4Title: "Free Level Roles & Tournaments",
       f4Desc: "Unlock Active, Community, ECLIPSE, ELITE & OG roles automatically, plus weekly challenges & Among Us nights.",
       f5Title: "24/7 Protection & Organized Tickets",
-      f5Desc: "Always-on moderation protection and fast multi-category support tickets inside #open-ticket.",
+      f5Desc: "Always-on moderation protection and fast multi-category support tickets inside #eclipse-tickets.",
       f6Title: "Global & Arabic Chill Community",
       f6Desc: "Dedicated Arabic, English & Global lounges, Cinema Club watch parties, and daily discussion prompts.",
       lvlTag: "FREE XP ROADMAP",
@@ -226,6 +281,10 @@
       lblGame: "Game",
       lblNeed: "Players Needed",
       lblMode: "Game Mode",
+      optFullSquad: "Full Squad",
+      optRanked: "Ranked Competitive",
+      optChill: "Chill / Casual",
+      optCustom: "Custom Room",
       copyLfgBtn: "📋 Copy Squad Invite",
       cmdsBoxTitle: "⚡ Quick Commands Cheatsheet (Click to Copy)",
       faqTag: "FAQ & CHARTER",
@@ -233,6 +292,11 @@
       finalTitle: "Your Seat Under the Eclipse Awaits 🌑",
       finalDesc: "Hop into Discord now, pick your roles, drop your Steam bio, and squad up!",
       footerCopy: "— Eclipse Community EC",
+      footDiscord: "Discord",
+      footIg: "Instagram",
+      footTt: "TikTok",
+      footYt: "YouTube",
+      noGamesMsg: "🔍 No matching game found. Try another keyword.",
       copiedMsg: "✅ Copied Discord invite: " + (cfg.socials?.discord?.handle || "discord.gg/Xsfa9tuRNf"),
       copiedLfg: "✅ Copied squad message! Paste it in #find-your-team 🔥",
       copiedCmd: "✅ Copied command: ",
@@ -348,11 +412,22 @@
     const query = (document.getElementById("gameSearch").value || "").trim().toLowerCase();
     const list = GAMES.filter(g => {
       const matchCat = currentFilter === "all" || g.cat === currentFilter;
-      const matchText = !query || g.name.toLowerCase().includes(query) || g.ch.includes(query);
+      const matchText = !query
+        || g.name.toLowerCase().includes(query)
+        || (g.ar && g.ar.toLowerCase().includes(query))
+        || g.ch.toLowerCase().includes(query);
       return matchCat && matchText;
     });
 
     grid.innerHTML = "";
+    if (!list.length) {
+      const empty = document.createElement("div");
+      empty.className = "games-empty";
+      empty.textContent = I18N[lang].noGamesMsg;
+      grid.appendChild(empty);
+      return;
+    }
+
     list.forEach(g => {
       const card = document.createElement("div");
       card.className = "game-card";
@@ -361,12 +436,17 @@
         ? (g.cat === "mobile" ? "موبايل" : "كمبيوتر")
         : (g.cat === "mobile" ? "MOBILE" : "PC / CROSSPLAY");
       card.innerHTML = `
-        <div class="game-top">
-          <span class="game-emoji">${g.emoji}</span>
-          <span class="game-plat">${platLabel}</span>
+        <div class="game-banner-wrap">
+          <img src="assets/games/${g.slug}.jpg" alt="${g.name}" class="game-banner-img" loading="lazy" />
         </div>
-        <div class="game-name">${g.name}</div>
-        <div class="game-chan">${g.ch}</div>
+        <div class="game-card-body">
+          <div class="game-top">
+            <span class="game-emoji">${g.emoji}</span>
+            <span class="game-plat">${platLabel}</span>
+          </div>
+          <div class="game-name">${g.name}${lang === "ar" && g.ar ? ` <span class="game-ar-sub">• ${g.ar}</span>` : ""}</div>
+          <div class="game-chan">${g.ch}</div>
+        </div>
       `;
       grid.appendChild(card);
     });
@@ -374,26 +454,31 @@
 
   function initSquadBuilder() {
     const sel = document.getElementById("lfgGameSelect");
-    GAMES.forEach(g => {
-      const opt = document.createElement("option");
-      opt.value = g.name;
-      opt.textContent = `${g.emoji} ${g.name}`;
-      sel.appendChild(opt);
-    });
-    sel.value = "Valorant";
+    function renderGameSelectOptions() {
+      const prev = sel.value || "Valorant";
+      sel.innerHTML = "";
+      GAMES.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g.name;
+        opt.textContent = lang === "ar" && g.ar ? `${g.emoji} ${g.name} (${g.ar})` : `${g.emoji} ${g.name}`;
+        sel.appendChild(opt);
+      });
+      sel.value = prev;
+    }
+    renderGameSelectOptions();
 
     function updatePreview() {
       const game = sel.value;
       const gObj = GAMES.find(x => x.name === game) || GAMES[0];
       const needSel = document.getElementById("lfgNeedSelect");
       const modeSel = document.getElementById("lfgModeSelect");
-      const needVal = needSel.value === "Full Squad" && lang === "ar" ? "سكواد كامل" : needSel.value;
-      const modeMapEn = {
-        "تحدي وتصنيف": "Ranked Competitive",
-        "لعب ممتع وهادئ": "Chill / Casual",
-        "غرفة مخصصة": "Custom Room"
+      const needVal = needSel.value === "Full Squad" ? I18N[lang].optFullSquad : needSel.value;
+      const modeKeyMap = {
+        ranked: "optRanked",
+        chill: "optChill",
+        custom: "optCustom",
       };
-      const modeVal = lang === "ar" ? modeSel.value : (modeMapEn[modeSel.value] || modeSel.value);
+      const modeVal = I18N[lang][modeKeyMap[modeSel.value] || "optRanked"];
 
       const txt = lang === "ar"
         ? `🔥 مطلوب سكواد: ${gObj.emoji} ${game}\n👥 العدد المطلوب: ${needVal}\n🎮 النمط: ${modeVal}\n🔊 الغرفة الصوتية: فويس ${game} (في ${gObj.ch})`
@@ -410,6 +495,7 @@
       await safeCopy(txt);
       showToast(I18N[lang].copiedLfg);
     });
+    window.__renderGameSelectOptions = renderGameSelectOptions;
     window.__updateLfgPreview = updatePreview;
     updatePreview();
   }
@@ -464,8 +550,30 @@
     const dict = I18N[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = dict.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", dict.pageDesc);
     document.getElementById("langBtn").textContent = lang === "ar" ? "EN" : "AR";
     document.getElementById("gameSearch").placeholder = dict.searchPh;
+
+    const attrSet = [
+      ["mainNav", "aria-label", dict.navAria],
+      ["navAvatar", "alt", dict.navLogoAlt],
+      ["menuToggleBtn", "aria-label", dict.menuAria],
+      ["quranNavBtn", "title", dict.quranNavTitle],
+      ["quranNavBtn", "aria-label", dict.quranNavTitle],
+      ["quranCard", "aria-label", dict.quranAriaCard],
+      ["quranPlayBtn", "aria-label", dict.quranAriaPlay],
+      ["quranSeek", "aria-label", dict.quranAriaSeek],
+      ["quranMuteBtn", "aria-label", dict.quranAriaMute],
+      ["quranVol", "aria-label", dict.quranAriaVol],
+      ["backTop", "aria-label", dict.backTopAria],
+    ];
+    attrSet.forEach(([id, attr, val]) => {
+      const el = document.getElementById(id);
+      if (el && val) el.setAttribute(attr, val);
+    });
+    document.querySelectorAll(".hero-gif, .cta-bg-gif").forEach(img => img.setAttribute("alt", dict.heroBgAlt));
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const k = el.getAttribute("data-i18n");
@@ -476,7 +584,9 @@
     renderGames();
     renderCommands();
     renderFaq();
+    if (window.__renderGameSelectOptions) window.__renderGameSelectOptions();
     if (window.__updateLfgPreview) window.__updateLfgPreview();
+    if (window.__syncQuranLang) window.__syncQuranLang();
   }
 
   async function fetchDiscordCounts() {
@@ -491,50 +601,132 @@
     } catch (_) {}
   }
 
-  let audioCtx = null;
-  let isPlaying = false;
-  let padNodes = [];
+  function updateReciterDisplay() {
+    const t = QURAN_TRACKS[currentTrackIdx] || QURAN_TRACKS[0];
+    const nowEl = document.getElementById("quranNowPlaying");
+    if (nowEl) nowEl.textContent = lang === "ar" ? t.ar : t.en;
+  }
 
-  function toggleAmbient() {
-    const btn = document.getElementById("ambientBtn");
-    const lbl = document.getElementById("ambientLabel");
-    if (!isPlaying) {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume();
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  }
 
-        const master = audioCtx.createGain();
-        master.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        master.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 1.4);
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.value = 420;
-        filter.connect(master);
-        master.connect(audioCtx.destination);
-
-        [146.83, 220.0, 261.63, 329.63].forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          osc.type = i % 2 === 0 ? "sine" : "triangle";
-          osc.frequency.value = freq;
-          osc.detune.value = (i - 1.5) * 4;
-          osc.connect(filter);
-          osc.start();
-          padNodes.push({ osc, master });
-        });
-
-        isPlaying = true;
-        btn.classList.add("playing");
-        lbl.textContent = I18N[lang].ambientOn;
-      } catch (_) {}
-    } else {
-      padNodes.forEach(({ osc }) => { try { osc.stop(); } catch (_) {} });
-      padNodes = [];
-      isPlaying = false;
-      btn.classList.remove("playing");
-      lbl.textContent = I18N[lang].ambientOff;
+  const QURAN_TRACKS = [
+    {
+      src: "assets/audio/bandar-balilah.mp3",
+      ar: "الشيخ بندر بليلة — التائبون العابدون الحامدون",
+      en: "Sheikh Bandar Balilah — At-Ta'ibun Recitation"
+    },
+    {
+      src: "assets/audio/nasser-alqatami.mp3",
+      ar: "الشيخ ناصر القطامي — تلاوة هادئة وخاشعة",
+      en: "Sheikh Nasser Al-Qatami — Peaceful Recitation"
     }
+  ];
+
+  let currentTrackIdx = 0;
+
+  function initQuranPlayer() {
+    const audio = document.getElementById("quranAudio");
+    const navBtn = document.getElementById("quranNavBtn");
+    const navLbl = document.getElementById("quranNavLabel");
+    const playBtn = document.getElementById("quranPlayBtn");
+    const statusPill = document.getElementById("quranStatusPill");
+    const seek = document.getElementById("quranSeek");
+    const curEl = document.getElementById("quranTimeCur");
+    const durEl = document.getElementById("quranTimeDur");
+    const muteBtn = document.getElementById("quranMuteBtn");
+    const vol = document.getElementById("quranVol");
+    const reciterBtns = document.querySelectorAll(".quran-reciter-pill");
+
+    if (!audio) return;
+    audio.volume = parseFloat(vol.value || "0.75");
+
+    function loadTrack(idx, autoPlay = false) {
+      currentTrackIdx = idx;
+      audio.src = QURAN_TRACKS[idx].src;
+      reciterBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.track) === idx));
+      updateReciterDisplay();
+      seek.value = "0";
+      curEl.textContent = "0:00";
+      if (autoPlay) {
+        audio.play().catch(() => showToast(I18N[lang].quranPlayErr));
+      }
+    }
+
+    function syncPlayUI(playing) {
+      playBtn.textContent = playing ? "⏸" : "▶";
+      navBtn.classList.toggle("playing", playing);
+      navLbl.textContent = playing ? I18N[lang].quranNavOn : I18N[lang].quranNavOff;
+      statusPill.textContent = playing ? I18N[lang].quranPlaying : I18N[lang].quranReady;
+      statusPill.classList.toggle("live", playing);
+    }
+
+    function togglePlay() {
+      if (!audio.src) loadTrack(currentTrackIdx, false);
+      if (audio.paused) {
+        audio.play().catch(() => showToast(I18N[lang].quranPlayErr));
+      } else {
+        audio.pause();
+      }
+    }
+
+    reciterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.track || 0);
+        if (idx === currentTrackIdx && !audio.paused) {
+          audio.pause();
+        } else {
+          loadTrack(idx, true);
+        }
+      });
+    });
+
+    playBtn.addEventListener("click", togglePlay);
+    navBtn.addEventListener("click", togglePlay);
+
+    audio.addEventListener("play", () => syncPlayUI(true));
+    audio.addEventListener("pause", () => syncPlayUI(false));
+    audio.addEventListener("loadedmetadata", () => {
+      durEl.textContent = formatTime(audio.duration);
+    });
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        seek.value = String((audio.currentTime / audio.duration) * 100);
+        curEl.textContent = formatTime(audio.currentTime);
+        durEl.textContent = formatTime(audio.duration);
+      }
+    });
+    audio.addEventListener("ended", () => {
+      const nextIdx = (currentTrackIdx + 1) % QURAN_TRACKS.length;
+      loadTrack(nextIdx, true);
+    });
+
+    seek.addEventListener("input", () => {
+      if (audio.duration) {
+        audio.currentTime = (parseFloat(seek.value) / 100) * audio.duration;
+      }
+    });
+
+    vol.addEventListener("input", () => {
+      audio.volume = parseFloat(vol.value);
+      audio.muted = audio.volume === 0;
+      muteBtn.textContent = audio.muted ? "🔇" : "🔊";
+    });
+
+    muteBtn.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? "🔇" : "🔊";
+    });
+
+    loadTrack(0, false);
+    window.__syncQuranLang = () => {
+      updateReciterDisplay();
+      syncPlayUI(!audio.paused);
+    };
   }
 
   function initStars() {
@@ -575,6 +767,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     wireSocialLinks();
     initSquadBuilder();
+    initQuranPlayer();
     applyLang();
     fetchDiscordCounts();
     initStars();
@@ -583,8 +776,6 @@
       lang = lang === "ar" ? "en" : "ar";
       applyLang();
     });
-
-    document.getElementById("ambientBtn").addEventListener("click", toggleAmbient);
 
     document.getElementById("copyInviteBtn").addEventListener("click", async () => {
       const url = cfg.socials?.discord?.url || "https://discord.gg/Xsfa9tuRNf";
