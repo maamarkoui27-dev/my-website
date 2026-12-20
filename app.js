@@ -68,6 +68,7 @@
     { cmd: "/lfg", ar: "إرسال دعوة سكواد ومنشن لاعبي اللعبة مع زر دخول الصوت", en: "Send a squad invite & game role ping with voice button" },
     { cmd: "/setbio", ar: "حفظ نبذتك وربط حساب Steam ومعرفات ألعابك", en: "Save your Bio, Steam profile, Riot & mobile IDs" },
     { cmd: "/profile", ar: "عرض حسابات Steam ومعرفات اللعب لأي عضو", en: "View any member's Steam & game IDs" },
+    { cmd: "/poll", ar: "إنشاء تصويت تفاعلي بأزرار ونسب مئوية مباشرة", en: "Launch an interactive button poll with live percentages" },
     { cmd: "/rank", ar: "عرض مستواك الحالي ونقاط التفاعل في قناة الأوامر", en: "Check your current level & XP inside bot commands" },
     { cmd: "/topic", ar: "اقتراح موضوع نقاش جديد لإحياء المحادثة", en: "Drop a fresh conversation topic in chat" },
     { cmd: "/help", ar: "فتح مركز مساعدة الأوامر التفاعلي", en: "Open the interactive bot command center" },
@@ -136,13 +137,30 @@
       ctaCopy: "نسخ رابط الدعوة",
       statGames: "لعبة متخصصة",
       statChannels: "قناة وغرفة صوتية",
+      statBoosts: "14 بوست للسيرفر",
       statProtect: "حماية ودعم فني",
-      socialsTag: "مواقع السيرفر الرسمية",
+      socialsTag: "حسابات الأونر والسيرفر",
       socialsTitle: "تواصل معنا في كل المنصات",
-      socialsDesc: "تابع آخر اللقطات والبطولات والسهرات اليومية عبر الحسابات الرسمية للمجتمع",
+      socialsDesc: "ابدأ بمتابعة حسابات الأونر الشخصية للّـايفات اليومية، ثم الحسابات الرسمية لمجتمع ECLIPSE EC",
+      heroStreamLabel: "📡 لايفات الأونر:",
+      personalSocialsLabel: "👑 حسابات الأونر واللايفات • steex.b1",
+      serverSocialsLabel: "🌐 حسابات السيرفر الرسمية • ECLIPSE EC",
+      personalKickTitle: "كيك الأونر (Kick Live)",
+      personalTtTitle: "تيك توك الأونر (اللايفات)",
+      personalIgTitle: "إنستغرام الأونر",
+      pillPersonalKick: "🟢 بثوث مباشرة بجودة عالية",
+      pillPersonalTt: "🔴 الحساب الشخصي للبث المباشر",
+      pillPersonalIg: "👑 الحساب الشخصي • steex.b1",
+      spotlightBadge: "🟢 Kick & TikTok Hub",
+      spotlightTitle: "شاهد بثوث steex.b1 مباشرة من الموقع",
+      spotlightDesc: "افتح مشغّل Kick المدمج بدون مغادرة الصفحة، أو انسخ جميع روابط البث لمشاركتها مع أصدقائك.",
+      openKickPlayerBtn: "▶ تشغيل بث Kick هنا",
+      closeKickPlayerBtn: "✕ إخفاء مشغّل Kick",
+      copyStreamsBtn: "📋 نسخ روابط البث",
+      copiedStreams: "✅ تم نسخ روابط لايفات steex.b1 (Kick • TikTok • Instagram)!",
       socialDiscordTitle: "ديسكورد الرسمي",
-      socialIgTitle: "إنستغرام",
-      socialTtTitle: "تيك توك",
+      socialIgTitle: "إنستغرام السيرفر",
+      socialTtTitle: "تيك توك السيرفر",
       socialYtTitle: "يوتيوب",
       pillDiscord: "المجتمع الرئيسي على مدار الساعة",
       pillIg: "يوميات وأقوى اللقطات",
@@ -162,8 +180,8 @@
       f4Desc: "ارتقِ بمستواك مجاناً لتحصل على رتب التفاعل والقدامى تلقائياً، وشارك في البطولات الأسبوعية وسهرات الألعاب الجماعية.",
       f5Title: "أمان متواصل ونظام تذاكر منظم",
       f5Desc: "حماية قوية على مدار الساعة ونظام تذاكر خاص وسريع للرد على الاستفسارات والبلاغات وطلبات الشراكة.",
-      f6Title: "مجتمع عربي وعالمي هادئ",
-      f6Desc: "غرف دردشة مخصصة للعربية والإنجليزية والعالمية، نادي سينما للأفلام والأنمي، ومواضيع نقاش متجددة كل يوم.",
+      f6Title: "أنمي ومانهوا وصور ومشاهدة",
+      f6Desc: "قسم مخصص للصور والخلفيات، نقاشات الأنمي والمانهوا، وغرفة Watch Party للمشاهدة الجماعية مع العربية والإنجليزية والفرنسية والدراسة.",
       lvlTag: "مسار الترقية المجاني",
       lvlTitle: "رتب التفاعل والمكانة في السيرفر",
       lvlDesc: "اضغط على أي رتبة لمعرفة شروط الحصول عليها ومزاياها",
@@ -173,6 +191,10 @@
       filterAll: "الكل (28)",
       filterMobile: "ألعاب الموبايل (10)",
       filterPc: "الكمبيوتر والمنصات المشتركة (18)",
+      randomGameBtn: "🎲 واش نلعبو؟",
+      randomPickLabel: "اختيار الليلة العشوائي:",
+      randomUseLfgBtn: "🔥 جهّز طلب سكواد",
+      randomAgainBtn: "🔄 لعبة أخرى",
       toolsTag: "أدوات السكواد والأوامر",
       toolsTitle: "جهّز طلب سكواد أو انسخ أهم أوامر البوت",
       toolsDesc: "انسخ دعوة سكواد منسّقة للصقها مباشرة في السيرفر أو تعرّف على أشهر الأوامر السريعة",
@@ -191,9 +213,12 @@
       finalTitle: "مكانك محجوز تحت ضوء الخسوف 🌑",
       finalDesc: "ادخل للسيرفر الآن، اختر ألعابك المفضلة، أضف حسابك وشاركنا السهرة!",
       footerCopy: "— جميع الحقوق محفوظة لمجتمع Eclipse",
+      footPersonalKick: "Kick steexff",
+      footPersonalTt: "تيك توك steex.b1",
+      footPersonalIg: "إنستغرام steex.b1",
       footDiscord: "ديسكورد",
-      footIg: "إنستغرام",
-      footTt: "تيك توك",
+      footIg: "إنستغرام السيرفر",
+      footTt: "تيك توك السيرفر",
       footYt: "يوتيوب",
       noGamesMsg: "🔍 لا توجد لعبة مطابقة لبحثك، جرّب اسماً آخر.",
       copiedMsg: "✅ تم نسخ رابط الدعوة: " + (cfg.socials?.discord?.handle || "discord.gg/Xsfa9tuRNf"),
@@ -237,13 +262,30 @@
       ctaCopy: "Copy Invite Link",
       statGames: "Dedicated Games",
       statChannels: "Channels & VCs",
+      statBoosts: "14 Server Boosts",
       statProtect: "Security & Support",
-      socialsTag: "OFFICIAL LINKS",
+      socialsTag: "OWNER & SERVER LINKS",
       socialsTitle: "Connect Across All Platforms",
-      socialsDesc: "Catch our latest highlights, tournaments, and community moments across ECLIPSE EC socials",
+      socialsDesc: "Follow the owner's personal accounts first for daily live streams, then official ECLIPSE EC server pages",
+      heroStreamLabel: "📡 Owner Live:",
+      personalSocialsLabel: "👑 Owner & Live Accounts • steex.b1",
+      serverSocialsLabel: "🌐 Official Server Accounts • ECLIPSE EC",
+      personalKickTitle: "Owner Kick (Live)",
+      personalTtTitle: "Owner TikTok (Live Streams)",
+      personalIgTitle: "Owner Instagram",
+      pillPersonalKick: "🟢 High-Quality Live Streams",
+      pillPersonalTt: "🔴 Personal Live Stream Account",
+      pillPersonalIg: "👑 Personal Account • steex.b1",
+      spotlightBadge: "🟢 Kick & TikTok Hub",
+      spotlightTitle: "Watch steex.b1 Live Right Here",
+      spotlightDesc: "Open the embedded Kick player without leaving the page, or copy all stream links to share with friends.",
+      openKickPlayerBtn: "▶ Watch Kick Player Here",
+      closeKickPlayerBtn: "✕ Hide Kick Player",
+      copyStreamsBtn: "📋 Copy Stream Links",
+      copiedStreams: "✅ Copied steex.b1 stream links (Kick • TikTok • Instagram)!",
       socialDiscordTitle: "Official Discord",
-      socialIgTitle: "Instagram",
-      socialTtTitle: "TikTok",
+      socialIgTitle: "Server Instagram",
+      socialTtTitle: "Server TikTok",
       socialYtTitle: "YouTube",
       pillDiscord: "Main Community • 24/7",
       pillIg: "Stories & Highlights",
@@ -263,8 +305,8 @@
       f4Desc: "Unlock Active, Community, ECLIPSE, ELITE & OG roles automatically, plus weekly challenges & Among Us nights.",
       f5Title: "24/7 Protection & Organized Tickets",
       f5Desc: "Always-on moderation protection and fast multi-category support tickets inside #eclipse-tickets.",
-      f6Title: "Global & Arabic Chill Community",
-      f6Desc: "Dedicated Arabic, English & Global lounges, Cinema Club watch parties, and daily discussion prompts.",
+      f6Title: "Anime, Manhwa, Photos & Watch",
+      f6Desc: "Dedicated spaces for Wallpapers, Anime, Manhwa & Watch Party voice nights alongside Arabic, English, French & Study lounges.",
       lvlTag: "FREE XP ROADMAP",
       lvlTitle: "Activity & Prestige Ranks in ECLIPSE",
       lvlDesc: "Click any rank card to see how to unlock it inside the server",
@@ -274,6 +316,10 @@
       filterAll: "All (28)",
       filterMobile: "Mobile Arena (10)",
       filterPc: "PC & Crossplay (18)",
+      randomGameBtn: "🎲 Random Pick",
+      randomPickLabel: "Tonight's Random Pick:",
+      randomUseLfgBtn: "🔥 Build LFG Invite",
+      randomAgainBtn: "🔄 Spin Again",
       toolsTag: "SQUAD TOOLS & COMMANDS",
       toolsTitle: "Build an LFG Invite or Copy Bot Commands",
       toolsDesc: "Copy a ready-made squad request for #find-your-team or check key slash commands",
@@ -292,9 +338,12 @@
       finalTitle: "Your Seat Under the Eclipse Awaits 🌑",
       finalDesc: "Hop into Discord now, pick your roles, drop your Steam bio, and squad up!",
       footerCopy: "— Eclipse Community EC",
+      footPersonalKick: "Kick steexff",
+      footPersonalTt: "steex.b1 TikTok",
+      footPersonalIg: "steex.b1 Instagram",
       footDiscord: "Discord",
-      footIg: "Instagram",
-      footTt: "TikTok",
+      footIg: "Server Instagram",
+      footTt: "Server TikTok",
       footYt: "YouTube",
       noGamesMsg: "🔍 No matching game found. Try another keyword.",
       copiedMsg: "✅ Copied Discord invite: " + (cfg.socials?.discord?.handle || "discord.gg/Xsfa9tuRNf"),
@@ -336,6 +385,68 @@
   }
 
   function wireSocialLinks() {
+    const p = cfg.personalSocials || {};
+    const pKickUrl = p.kick?.url || "https://kick.com/steexff";
+    const pKickEmbed = p.kick?.embedUrl || "https://player.kick.com/steexff";
+    const pTtUrl = p.tiktok?.url || "https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii";
+    const pIgUrl = p.instagram?.url || "https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn";
+
+    ["cardPersonalKick", "footPersonalKick", "heroKickPill"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = pKickUrl;
+    });
+    ["cardPersonalTiktok", "footPersonalTiktok", "heroTiktokPill"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = pTtUrl;
+    });
+    ["cardPersonalInstagram", "footPersonalInstagram", "heroIgPill"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = pIgUrl;
+    });
+    if (p.kick?.handle && document.getElementById("handlePersonalKick")) {
+      document.getElementById("handlePersonalKick").textContent = p.kick.handle;
+    }
+    if (p.tiktok?.handle && document.getElementById("handlePersonalTiktok")) {
+      document.getElementById("handlePersonalTiktok").textContent = p.tiktok.handle;
+    }
+    if (p.instagram?.handle && document.getElementById("handlePersonalInstagram")) {
+      document.getElementById("handlePersonalInstagram").textContent = p.instagram.handle;
+    }
+
+    // Lazy Kick embedded live player toggle
+    const toggleBtn = document.getElementById("toggleKickPlayerBtn");
+    const playerWrap = document.getElementById("kickPlayerWrap");
+    const playerFrame = document.getElementById("kickPlayerFrame");
+    if (toggleBtn && playerWrap && playerFrame) {
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = playerWrap.hidden;
+        if (isHidden) {
+          playerWrap.hidden = false;
+          if (!playerFrame.getAttribute("src")) {
+            playerFrame.setAttribute("src", pKickEmbed);
+          }
+          toggleBtn.textContent = I18N[lang].closeKickPlayerBtn;
+          toggleBtn.dataset.open = "1";
+        } else {
+          playerWrap.hidden = true;
+          playerFrame.removeAttribute("src");
+          toggleBtn.textContent = I18N[lang].openKickPlayerBtn;
+          toggleBtn.dataset.open = "0";
+        }
+      });
+    }
+
+    const copyStreamsBtn = document.getElementById("copyStreamLinksBtn");
+    if (copyStreamsBtn) {
+      copyStreamsBtn.addEventListener("click", async () => {
+        const txt = lang === "ar"
+          ? `🔴 روابط لايفات steex.b1:\n🟢 Kick: ${pKickUrl}\n🔴 TikTok: ${pTtUrl}\n📸 Instagram: ${pIgUrl}\n💬 Discord: ${cfg.socials?.discord?.url || "https://discord.gg/Xsfa9tuRNf"}`
+          : `🔴 steex.b1 Live Links:\n🟢 Kick: ${pKickUrl}\n🔴 TikTok: ${pTtUrl}\n📸 Instagram: ${pIgUrl}\n💬 Discord: ${cfg.socials?.discord?.url || "https://discord.gg/Xsfa9tuRNf"}`;
+        await safeCopy(txt);
+        showToast(I18N[lang].copiedStreams);
+      });
+    }
+
     const s = cfg.socials || {};
     const discUrl = s.discord?.url || "https://discord.gg/Xsfa9tuRNf";
     const igUrl = s.instagram?.url || "#socials";
@@ -533,7 +644,7 @@
     });
   }
 
-  let liveMembers = cfg.fallbackMembers || 290;
+  let liveMembers = cfg.fallbackMembers || 318;
   let liveOnline = cfg.fallbackOnline || 46;
 
   function updateLiveStats(members, online) {
@@ -587,6 +698,10 @@
     if (window.__renderGameSelectOptions) window.__renderGameSelectOptions();
     if (window.__updateLfgPreview) window.__updateLfgPreview();
     if (window.__syncQuranLang) window.__syncQuranLang();
+    const toggleBtn = document.getElementById("toggleKickPlayerBtn");
+    if (toggleBtn) {
+      toggleBtn.textContent = toggleBtn.dataset.open === "1" ? dict.closeKickPlayerBtn : dict.openKickPlayerBtn;
+    }
   }
 
   async function fetchDiscordCounts() {
@@ -809,6 +924,67 @@
     });
 
     document.getElementById("gameSearch").addEventListener("input", renderGames);
+
+    // Random Game Picker ("واش نلعبو؟")
+    const randBtn = document.getElementById("randomGameBtn");
+    const randBox = document.getElementById("randomGameResult");
+    function pickRandomGame() {
+      const pool = GAMES.filter(g => currentFilter === "all" || g.cat === currentFilter);
+      if (!pool.length || !randBox) return;
+      const g = pool[Math.floor(Math.random() * pool.length)];
+      randBox.hidden = false;
+      randBox.innerHTML = `
+        <div class="rg-info">
+          <span class="rg-emoji">${g.emoji}</span>
+          <div>
+            <div class="rg-label">${I18N[lang].randomPickLabel}</div>
+            <div class="rg-name">${g.name}${lang === "ar" && g.ar ? ` • ${g.ar}` : ""}</div>
+            <div class="rg-chan" dir="ltr">${g.ch}</div>
+          </div>
+        </div>
+        <div class="rg-actions">
+          <button type="button" class="btn-kick-primary btn-sm-pill" id="rgUseLfg">${I18N[lang].randomUseLfgBtn}</button>
+          <button type="button" class="btn-hero-secondary btn-sm-pill" id="rgSpinAgain">${I18N[lang].randomAgainBtn}</button>
+        </div>
+      `;
+      document.getElementById("rgSpinAgain").addEventListener("click", pickRandomGame);
+      document.getElementById("rgUseLfg").addEventListener("click", () => {
+        const sel = document.getElementById("lfgGameSelect");
+        if (sel) {
+          sel.value = g.name;
+          if (window.__updateLfgPreview) window.__updateLfgPreview();
+        }
+        document.getElementById("tools")?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+    if (randBtn) randBtn.addEventListener("click", pickRandomGame);
+
+    // Press "/" to focus game search quickly
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+        const gs = document.getElementById("gameSearch");
+        if (gs) {
+          e.preventDefault();
+          gs.focus();
+          gs.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    });
+
+    // Subtle scroll-reveal animation (respects reduced motion)
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const revealEls = document.querySelectorAll(".feature-card, .social-card, .live-spotlight-card, .tool-box, .faq-item");
+      revealEls.forEach(el => el.classList.add("reveal-item"));
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add("revealed");
+            obs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => io.observe(el));
+    }
 
     const backTop = document.getElementById("backTop");
     const prog = document.getElementById("scrollProgress");

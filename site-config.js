@@ -7,8 +7,27 @@ window.ECLIPSE_CONFIG = {
   guildId: "1348700932367454249",
   inviteCode: "Xsfa9tuRNf",
   guildIconUrl: "https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=1024",
-  fallbackMembers: 290,
+  fallbackMembers: 318,
   fallbackOnline: 46,
+  boostTier: 2,
+  boostCount: 14,
+  channelCount: 119,
+  personalSocials: {
+    ownerName: "steex.b1",
+    kick: {
+      url: "https://kick.com/steexff",
+      handle: "kick.com/steexff",
+      embedUrl: "https://player.kick.com/steexff"
+    },
+    tiktok: {
+      url: "https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii",
+      handle: "@steexb1"
+    },
+    instagram: {
+      url: "https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn",
+      handle: "@stee_x"
+    }
+  },
   socials: {
     discord: {
       url: "https://discord.gg/Xsfa9tuRNf",

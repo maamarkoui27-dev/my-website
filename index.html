@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eclipse-ec.netlify.app/" />
   <meta property="og:title" content="ECLIPSE EC 🌑 — مجتمع الألعاب والسهرات" />
-  <meta property="og:description" content="الموقع الرسمي لمجتمع ECLIPSE EC — 28 لعبة، رتب تفاعل مجانية، سجل اللاعبين، بطولات وتلاوات قرآنية هادئة." />
+  <meta property="og:description" content="الموقع الرسمي لمجتمع ECLIPSE EC — لايفات Kick و TikTok (steex.b1)، 28 لعبة، رتب تفاعل مجانية، سجل اللاعبين وتلاوات قرآنية هادئة." />
   <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/web%20server.gif" />
   <link rel="icon" type="image/gif" href="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,7 +79,7 @@
         <div class="hero-glass">
           <div class="live-pill">
             <span class="pulse-dot"></span>
-            <span id="liveStatsText">46+ متصل الآن • 290+ عضو في السيرفر</span>
+            <span id="liveStatsText">46+ متصل الآن • 318+ عضو في السيرفر</span>
           </div>
 
           <div class="hero-emblem-wrap">
@@ -111,14 +111,31 @@
             </button>
           </div>
 
+          <div class="hero-stream-bar" aria-label="حسابات البث المباشر">
+            <span class="stream-bar-label" data-i18n="heroStreamLabel">📡 لايفات الأونر:</span>
+            <a id="heroKickPill" href="https://kick.com/steexff" target="_blank" rel="noopener noreferrer" class="stream-pill stream-pill-kick">
+              <span class="stream-dot kick"></span> Kick • steexff
+            </a>
+            <a id="heroTiktokPill" href="https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii" target="_blank" rel="noopener noreferrer" class="stream-pill stream-pill-tt">
+              <span class="stream-dot tt"></span> TikTok • @steexb1
+            </a>
+            <a id="heroIgPill" href="https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn" target="_blank" rel="noopener noreferrer" class="stream-pill stream-pill-ig">
+              📸 @stee_x
+            </a>
+          </div>
+
           <div class="hero-quick-stats">
             <div class="qstat">
               <strong>28</strong>
               <span data-i18n="statGames">لعبة متخصصة</span>
             </div>
             <div class="qstat">
-              <strong>108+</strong>
+              <strong id="statChannelsVal">119+</strong>
               <span data-i18n="statChannels">قناة وغرفة صوتية</span>
+            </div>
+            <div class="qstat">
+              <strong id="statBoostsVal">LV.2</strong>
+              <span data-i18n="statBoosts">14 بوست للسيرفر</span>
             </div>
             <div class="qstat">
               <strong>24/7</strong>
@@ -169,9 +186,93 @@
     <section id="socials" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-i18n="socialsTag">مواقع السيرفر الرسمية</span>
+          <span class="section-tag" data-i18n="socialsTag">حسابات الأونر والسيرفر</span>
           <h2 data-i18n="socialsTitle">تواصل معنا في كل المنصات</h2>
-          <p data-i18n="socialsDesc">تابع آخر اللقطات والبطولات والسهرات اليومية عبر الحسابات الرسمية للمجتمع</p>
+          <p data-i18n="socialsDesc">ابدأ بمتابعة حسابات الأونر الشخصية للّـايفات اليومية، ثم الحسابات الرسمية لمجتمع ECLIPSE EC</p>
+        </div>
+
+        <div class="socials-group-head">
+          <span class="socials-group-badge owner" data-i18n="personalSocialsLabel">👑 حسابات الأونر واللايفات • steex.b1</span>
+        </div>
+        <div class="socials-grid socials-grid-personal">
+          <a id="cardPersonalKick" href="https://kick.com/steexff" target="_blank" rel="noopener noreferrer" class="social-card social-kick social-featured">
+            <div class="social-icon-box">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="social-svg">
+                <path d="M4 3h5v6.2L14.2 3H20l-6.3 7.5L20.5 21h-5.9L9.4 13.4 9 13.9V21H4V3z"/>
+              </svg>
+            </div>
+            <div class="social-info">
+              <h3 data-i18n="personalKickTitle">كيك الأونر (Kick Live)</h3>
+              <p class="social-handle" id="handlePersonalKick" dir="ltr">kick.com/steexff</p>
+              <span class="social-pill kick-pill" data-i18n="pillPersonalKick">🟢 بثوث مباشرة بجودة عالية</span>
+            </div>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a id="cardPersonalTiktok" href="https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii" target="_blank" rel="noopener noreferrer" class="social-card social-tiktok social-featured">
+            <div class="social-icon-box">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="social-svg">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.057.87.168V9.43a6.33 6.33 0 0 0-.87-.06A6.34 6.34 0 0 0 3.14 15.7 6.34 6.34 0 0 0 9.48 22a6.34 6.34 0 0 0 6.34-6.34V8.81a8.23 8.23 0 0 0 4.77 1.52V6.89c-.34 0-.67-.07-1-.2z"/>
+              </svg>
+            </div>
+            <div class="social-info">
+              <h3 data-i18n="personalTtTitle">تيك توك الأونر (اللايفات)</h3>
+              <p class="social-handle" id="handlePersonalTiktok" dir="ltr">@steexb1</p>
+              <span class="social-pill live-pill" data-i18n="pillPersonalTt">🔴 الحساب الشخصي للبث المباشر</span>
+            </div>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a id="cardPersonalInstagram" href="https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn" target="_blank" rel="noopener noreferrer" class="social-card social-instagram social-featured">
+            <div class="social-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" class="social-svg">
+                <defs>
+                  <linearGradient id="igGradPersonal" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f59e0b" />
+                    <stop offset="45%" stop-color="#ec4899" />
+                    <stop offset="100%" stop-color="#8b5cf6" />
+                  </linearGradient>
+                </defs>
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igGradPersonal)" stroke-width="2.2" />
+                <circle cx="12" cy="12" r="4.3" stroke="url(#igGradPersonal)" stroke-width="2.2" />
+                <circle cx="17.3" cy="6.7" r="1.35" fill="url(#igGradPersonal)" />
+              </svg>
+            </div>
+            <div class="social-info">
+              <h3 data-i18n="personalIgTitle">إنستغرام الأونر</h3>
+              <p class="social-handle" id="handlePersonalInstagram" dir="ltr">@stee_x</p>
+              <span class="social-pill owner-pill" data-i18n="pillPersonalIg">👑 الحساب الشخصي • steex.b1</span>
+            </div>
+            <span class="social-arrow">↗</span>
+          </a>
+        </div>
+
+        <!-- Lazy-Loaded Kick Live Player Spotlight -->
+        <div class="live-spotlight-card" id="liveSpotlight">
+          <div class="live-spotlight-head">
+            <div class="live-spotlight-info">
+              <span class="live-badge-mini" data-i18n="spotlightBadge">🟢 Kick & TikTok Hub</span>
+              <h3 data-i18n="spotlightTitle">شاهد بثوث steex.b1 مباشرة من الموقع</h3>
+              <p data-i18n="spotlightDesc">افتح مشغّل Kick المدمج بدون مغادرة الصفحة، أو انسخ جميع روابط البث لمشاركتها مع أصدقائك.</p>
+            </div>
+            <div class="live-spotlight-actions">
+              <button id="toggleKickPlayerBtn" type="button" class="btn-kick-primary" data-i18n="openKickPlayerBtn">▶ تشغيل بث Kick هنا</button>
+              <button id="copyStreamLinksBtn" type="button" class="btn-hero-secondary btn-sm-pill" data-i18n="copyStreamsBtn">📋 نسخ روابط البث</button>
+            </div>
+          </div>
+          <div id="kickPlayerWrap" class="kick-player-wrap" hidden>
+            <iframe
+              id="kickPlayerFrame"
+              title="Kick Live Stream - steexff"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="socials-group-head server-head">
+          <span class="socials-group-badge" data-i18n="serverSocialsLabel">🌐 حسابات السيرفر الرسمية • ECLIPSE EC</span>
         </div>
 
         <div class="socials-grid">
@@ -285,8 +386,8 @@
 
           <article class="feature-card">
             <div class="feat-icon">🌙</div>
-            <h3 data-i18n="f6Title">مجتمع عربي وعالمي هادئ</h3>
-            <p data-i18n="f6Desc">غرف دردشة مخصصة للعربية والإنجليزية والعالمية، نادي سينما للأفلام والأنمي، ومواضيع نقاش متجددة كل يوم.</p>
+            <h3 data-i18n="f6Title">أنمي ومانهوا وصور ومشاهدة</h3>
+            <p data-i18n="f6Desc">قسم مخصص للصور والخلفيات، نقاشات الأنمي والمانهوا، وغرفة Watch Party للمشاهدة الجماعية مع العربية والإنجليزية والفرنسية والدراسة.</p>
           </article>
         </div>
       </div>
@@ -321,8 +422,13 @@
             <button class="pill-btn" data-filter="mobile" data-i18n="filterMobile">ألعاب الموبايل (10)</button>
             <button class="pill-btn" data-filter="pc" data-i18n="filterPc">الكمبيوتر والمنصات المشتركة (18)</button>
           </div>
-          <input id="gameSearch" type="search" class="game-search" placeholder="ابحث عن لعبة..." />
+          <div class="games-toolbar-actions">
+            <input id="gameSearch" type="search" class="game-search" placeholder="ابحث عن لعبة..." />
+            <button id="randomGameBtn" type="button" class="btn-random-game" data-i18n="randomGameBtn">🎲 واش نلعبو؟</button>
+          </div>
         </div>
+
+        <div id="randomGameResult" class="random-game-box" hidden></div>
 
         <div id="gamesGrid" class="games-grid"></div>
       </div>
@@ -415,9 +521,12 @@
         <span class="muted" data-i18n="footerCopy">— جميع الحقوق محفوظة لمجتمع Eclipse</span>
       </div>
       <div class="footer-links">
+        <a id="footPersonalKick" href="https://kick.com/steexff" target="_blank" rel="noopener noreferrer" data-i18n="footPersonalKick">Kick steexff</a>
+        <a id="footPersonalTiktok" href="https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii" target="_blank" rel="noopener noreferrer" data-i18n="footPersonalTt">تيك توك steex.b1</a>
+        <a id="footPersonalInstagram" href="https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn" target="_blank" rel="noopener noreferrer" data-i18n="footPersonalIg">إنستغرام steex.b1</a>
         <a id="footDiscord" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" data-i18n="footDiscord">ديسكورد</a>
-        <a id="footInstagram" href="https://www.instagram.com/ecl_ipsc?knvt=MWcwejE4ZGtiYnhmOQ==" target="_blank" rel="noopener noreferrer" data-i18n="footIg">إنستغرام</a>
-        <a id="footTiktok" href="https://www.tiktok.com/@eclipsesocietyeclipes?_r=1&_t=ZS-9C8vHIcXYm6" target="_blank" rel="noopener noreferrer" data-i18n="footTt">تيك توك</a>
+        <a id="footInstagram" href="https://www.instagram.com/ecl_ipsc?knvt=MWcwejE4ZGtiYnhmOQ==" target="_blank" rel="noopener noreferrer" data-i18n="footIg">إنستغرام السيرفر</a>
+        <a id="footTiktok" href="https://www.tiktok.com/@eclipsesocietyeclipes?_r=1&_t=ZS-9C8vHIcXYm6" target="_blank" rel="noopener noreferrer" data-i18n="footTt">تيك توك السيرفر</a>
         <a id="footYoutube" href="#socials" data-i18n="footYt">يوتيوب</a>
       </div>
     </div>
