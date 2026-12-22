@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>التجميعات، السيت أب ونصائح المحترفين — ECLIPSE EC 🌑</title>
+  <meta name="description" content="شارك تجميعتك (PC / Laptop / Mobile / Console)، تصفّح تجميعات جاهزة لكل ميزانية، واحسب التوافق مع نصائح FPS والبينغ والأمان." />
+  <meta name="theme-color" content="#8b5cf6" />
+  <link rel="canonical" href="https://eclipse-ec.netlify.app/setups.html" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:title" content="التجميعات ونصائح اللاعبين — ECLIPSE EC 🌑" />
+  <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/hero-poster.jpg" />
+  <link rel="icon" type="image/gif" href="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/hero-bg.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" alt="ECLIPSE EC" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">ECLIPSE EC</span>
+          <span class="brand-sub">التجميعات والنصائح</span>
+        </div>
+      </a>
+
+      <nav class="nav-links page-tabs" aria-label="التنقل بين الصفحات">
+        <a href="index.html" class="page-tab" data-st-i18n="navHome">🏠 الرئيسية</a>
+        <a href="downloads.html" class="page-tab" data-st-i18n="navDl">⬇️ التحميلات</a>
+        <a href="media.html" class="page-tab" data-st-i18n="navMedia">🎬 الميديا</a>
+        <a href="live.html" class="page-tab" data-st-i18n="navLive">🔴 اللايفات</a>
+        <a href="setups.html" class="page-tab active-link" aria-current="page" data-st-i18n="navSetups">🖥️ التجميعات</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-switcher" aria-label="تغيير المظهر">
+          <button type="button" class="theme-dot dot-purple" data-theme-btn="purple" aria-label="Purple Theme"></button>
+          <button type="button" class="theme-dot dot-kick" data-theme-btn="kick" aria-label="Kick Theme"></button>
+          <button type="button" class="theme-dot dot-cyan" data-theme-btn="cyan" aria-label="Cyan Theme"></button>
+          <button type="button" class="theme-dot dot-gold" data-theme-btn="gold" aria-label="Gold Theme"></button>
+        </div>
+        <button id="langBtn" class="btn-lang" type="button">EN</button>
+        <a id="navDiscordBtn" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="btn-primary-sm" data-st-i18n="navJoin">دخول الديسكورد</a>
+        <button id="menuToggleBtn" class="btn-menu" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <a href="index.html" data-st-i18n="navHome">🏠 الرئيسية</a>
+      <a href="downloads.html" data-st-i18n="navDl">⬇️ التحميلات</a>
+      <a href="media.html" data-st-i18n="navMedia">🎬 الميديا</a>
+      <a href="live.html" data-st-i18n="navLive">🔴 اللايفات</a>
+      <a href="setups.html" data-st-i18n="navSetups">🖥️ التجميعات</a>
+      <a href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="drawer-cta" data-st-i18n="navJoin">دخول الديسكورد</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="hero-media">
+        <img src="assets/hero-bg.webp" alt="ECLIPSE EC" class="hero-gif" fetchpriority="high" decoding="async" />
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="container subpage-hero-inner">
+        <span class="section-tag" data-st-i18n="heroTag">🖥️ PC Builds • Mobile Setups • Pro Tips</span>
+        <h1 data-st-i18n="heroTitle">ركن التجميعات ونصائح المحترفين</h1>
+        <p data-st-i18n="heroSub">شارك مواصفات جهازك أو سيت أب الموبايل مع السكواد، انسخ بطاقتك الجاهزة لديسكورد، وتعرّف على أفضل التجميعات ونصائح رفع الـ FPS!</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Submit Your Setup Form -->
+        <div class="tool-box lab-card" style="margin-bottom:28px;">
+          <div class="lab-badge" data-st-i18n="shareBadge">➕ شارك تجميعتك</div>
+          <h2 style="font-size:1.45rem;margin-bottom:4px;" data-st-i18n="shareTitle">حط مواصفات جهازك أو هاتفك هنا</h2>
+          <p class="muted" data-st-i18n="shareSub">تتحفظ تجميعتك في معرضك المحلي وتقدر تنسخها كبطاقة جاهزة ومرتّبة ترسلها في ديسكورد!</p>
+          <form id="setupForm" class="setup-form-grid">
+            <input id="stOwner" type="text" class="form-control" placeholder="اسمك / نيك نيم ديسكورد" required maxlength="40" />
+            <select id="stPlat" class="form-control">
+              <option value="pc">🖥️ PC / Gaming Rig</option>
+              <option value="laptop">💻 Gaming Laptop</option>
+              <option value="mobile">📱 Mobile Gaming</option>
+              <option value="console">🎮 PS5 / Xbox</option>
+            </select>
+            <input id="stCpu" type="text" class="form-control" placeholder="المعالج / الهاتف (مثال: Ryzen 5 5600 / Poco X6 Pro)" required maxlength="70" />
+            <input id="stGpu" type="text" class="form-control" placeholder="كرت الشاشة / الرام (مثال: RTX 4060 • 16GB RAM)" maxlength="70" />
+            <input id="stMonitor" type="text" class="form-control" placeholder="الشاشة / الماوس / الإكسسوارات (اختياري)" maxlength="70" />
+            <input id="stNote" type="text" class="form-control" placeholder="أفضل الألعاب أو الـ FPS (مثال: Valorant 300+ FPS)" maxlength="90" />
+            <button type="submit" class="btn-kick-primary" data-st-i18n="submitBtn">🚀 أضف التجميعة للمعرض</button>
+          </form>
+        </div>
+
+        <!-- Filter & Community Setups Gallery -->
+        <div class="dl-toolbar">
+          <div class="filter-pills" role="tablist">
+            <button class="pill-btn active" data-st-cat="all" data-st-i18n="fAll">الكل</button>
+            <button class="pill-btn" data-st-cat="pc">🖥️ PC</button>
+            <button class="pill-btn" data-st-cat="laptop">💻 Laptop</button>
+            <button class="pill-btn" data-st-cat="mobile">📱 Mobile</button>
+            <button class="pill-btn" data-st-cat="console">🎮 Console</button>
+          </div>
+          <span id="setupCountTxt" class="dl-result-count"></span>
+        </div>
+        <div id="setupsGrid" class="setups-grid"></div>
+
+        <!-- Interactive Bottleneck & Build Tier Estimator -->
+        <div class="tool-box lab-card" style="margin-top:34px;">
+          <div class="lab-badge" data-st-i18n="estBadge">⚖️ PC Match Check</div>
+          <h3 data-st-i18n="estTitle">فاحص توازن التجميعة (CPU + GPU) وتقدير الأداء</h3>
+          <div class="xp-inputs-row">
+            <label><span data-st-i18n="estCpu">مستوى المعالج (CPU)</span>
+              <select id="bnCpu" class="form-control">
+                <option value="1">Entry (i3-12100F / Ryzen 3)</option>
+                <option value="2" selected>Mid (Ryzen 5 5600 / i5-12400F)</option>
+                <option value="3">Strong (Ryzen 5 7600 / i5-13600K)</option>
+                <option value="4">Beast (Ryzen 7 7800X3D / i7-14700K)</option>
+              </select>
+            </label>
+            <label><span data-st-i18n="estGpu">مستوى الكرت (GPU)</span>
+              <select id="bnGpu" class="form-control">
+                <option value="1">Entry (GTX 1660 / RX 6500XT)</option>
+                <option value="2" selected>Mid (RTX 3060 / RX 6600 / RTX 4060)</option>
+                <option value="3">Strong (RTX 4070 / RX 7800 XT)</option>
+                <option value="4">Beast (RTX 4080 / 4090 / RX 7900 XTX)</option>
+              </select>
+            </label>
+            <label><span data-st-i18n="estRes">دقة الشاشة</span>
+              <select id="bnRes" class="form-control">
+                <option value="1080p" selected>1080p (Full HD)</option>
+                <option value="1440p">1440p (2K)</option>
+                <option value="4k">2160p (4K)</option>
+              </select>
+            </label>
+          </div>
+          <div id="bnResult" class="bn-result-box"></div>
+        </div>
+
+        <!-- Golden Pro Tips Section -->
+        <div class="section-head" style="margin-top:46px;">
+          <span class="section-tag" data-st-i18n="tipsTag">💡 PRO TIPS</span>
+          <h2 data-st-i18n="tipsTitle">نصائح ذهبية للاعبين، الـ FPS، والبينغ والحماية</h2>
+          <p data-st-i18n="tipsSub">خلاصة مجرّبة ترفع أداء جهازك وتنقّص البينغ وتحمي حساباتك في ديسكورد.</p>
+        </div>
+        <div id="tipsGrid" class="tips-grid"></div>
+
+        <!-- Page Switcher -->
+        <div class="section-head" style="margin-top:42px;">
+          <span class="section-tag">🎧 GEAR GUIDE</span>
+          <h2>دليل أفضل الإكسسوارات حسب الميزانية</h2>
+          <p>مواصفات مضمونة لماوس، كيبورد، سماعة، وشاشة بأحسن قيمة مقابل سعر.</p>
+        </div>
+        <div class="readers-grid">
+          <div class="reader-card"><span class="rd-ico">🖱️</span><div><strong>ماوس ألعاب خفيف</strong><span>اقتصادية: Logitech G203 / Viper Mini • متوسطة: G Pro / Attack Shark X3 • برو: GPX Superlight 2</span></div></div>
+          <div class="reader-card"><span class="rd-ico">⌨️</span><div><strong>كيبورد ميكانيكي</strong><span>اقتصادية: Redragon K552 • متوسطة: Aula F75 / RK61 • برو: Wooting 60HE (Rapid Trigger)</span></div></div>
+          <div class="reader-card"><span class="rd-ico">🎧</span><div><strong>سماعة صوت نقية</strong><span>اقتصادية: HyperX Cloud Stinger • متوسطة: Cloud II / IEMs • برو: Cloud III / DT 990 Pro</span></div></div>
+          <div class="reader-card"><span class="rd-ico">🖥️</span><div><strong>شاشة FPS ناعمة</strong><span>1080p 144Hz-180Hz IPS • 1440p 165Hz-240Hz • OLED 240Hz-360Hz لمحترفي الإيسبورتس</span></div></div>
+        </div>
+
+        <div class="page-switch-cards">
+          <a href="index.html" class="page-switch-card"><span class="ps-ico">🏠</span><div><strong data-st-i18n="navHome">🏠 الرئيسية</strong><span>Live Radar, Tools &amp; Ranks</span></div></a>
+          <a href="downloads.html" class="page-switch-card accent"><span class="ps-ico">⬇️</span><div><strong data-st-i18n="navDl">⬇️ التحميلات</strong><span>56 Official Games</span></div></a>
+          <a href="media.html" class="page-switch-card"><span class="ps-ico">🎬</span><div><strong data-st-i18n="navMedia">🎬 الميديا</strong><span>54 Anime, Manhwa &amp; Readers</span></div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-with-dock">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span>🌑</span><strong>ECLIPSE EC</strong></div>
+      <div class="footer-links">
+        <a href="index.html" data-st-i18n="navHome">🏠 الرئيسية</a>
+        <a href="downloads.html" data-st-i18n="navDl">⬇️ التحميلات</a>
+        <a href="media.html" data-st-i18n="navMedia">🎬 الميديا</a>
+        <a href="live.html" data-st-i18n="navLive">🔴 اللايفات</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-dock dock-5" aria-label="التنقل السريع">
+    <a href="index.html" class="dock-item"><span class="dock-ico">🏠</span><span>الرئيسية</span></a>
+    <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span>الألعاب</span></a>
+    <a href="media.html" class="dock-item"><span class="dock-ico">🎬</span><span>الميديا</span></a>
+    <a href="setups.html" class="dock-item active"><span class="dock-ico">🖥️</span><span>التجميعات</span></a>
+    <a href="live.html" class="dock-item"><span class="dock-ico">🔴</span><span>اللايفات</span></a>
+  </nav>
+
+  <button id="backTop" class="back-top" type="button" aria-label="الأعلى">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="site-config.js" defer></script>
+  <script src="ui-extras.js" defer></script>
+  <script src="pro-features.js" defer></script>
+  <script src="pro-toolbox.js" defer></script>
+  <script src="setups.js" defer></script>
+  <script src="i18n-extra.js" defer></script>
+</body>
+</html>

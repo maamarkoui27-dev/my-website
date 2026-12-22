@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الأنمي والمانهوا والمشاهدة — ECLIPSE EC 🌑</title>
+  <meta name="description" content="قسم الأنمي والمانهوا والمانغا والصور وسهرات Watch Party داخل مجتمع ECLIPSE EC مع قائمة مشاهدة شخصية وحفظ للمفضلة." />
+  <meta name="theme-color" content="#8b5cf6" />
+  <link rel="canonical" href="https://eclipse-ec.netlify.app/media.html" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eclipse-ec.netlify.app/media.html" />
+  <meta property="og:title" content="الأنمي والمانهوا والمشاهدة — ECLIPSE EC 🌑" />
+  <meta property="og:description" content="أفضل توصيات الأنمي والمانهوا والأفلام + روابط غرف المشاهدة والصور في سيرفر ECLIPSE EC." />
+  <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/hero-poster.jpg" />
+  <link rel="preload" as="image" href="assets/hero-bg.webp" />
+  <link rel="preconnect" href="https://cdn.discordapp.com" crossorigin />
+  <link rel="dns-prefetch" href="https://kick.com" />
+  <link rel="icon" type="image/gif" href="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" alt="شعار إكليبس" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">ECLIPSE EC</span>
+          <span class="brand-sub" data-md-i18n="brandSub">الأنمي والمانهوا والمشاهدة</span>
+        </div>
+      </a>
+
+      <nav class="nav-links page-tabs" aria-label="التنقل بين الصفحات">
+        <a href="index.html" class="page-tab" data-md-i18n="navHome">🏠 الرئيسية</a>
+        <a href="downloads.html" class="page-tab" data-md-i18n="navDownloads">⬇️ التحميلات</a>
+        <a href="media.html" class="page-tab active-link" aria-current="page" data-md-i18n="navMedia">🎬 الميديا</a>
+        <a href="live.html" class="page-tab" data-md-i18n="navLive">🔴 اللايفات</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-switcher" aria-label="تغيير لون المظهر">
+          <button type="button" class="theme-dot dot-purple" data-theme-btn="purple" title="إكليبس البنفسجي" aria-label="Purple Theme"></button>
+          <button type="button" class="theme-dot dot-kick" data-theme-btn="kick" title="كيك الأخضر" aria-label="Kick Theme"></button>
+          <button type="button" class="theme-dot dot-cyan" data-theme-btn="cyan" title="سيان" aria-label="Cyan Theme"></button>
+          <button type="button" class="theme-dot dot-gold" data-theme-btn="gold" title="ذهبي" aria-label="Gold Theme"></button>
+        </div>
+
+        <div class="nav-social-icons" aria-label="حساباتي الشخصية">
+          <a id="topKickIcon" href="https://kick.com/steexff" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-kick" title="Kick • steexff" aria-label="Kick steexff">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M4 3h5v6.2L14.2 3H20l-6.3 7.5L20.5 21h-5.9L9.4 13.4 9 13.9V21H4V3z"/></svg>
+          </a>
+          <a id="topTiktokIcon" href="https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-tiktok" title="TikTok • @steexb1" aria-label="TikTok @steexb1">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.057.87.168V9.43a6.33 6.33 0 0 0-.87-.06A6.34 6.34 0 0 0 3.14 15.7 6.34 6.34 0 0 0 9.48 22a6.34 6.34 0 0 0 6.34-6.34V8.81a8.23 8.23 0 0 0 4.77 1.52V6.89c-.34 0-.67-.07-1-.2z"/></svg>
+          </a>
+          <a id="topInstagramIcon" href="https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-instagram" title="Instagram • @stee_x" aria-label="Instagram @stee_x">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="16" height="16" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+
+        <button id="langBtn" class="btn-lang" type="button">EN</button>
+        <a id="navDiscordBtn" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="btn-primary-sm" data-md-i18n="navJoinBtn">دخول الديسكورد</a>
+        <button id="menuToggleBtn" class="btn-menu" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <a href="index.html" data-md-i18n="navHome">🏠 الرئيسية</a>
+      <a href="downloads.html" data-md-i18n="navDownloads">⬇️ التحميلات</a>
+      <a href="media.html" data-md-i18n="navMedia">🎬 الميديا</a>
+      <a href="live.html" data-md-i18n="navLive">🔴 اللايفات</a>
+      <div class="drawer-social-row">
+        <a id="drawerKick" href="https://kick.com/steexff" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-kick" aria-label="Kick">K</a>
+        <a id="drawerTiktok" href="https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-tiktok" aria-label="TikTok">TT</a>
+        <a id="drawerInstagram" href="https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-instagram" aria-label="Instagram">IG</a>
+      </div>
+      <a id="drawerDiscordBtn" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="drawer-cta" data-md-i18n="ctaJoin">انضم للسيرفر الآن</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="dl-hero">
+      <div class="hero-media">
+        <img src="assets/hero-bg.webp" alt="خلفية إكليبس الليلية" class="hero-gif" fetchpriority="high" decoding="async" />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container dl-hero-inner">
+        <span class="section-tag" data-md-i18n="heroTag">🎬 قسم الأنمي • المانهوا • الصور • Watch Party</span>
+        <h1 class="dl-title" data-md-i18n="heroTitle">ركن الأوتاكو والمشاهدة</h1>
+        <p class="dl-subtitle" data-md-i18n="heroSubtitle">
+          استكشف أفضل ترشيحات الأنمي والمانهوا والأفلام، احفظ قائمتك الشخصية في المتصفح، وادخل مباشرة لغرف المشاهدة في ديسكورد!
+        </p>
+
+        <div class="dl-stats-bar">
+          <span class="dl-stat-chip"><strong id="mediaTotalCount">18</strong> <span data-md-i18n="statWorks">عمل مرشّح</span></span>
+          <span class="dl-stat-chip"><strong id="watchlistCount">0</strong> <span data-md-i18n="statSaved">في مفضلتك</span></span>
+          <span class="dl-stat-chip safe-chip" data-md-i18n="statSpoilerFree">🔒 بدون حرق</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discord Media Channels Strip -->
+    <section class="section dl-section">
+      <div class="container">
+        <div class="media-rooms-grid">
+          <a href="https://discord.com/channels/1348700932367454249/1584232644319641702" target="_blank" rel="noopener noreferrer" class="media-room-card">
+            <span class="mr-ico">🖼️</span>
+            <div>
+              <strong>photos-wallpapers</strong>
+              <span data-md-i18n="mrPhotos">صور وخلفيات + تفاعلات تلقائية</span>
+            </div>
+          </a>
+          <a href="https://discord.com/channels/1348700932367454249/1584232646584701051" target="_blank" rel="noopener noreferrer" class="media-room-card">
+            <span class="mr-ico">🌸</span>
+            <div>
+              <strong>anime-chat</strong>
+              <span data-md-i18n="mrAnime">نقاشات وترشيحات الأنمي</span>
+            </div>
+          </a>
+          <a href="https://discord.com/channels/1348700932367454249/1584232648107098132" target="_blank" rel="noopener noreferrer" class="media-room-card">
+            <span class="mr-ico">📖</span>
+            <div>
+              <strong>manhwa-manga</strong>
+              <span data-md-i18n="mrManhwa">أحدث الفصول والمانهوا</span>
+            </div>
+          </a>
+          <a href="https://discord.com/channels/1348700932367454249/1584232651617992817" target="_blank" rel="noopener noreferrer" class="media-room-card accent">
+            <span class="mr-ico">🍿</span>
+            <div>
+              <strong>Watch Party</strong>
+              <span data-md-i18n="mrWatch">غرفة المشاهدة الجماعية (96kbps)</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Watch Party Poll Helper -->
+        <div class="live-spotlight-card media-watch-banner">
+          <div class="live-spotlight-head">
+            <div class="live-spotlight-info">
+              <span class="live-badge-mini" data-md-i18n="wpBadge">🍿 سهرة المشاهدة الجماعية</span>
+              <h3 data-md-i18n="wpTitle">رتّب تصويت فيلم أو أنمي للسهرة الجاية!</h3>
+              <p data-md-i18n="wpDesc">انسخ أمر /poll جاهزاً واستعمله داخل #🎬・watch-chat باش يختاروا الأعضاء واش يتفرجوا الليلة.</p>
+            </div>
+            <div class="live-spotlight-actions">
+              <button id="copyWatchPollBtn" type="button" class="btn-kick-primary" data-md-i18n="copyPollBtn">📋 نسخ تصويت السهرة</button>
+              <button id="pickRandomWatchBtn" type="button" class="btn-hero-secondary btn-sm-pill" data-md-i18n="randomWatchBtn">🎲 اختارلي عمل!</button>
+            </div>
+          </div>
+          <div id="randomWatchResult" class="random-game-box" hidden style="margin-top:14px;margin-bottom:0;"></div>
+        </div>
+
+        <!-- Filters & Add Custom Item -->
+        <div class="dl-toolbar" style="margin-top:26px;">
+          <div class="filter-pills" role="tablist">
+            <button class="pill-btn active" data-md-cat="all" data-md-i18n="filterAll">الكل</button>
+            <button class="pill-btn" data-md-cat="anime" data-md-i18n="filterAnime">🌸 أنمي</button>
+            <button class="pill-btn" data-md-cat="manhwa" data-md-i18n="filterManhwa">📖 مانهوا / مانغا</button>
+            <button class="pill-btn" data-md-cat="movie" data-md-i18n="filterMovie">🍿 أفلام ومسلسلات</button>
+            <button class="pill-btn" data-md-cat="saved" data-md-i18n="filterSaved">⭐ مفضلتي</button>
+          </div>
+          <div class="dl-search-wrap">
+            <input id="mediaSearch" type="search" class="game-search" placeholder="ابحث عن أنمي أو مانهوا..." />
+          </div>
+        </div>
+
+        <div id="mediaGrid" class="media-picks-grid"></div>
+
+        <!-- Official Legal Where-to-Read & Watch Directory -->
+        <div class="readers-section" style="margin-top:34px;">
+          <div class="section-head" style="margin-bottom:18px;">
+            <span class="section-tag">📚 OFFICIAL PLATFORMS</span>
+            <h2>من وين تقرا المانهوا وتشاهد الأنمي رسمياً؟</h2>
+            <p>أشهر المنصات الرسمية والمجانية القانونية لقراءة المانهوا والمانغا ومشاهدة الأنمي بجودة عالية وبدون فيروسات.</p>
+          </div>
+          <div class="readers-grid">
+            <a href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener noreferrer" class="reader-card">
+              <span class="rd-ico">📖</span><div><strong>MANGA Plus (Shueisha)</strong><span>مانغا رسمية ومجانية (One Piece, JJK, Dandadan)</span></div>
+            </a>
+            <a href="https://www.webtoons.com/" target="_blank" rel="noopener noreferrer" class="reader-card">
+              <span class="rd-ico">🟢</span><div><strong>WEBTOON</strong><span>أكبر منصة مانهوا ويب تون (ORV, Tower of God, Wind Breaker)</span></div>
+            </a>
+            <a href="https://tapas.io/" target="_blank" rel="noopener noreferrer" class="reader-card">
+              <span class="rd-ico">🟡</span><div><strong>Tapas</strong><span>مانهوا رسمية (TBATE, Solo Leveling)</span></div>
+            </a>
+            <a href="https://www.viz.com/" target="_blank" rel="noopener noreferrer" class="reader-card">
+              <span class="rd-ico">🔴</span><div><strong>VIZ Media</strong><span>أرشيف شونين جمب الرسمي (Naruto, Bleach)</span></div>
+            </a>
+            <a href="https://www.crunchyroll.com/" target="_blank" rel="noopener noreferrer" class="reader-card">
+              <span class="rd-ico">🟠</span><div><strong>Crunchyroll</strong><span>أكبر مكتبة أنمي رسمية بجودة FHD ومترجمة</span></div>
+            </a>
+            <a href="https://www.netflix.com/" target="_blank" rel="noopener noreferrer" class="reader-card">
+              <span class="rd-ico">🎬</span><div><strong>Netflix Anime</strong><span>أفلام ومسلسلات حصرية (Arcane, Cyberpunk, Vinland)</span></div>
+            </a>
+            <a href="https://www.youtube.com/@MuseAsia" target="_blank" rel="noopener noreferrer" class="reader-card">
+              <span class="rd-ico">▶️</span><div><strong>Muse Asia (YouTube)</strong><span>حلقات أنمي رسمية مجانية 100%</span></div>
+            </a>
+            <a href="https://anilist.co/" target="_blank" rel="noopener noreferrer" class="reader-card">
+              <span class="rd-ico">📊</span><div><strong>AniList / MyAnimeList</strong><span>تتبّع حلقاتك وتقييمات الأعمال بسهولة</span></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Add Your Own Recommendation to Personal Watchlist -->
+        <div class="tool-box" style="margin-top:28px;">
+          <h3 data-md-i18n="addCustomTitle">➕ أضف أنمي / مانهوا / فيلم إلى قائمتك الشخصية</h3>
+          <form id="customMediaForm" class="custom-media-form">
+            <input id="cmTitle" type="text" class="form-control" placeholder="اسم العمل (مثال: Vinland Saga)" required maxlength="80" />
+            <select id="cmType" class="form-control">
+              <option value="anime">🌸 أنمي (Anime)</option>
+              <option value="manhwa">📖 مانهوا / مانغا</option>
+              <option value="movie">🍿 فيلم / مسلسل</option>
+            </select>
+            <input id="cmNote" type="text" class="form-control" placeholder="ملاحظة قصيرة أو رقم الحلقة..." maxlength="100" />
+            <button type="submit" class="btn-kick-primary" data-md-i18n="addBtn">➕ إضافة</button>
+          </form>
+        </div>
+
+        <div class="page-switch-cards">
+          <a href="index.html" class="page-switch-card">
+            <span class="ps-ico">🏠</span>
+            <div><strong data-md-i18n="goHomeTitle">العودة للرئيسية</strong><span data-md-i18n="goHomeSub">خريطة السيرفر، الرتب، وأدوات السكواد</span></div>
+          </a>
+          <a href="downloads.html" class="page-switch-card accent">
+            <span class="ps-ico">⬇️</span>
+            <div><strong data-md-i18n="goDlTitle">صفحة تحميل الألعاب</strong><span data-md-i18n="goDlSub">روابط رسمية لكل الـ 28 لعبة</span></div>
+          </a>
+          <a href="live.html" class="page-switch-card">
+            <span class="ps-ico">🔴</span>
+            <div><strong data-md-i18n="goLiveTitle">صفحة اللايفات</strong><span data-md-i18n="goLiveSub">مشغّل Kick وحسابات steex.b1</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-with-dock">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span>🌑</span><strong>ECLIPSE EC</strong><span class="muted" data-md-i18n="footerCopy">— ركن الأنمي والمانهوا والمشاهدة</span></div>
+      <div class="footer-links">
+        <a href="index.html" data-md-i18n="navHome">🏠 الرئيسية</a>
+        <a href="downloads.html" data-md-i18n="navDownloads">⬇️ التحميلات</a>
+        <a href="media.html" data-md-i18n="navMedia">🎬 الميديا</a>
+        <a href="live.html" data-md-i18n="navLive">🔴 اللايفات</a>
+        <a href="setups.html">🖥️ التجميعات</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-dock dock-5" aria-label="التنقل السريع">
+    <a href="index.html" class="dock-item"><span class="dock-ico">🏠</span><span data-md-i18n="dockHome">الرئيسية</span></a>
+    <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span data-md-i18n="dockDl">التحميلات</span></a>
+    <a href="media.html" class="dock-item active"><span class="dock-ico">🎬</span><span data-md-i18n="dockMedia">الميديا</span></a>
+    <a href="live.html" class="dock-item"><span class="dock-ico">🔴</span><span data-md-i18n="dockLive">اللايفات</span></a>
+    <a href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="dock-item"><span class="dock-ico">💬</span><span>Discord</span></a>
+  </nav>
+
+  <button id="backTop" class="back-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="site-config.js" defer></script>
+  <script src="ui-extras.js" defer></script>
+  <script src="pro-features.js" defer></script>
+  <script src="pro-toolbox.js" defer></script>
+  <script src="media.js" defer></script>
+  <script src="i18n-extra.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+// ECLIPSE EC — Lightweight Service Worker (instant repeat loads + offline fallback)
+const CACHE_NAME = "eclipse-ec-v10";
+const SHELL_ASSETS = [
+  "./",
+  "./index.html",
+  "./downloads.html",
+  "./media.html",
+  "./live.html",
+  "./setups.html",
+  "./404.html",
+  "./styles.css",
+  "./manifest.json",
+  "./site-config.js",
+  "./guild-data.js",
+  "./ui-extras.js",
+  "./pro-features.js",
+  "./pro-gaming.js",
+  "./pro-community.js",
+  "./live-discord.js",
+  "./pro-toolbox.js",
+  "./i18n-extra.js",
+  "./extras.js",
+  "./app.js",
+  "./downloads-data.js",
+  "./downloads.js",
+  "./media.js",
+  "./setups.js",
+  "./assets/hero-poster.jpg",
+  "./assets/neon-moon.webp",
+  "./assets/neon-moon-poster.jpg",
+  "./assets/eclipse-qr.png",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS).catch(() => {}))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  // Never cache audio byte ranges aggressively
+  if (url.pathname.endsWith(".mp3")) return;
+
+  // HTML pages: Network-first so site updates appear immediately
+  if (req.headers.get("accept")?.includes("text/html") || url.pathname.endsWith(".html") || url.pathname === "/") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match("./404.html")))
+    );
+    return;
+  }
+
+  // Static assets (CSS/JS/WebP/JPG): Stale-While-Revalidate (instant + always fresh)
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const net = fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+        }
+        return res;
+      }).catch(() => cached);
+      return cached || net;
+    })
+  );
+});

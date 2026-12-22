@@ -1,0 +1,235 @@
+// ECLIPSE EC — Complete Unified Bilingual (AR ↔ EN) Engine for ALL sections & dynamic UI
+(function () {
+  // Exact phrase map: [Arabic, English]
+  const PAIRS = [
+    // Hero Live Panel & Pills
+    ["مباشر الآن في السيرفر", "Live on Server Now"],
+    ["كل الرومات ↓", "All Rooms ↓"],
+    ["🟢 متصل", "🟢 Online"],
+    ["🎧 في الفويس", "🎧 In Voice"],
+    ["🚀 24 بوست", "🚀 24 Boosts"],
+    ["🔊 شكون راه يهدر الآن؟", "🔊 Who's Talking Right Now?"],
+    ["⏳ جاري قراءة الرومات الصوتية مباشرة...", "⏳ Loading live voice rooms..."],
+    ["💬 ادخل وتعرّف على السكواد ↗", "💬 Join & Meet The Squad ↗"],
+    ["في الفويس الآن", "in voice now"],
+
+    // Live Discord Radar (#live-discord)
+    ["🔴 LIVE DISCORD RADAR", "🔴 LIVE DISCORD RADAR"],
+    ["واش صاري الآن في السيرفر؟", "What's Happening Right Now?"],
+    ["تابع لحظة بلحظة شكون راه أونلاين، وشكون قاعد داخل كل روم فويس، وادخل معاهم بضغطة واحدة!", "Track who's online and inside every public voice channel in real time — jump in with one click!"],
+    ["🟢 متصل الآن", "🟢 Online Now"],
+    ["🎧 داخل الفويس", "🎧 In Voice"],
+    ["🔊 رومات فويس عامة", "🔊 Public VCs"],
+    ["تحديث...", "Refresh..."],
+    ["جاري قراءة حالة الفويس مباشرة من ديسكورد...", "Reading live voice state from Discord..."],
+    ["🔊 باقي الرومات الصوتية العامة الجاهزة", "🔊 Other Ready Public Voice Rooms"],
+    ["🟢 الأعضاء المتصلون واللي يلعبوا حالياً", "🟢 Online Members & Now Playing"],
+
+    // Esports Lab (#esports-lab)
+    ["مختبر اللاعبين والأدوات الاحترافية", "Pro Gamers Lab & Esports Tools"],
+    ["عدّاد السهرة الأسبوعية، اختبار سرعة رد الفعل، مقسّم الفرق العشوائي، وحاسبة رتب السيرفر!", "Weekly event countdown, reflex speed tester, random team divider, and server XP calculator!"],
+    ["📅 الفعالية القادمة • الجمعة 21:00 DZ", "📅 Next Event • Friday 21:00 DZ"],
+    ["⏳ العدّاد التنازلي لسهرة Watch Party & البطولة", "⏳ Countdown to Watch Party & Tournament"],
+    ["📅 أضف تذكيراً لتقويمك (.ics)", "📅 Add Reminder to Calendar (.ics)"],
+    ["⚡ تحدّي الأعضاء", "⚡ Member Challenge"],
+    ["🎯 اختبار سرعة رد الفعل (Aim Reflex)", "🎯 Reaction Speed Test (Aim Reflex)"],
+    ["اضغط هنا للبدء!", "Tap here to start!"],
+    ["آخر محاولة", "Last Try"],
+    ["أفضل رقم", "Best Score"],
+    ["المستوى", "Rank"],
+    ["📋 انسخ رقمك وتحدّى السيرفر", "📋 Copy Score & Challenge Discord"],
+    ["🔀 مقسّم الفرق العشوائي (2v2 / 3v3 / 5v5)", "🔀 Random Team Splitter (2v2 / 3v3 / 5v5)"],
+    ["🎲 قسّم الفريقين", "🎲 Split Teams"],
+    ["📋 نسخ التشكيلة", "📋 Copy Lineup"],
+    ["📊 حاسبة الرتب والـ XP (Lv 0 → 50)", "📊 Rank & XP Calculator (Lv 0 → 50)"],
+    ["لفلك الحالي", "Current Lv"],
+    ["الهدف", "Target Lv"],
+    ["رسائل / يوم", "Msgs / Day"],
+    ["التقدم نحو الهدف", "Progress to Target"],
+    ["XP المطلوب", "XP Needed"],
+    ["رسائل تقديرية", "Est. Messages"],
+    ["المدة", "Est. Time"],
+
+    // Arena Tools (#arena-tools)
+    ["منظّم البطولات وحاسبة حساسية الماوس", "Tournament Bracket & Sensitivity Converter"],
+    ["أدوات احترافية موجودة في أكبر مواقع الـ Esports — اصنع جدول بطولة تفاعلي أو حوّل حساسيتك بين الألعاب فوراً!", "Pro tools inspired by top esports sites — build an interactive bracket or convert your mouse sensitivity instantly!"],
+    ["⚡ صانع جدول البطولات التفاعلي (Bracket)", "⚡ Interactive Tournament Bracket"],
+    ["🎲 إنشاء القرعة", "🎲 Generate Bracket"],
+    ["📋 نسخ النتيجة لديسكورد", "📋 Copy Bracket to Discord"],
+    ["🖱️ محوّل حساسية الماوس و eDPI", "🖱️ Mouse Sensitivity & eDPI Converter"],
+    ["اللعبة الأصلية", "Source Game"],
+    ["الحساسية الحالية", "Current Sens"],
+    ["DPI الماوس", "Mouse DPI"],
+    ["تحويل إلى", "Convert To"],
+    ["الحساسية الجديدة", "New Sensitivity"],
+    ["📋 نسخ إعدادات الحساسية", "📋 Copy Sensitivity Settings"],
+
+    // Super Toolbox (#super-tools)
+    ["صندوق أدوات اللاعبين والديسكورد", "Gamers & Discord Super Toolbox"],
+    ["أدوات عملية تستعملها كل يوم: صانع كروس هير Valorant/CS2، توقيت ديسكورد، زخرفة أسماء، مؤقت دراسة/لعب، وقياس البينغ!", "Daily utility tools: Valorant/CS2 crosshair studio, Discord timestamps, fancy nicknames, study timer, and ping check!"],
+    ["✚ صانع الكروس هير (Crosshair Studio)", "✚ Crosshair Studio"],
+    ["اللون", "Color"],
+    ["الخلفية", "Background"],
+    ["الطول", "Length"],
+    ["السماكة", "Thickness"],
+    ["الفراغ", "Gap"],
+    ["نقطة الوسط", "Center Dot"],
+    ["أخضر", "Green"],
+    ["سيان", "Cyan"],
+    ["أبيض", "White"],
+    ["أحمر/وردي", "Red / Pink"],
+    ["أصفر", "Yellow"],
+    ["ليلية", "Night"],
+    ["رمادية", "Slate"],
+    ["سوداء", "Dark"],
+    ["معدنية", "Steel"],
+    ["نسخ كود Valorant", "Copy Valorant Code"],
+    ["نسخ أمر CS2", "Copy CS2 Command"],
+    ["🗓️ صانع توقيت وتنسيق رسائل ديسكورد", "🗓️ Discord Timestamp & Formatter"],
+    ["اختر التاريخ والوقت", "Pick Date & Time"],
+    ["الشكل", "Format"],
+    ["عدّاد نسبي (بعد ساعتين)", "Relative (in 2 hours)"],
+    ["تاريخ ووقت كامل", "Full Date & Time"],
+    ["الوقت فقط", "Time Only"],
+    ["التاريخ فقط", "Date Only"],
+    ["📋 نسخ", "📋 Copy"],
+    ["معاينة:", "Preview:"],
+    ["عريض", "Bold"],
+    ["كود", "Code"],
+    ["اقتباس", "Quote"],
+    ["عنوان", "Heading"],
+    ["👑 زخرفة الأسماء وتاغ ECLIPSE", "👑 Fancy Nickname & ECLIPSE Tag Styler"],
+    ["اضغط على أي شكل لنسخه فوراً لحسابك في ديسكورد أو الألعاب!", "Click any style to copy instantly for Discord or games!"],
+    ["🎧 مؤقت التركيز + فحص سرعة الاتصال", "🎧 Focus Timer + Edge Ping Check"],
+    ["25m دراسة", "25m Study"],
+    ["50m لعب", "50m Gaming"],
+    ["5m راحة", "5m Break"],
+    ["▶ ابدأ", "▶ Start"],
+    ["↺ إعادة", "↺ Reset"],
+    ["📶 قياس البينغ السريع (Discord Edge)", "📶 Quick Ping Check (Discord Edge)"],
+    ["فحص الآن", "Test Now"],
+    ["اضغط لفحص استجابة اتصالك مباشرة.", "Click to test your connection latency."],
+
+    // Hall of Fame & Staff Team
+    ["لوحة الشرف وأعلى المتفاعلين", "Hall of Fame & Top Active Members"],
+    ["ترتيب الأعضاء الأكثر تفاعلاً ونشاطاً داخل سيرفر ECLIPSE EC (محدّث مباشرة من قاعدة بيانات البوت).", "Most active members in ECLIPSE EC (synced straight from the bot database)."],
+    ["فريق القيادة والإدارة", "Leadership & Staff Team"],
+    ["الأشخاص اللي يسهروا على تطوير السيرفر، تنظيم البطولات، وحماية المجتمع 24/7.", "The team building the server, hosting tournaments, and keeping the community safe 24/7."],
+
+    // QR Buttons & Mini Card & Live Page Extras
+    ["📱 عرض QR للموبايل", "📱 Show Mobile QR"],
+    ["📱 عرض QR للمشاركة السريعة", "📱 Show Quick Share QR"],
+    ["امسحني 📱", "Scan Me 📱"],
+
+    // Media Page Options
+    ["🌸 أنمي (Anime)", "🌸 Anime"],
+    ["📖 مانهوا / مانغا", "📖 Manhwa / Manga"],
+    ["🍿 فيلم / مسلسل", "🍿 Movie / Series"],
+
+    // Extras: Warmup Checklist & Announcement Card
+    ["من وين تقرا المانهوا وتشاهد الأنمي رسمياً؟", "Where to Read Manhwa & Watch Anime Officially"],
+    ["أشهر المنصات الرسمية والمجانية القانونية لقراءة المانهوا والمانغا ومشاهدة الأنمي بجودة عالية وبدون فيروسات.", "Official & legal platforms to read manga/manhwa and stream anime safely in HD."],
+    ["التجميعات ونصائح المحترفين", "PC Builds, Setups & Pro Tips"],
+    ["شارك سيت أب جهازك + تجميعات لكل ميزانية", "Share your setup & builds for every budget"],
+    ["🖥️ التجميعات والنصائح", "🖥️ Builds & Tips"],
+    ["🔥 قائمة تسخين الأيم اليومية (10 دقائق)", "🔥 Daily Aim Warmup Checklist (10 min)"],
+    ["📝 صانع إعلان فعالية جاهز لديسكورد", "📝 Ready Discord Event Announcement"],
+    ["🏷️ مولّد أسماء كلانات وسكوادات احترافية", "🏷️ Pro Clan & Squad Name Generator"],
+    ["🎲 ولّد 6 أسماء جديدة", "🎲 Generate 6 Names"],
+    ["دليل أفضل الإكسسوارات حسب الميزانية", "Best Gaming Gear by Budget"],
+    ["مواصفات مضمونة لماوس، كيبورد، سماعة، وشاشة بأحسن قيمة مقابل سعر.", "Reliable mouse, keyboard, headset & monitor picks for every budget."],
+    ["انسخ إعلان احترافي بضغطة وحدة", "Copy a clean announcement in one click"],
+    ["📋 نسخ إعلان الفعالية", "📋 Copy Event Post"],
+  ];
+
+  // Placeholder pairs
+  const PLACEHOLDERS = [
+    ["teamPlayersInput", "اكتب أسماء اللاعبين (كل اسم بسطر أو بفصلة)...\nمثال: steex, ali, samir, yacine, omar, karim", "Enter player names (one per line or comma-separated)...\ne.g. steex, ali, samir, yacine, omar, karim"],
+    ["bkInput", "اكتب 4 أو 8 فرق/لاعبين (بفصلة أو سطر جديد)...\nمثال: Team Eclipse, Team Shadow, Phoenix DZ, Viper Squad", "Enter 4 or 8 teams/players (comma or newline)...\ne.g. Team Eclipse, Team Shadow, Phoenix DZ, Viper Squad"],
+    ["fmtInput", "اكتب جملة لتنسيقها...", "Type a sentence to format..."],
+    ["nickInput", "اكتب اسمك هنا (مثال: Shadow)...", "Type your name (e.g. Shadow)..."],
+    ["cmTitle", "اسم العمل (مثال: Vinland Saga)", "Title (e.g. Vinland Saga)"],
+    ["cmNote", "ملاحظة قصيرة أو رقم الحلقة...", "Short note or episode number..."],
+    ["annTitle", "عنوان الفعالية (مثال: بطولة فالورانت 5v5)", "Event title (e.g. Valorant 5v5 Cup)"],
+    ["annTime", "الوقت (مثال: الجمعة 21:00 DZ)", "Time (e.g. Friday 21:00 DZ)"],
+    ["annPrize", "الجائزة / التفاصيل (مثال: رول Champion)", "Prize / notes (e.g. Champion Role)"],
+  ];
+
+  const arToEn = new Map();
+  const enToAr = new Map();
+  for (const [ar, en] of PAIRS) {
+    arToEn.set(ar.trim(), en);
+    enToAr.set(en.trim(), ar);
+  }
+
+  // Track original text per text node cleanly
+  const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "SVG"]);
+  function translateTree(lang) {
+    const map = lang === "en" ? arToEn : enToAr;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p || SKIP_TAGS.has(p.tagName)) return NodeFilter.FILTER_REJECT;
+        const val = node.nodeValue.trim();
+        if (!val) return NodeFilter.FILTER_REJECT;
+        return map.has(val) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    const targets = [];
+    let n;
+    while ((n = walker.nextNode())) targets.push(n);
+    for (const node of targets) {
+      const raw = node.nodeValue;
+      const trimmed = raw.trim();
+      const repl = map.get(trimmed);
+      if (repl) {
+        node.nodeValue = raw.replace(trimmed, repl);
+      }
+    }
+
+    // Also update option elements & placeholders
+    document.querySelectorAll("option").forEach(opt => {
+      const t = opt.textContent.trim();
+      if (map.has(t)) opt.textContent = map.get(t);
+    });
+    for (const [id, ar, en] of PLACEHOLDERS) {
+      const el = document.getElementById(id);
+      if (el) el.placeholder = lang === "en" ? en : ar;
+    }
+
+    // Update dynamic UI strings
+    const dcSub = document.getElementById("lsdSub");
+    if (dcSub) dcSub.textContent = "ECLIPSE EC • Discord";
+    if (window.__syncXpCalc) window.__syncXpCalc();
+    if (window.__syncLiveDiscordLang) window.__syncLiveDiscordLang();
+    if (window.__syncFloatingDockLang) window.__syncFloatingDockLang();
+  }
+
+  window.__eclipseTranslateAll = translateTree;
+
+  function currentLang() {
+    return document.documentElement.lang === "en" ? "en" : "ar";
+  }
+
+  // Watch <html lang="..."> changes across ALL pages automatically!
+  let lastLang = null;
+  function checkAndApply(showToastFlag = false) {
+    const l = currentLang();
+    if (l === lastLang) return;
+    const prev = lastLang;
+    lastLang = l;
+    translateTree(l);
+    window.dispatchEvent(new CustomEvent("eclipse:langchange", { detail: l }));
+    if (showToastFlag && prev !== null) {
+      window.__eclipseToast?.(l === "en" ? "🌐 Switched to English" : "🌐 تم التحويل إلى العربية", 1800);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    checkAndApply(false);
+    const mo = new MutationObserver(() => checkAndApply(true));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    // Re-sweep once delayed dynamic sections finish mounting
+    setTimeout(() => translateTree(currentLang()), 450);
+  });
+})();

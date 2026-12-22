@@ -1,0 +1,690 @@
+// ECLIPSE EC — Game Downloads Directory (ملف سهل التعديل)
+// تقدر تضيف أو تعدّل رابط أي لعبة هنا بسهولة!
+// types: "steam" | "epic" | "google_play" | "app_store" | "official" | "riot" | "ea" | "battlenet" | "xbox" | "rockstar"
+
+window.ECLIPSE_GAMES_DOWNLOADS = [
+  // ==================== MOBILE ARENA (10) ====================
+  {
+    slug: "free_fire",
+    name: "Free Fire",
+    ar: "فري فاير",
+    emoji: "🔥",
+    cat: "mobile",
+    price: "free",
+    ch: "#🔥・free-fire-chat",
+    col: "#FF5722",
+    noteAr: "باتل رويال سريعة ومجانية للموبايل",
+    noteEn: "Fast-paced free mobile battle royale",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.dts.freefireth" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/garena-free-fire/id1300146617" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://ff.garena.com/" }
+    ]
+  },
+  {
+    slug: "blood_strike",
+    name: "Blood Strike",
+    ar: "بلود سترايك",
+    emoji: "🩸",
+    cat: "mobile",
+    price: "free",
+    ch: "#🩸・blood-strike-chat",
+    col: "#06B6D4",
+    noteAr: "FPS خفيفة وسريعة على الموبايل والـ PC",
+    noteEn: "Lightweight fast FPS on Mobile & PC",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.netease.newspike" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/blood-strike-fps-for-all/id1637059453" },
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/3199170/Blood_Strike/" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.blood-strike.com/" }
+    ]
+  },
+  {
+    slug: "pubg_mobile",
+    name: "PUBG Mobile",
+    ar: "ببجي موبايل",
+    emoji: "🪂",
+    cat: "mobile",
+    price: "free",
+    ch: "#🪂・pubg-mobile-chat",
+    col: "#F59E0B",
+    noteAr: "النسخة الرسمية المجانية لباتل رويال ببجي",
+    noteEn: "Official free PUBG battle royale on mobile",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.tencent.ig" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/pubg-mobile/id1330123889" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.pubgmobile.com/" }
+    ]
+  },
+  {
+    slug: "cod_mobile",
+    name: "Call of Duty Mobile",
+    ar: "كول أوف ديوتي موبايل",
+    emoji: "🎖️",
+    cat: "mobile",
+    price: "free",
+    ch: "#🎖️・call-of-duty-mobile-chat",
+    col: "#E5E7EB",
+    noteAr: "طور MP وباتل رويال كلاسيكي على الموبايل",
+    noteEn: "Classic multiplayer & battle royale on mobile",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.activision.callofduty.shooter" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/call-of-duty-mobile/id1287282214" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.callofduty.com/mobile" }
+    ]
+  },
+  {
+    slug: "brawl_stars",
+    name: "Brawl Stars",
+    ar: "براول ستارز",
+    emoji: "⭐",
+    cat: "mobile",
+    price: "free",
+    ch: "#⭐・brawl-stars-chat",
+    col: "#FACC15",
+    noteAr: "مباريات سريعة 3v3 من Supercell",
+    noteEn: "Fast 3v3 arena brawls by Supercell",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.supercell.brawlstars" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/brawl-stars/id1229016807" }
+    ]
+  },
+  {
+    slug: "stumble_guys",
+    name: "Stumble Guys",
+    ar: "ستمبل غايز",
+    emoji: "👑",
+    cat: "mobile",
+    price: "free",
+    ch: "#👑・stumble-guys-chat",
+    col: "#EC4899",
+    noteAr: "تحديات مضحكة مع الأصدقاء — موبايل وPC",
+    noteEn: "Hilarious party knockout game on Mobile & PC",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.kitkagames.fallbuddies" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/stumble-guys/id1541153375" },
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1677740/Stumble_Guys/" }
+    ]
+  },
+  {
+    slug: "efootball",
+    name: "eFootball (PES)",
+    ar: "إي فوتبول بيس",
+    emoji: "🏟️",
+    cat: "mobile",
+    price: "free",
+    ch: "#🏟️・efootball-chat",
+    col: "#2563EB",
+    noteAr: "كرة القدم المجانية من Konami — موبايل وPC",
+    noteEn: "Free Konami football game on Mobile & PC",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=jp.konami.pesam" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/efootball-2024/id1117270703" },
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1665460/eFootball/" }
+    ]
+  },
+  {
+    slug: "mobile_legends",
+    name: "Mobile Legends",
+    ar: "موبايل ليجندز",
+    emoji: "⚡",
+    cat: "mobile",
+    price: "free",
+    ch: "#⚡・mobile-legends-chat",
+    col: "#D4843D",
+    noteAr: "أشهر لعبة MOBA 5v5 على الموبايل",
+    noteEn: "Top 5v5 MOBA action on mobile",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.mobile.legends" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/mobile-legends-bang-bang/id1160056295" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://m.mobilelegends.com/" }
+    ]
+  },
+  {
+    slug: "arena_breakout",
+    name: "Arena Breakout",
+    ar: "أرينا بريك أوت",
+    emoji: "🪖",
+    cat: "mobile",
+    price: "free",
+    ch: "#🪖・arena-breakout-chat",
+    col: "#0EA5E9",
+    noteAr: "شوّتر تكتيكي واقعي على الموبايل",
+    noteEn: "Realistic tactical extraction shooter on mobile",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.eu.proximabeta.mf.uamo" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/arena-breakout-realistic-fps/id1560765304" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.arenabreakout.com/" }
+    ]
+  },
+  {
+    slug: "car_parking",
+    name: "Car Parking Multiplayer",
+    ar: "كار باركينغ",
+    emoji: "🚘",
+    cat: "mobile",
+    price: "free",
+    ch: "#🚘・car-parking-multiplayer",
+    col: "#94A3B8",
+    noteAr: "عالم مفتوح وسيارات أونلاين مع الأصدقاء",
+    noteEn: "Open-world online cars & cruising with friends",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.olzhas.carparking.multyplayer" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/car-parking-multiplayer/id1374867881" }
+    ]
+  },
+
+  // ==================== PC & CROSSPLAY (18) ====================
+  {
+    slug: "valorant",
+    name: "Valorant",
+    ar: "فالورانت",
+    emoji: "🎯",
+    cat: "pc",
+    price: "free",
+    ch: "#🎯・valorant-chat",
+    col: "#F43F5E",
+    noteAr: "شوّتر تكتيكي 5v5 مجاني من Riot Games",
+    noteEn: "Free 5v5 tactical shooter by Riot Games",
+    links: [
+      { type: "riot", labelAr: "Riot (الموقع الرسمي)", labelEn: "Riot Official", url: "https://playvalorant.com/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/valorant" }
+    ]
+  },
+  {
+    slug: "minecraft",
+    name: "Minecraft",
+    ar: "ماينكرافت",
+    emoji: "⛏️",
+    cat: "pc",
+    price: "paid",
+    ch: "#⛏️・minecraft-chat",
+    col: "#22C55E",
+    noteAr: "متوفرة للكمبيوتر (Java/Bedrock) والموبايل",
+    noteEn: "Available on PC (Java/Bedrock) & Mobile",
+    links: [
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.minecraft.net/download" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/minecraft/id479516143" }
+    ]
+  },
+  {
+    slug: "gta_v",
+    name: "GTA V (RP)",
+    ar: "قراند 5",
+    emoji: "🌴",
+    cat: "pc",
+    price: "paid",
+    ch: "#🌴・grand-theft-auto-v-chat",
+    col: "#10B981",
+    noteAr: "لعبة العالم المفتوح وسيرفرات Roleplay",
+    noteEn: "Open-world action & Roleplay servers",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/grand-theft-auto-v" },
+      { type: "rockstar", labelAr: "Rockstar Games", labelEn: "Rockstar Games", url: "https://store.rockstargames.com/game/buy-gta-v" }
+    ]
+  },
+  {
+    slug: "fortnite",
+    name: "Fortnite",
+    ar: "فورتنايت",
+    emoji: "🏗️",
+    cat: "pc",
+    price: "free",
+    ch: "#🏗️・fortnite-chat",
+    col: "#38BDF8",
+    noteAr: "مجانية بالكامل عبر Epic Games Launcher",
+    noteEn: "Free-to-play via Epic Games Launcher",
+    links: [
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/fortnite" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.fortnite.com/" }
+    ]
+  },
+  {
+    slug: "roblox",
+    name: "Roblox",
+    ar: "روبلوكس",
+    emoji: "🧱",
+    cat: "pc",
+    price: "free",
+    ch: "#🧱・roblox-chat",
+    col: "#EF4444",
+    noteAr: "مجانية وتشتغل على PC والموبايل والكونسول",
+    noteEn: "Free on PC, Mobile & Consoles",
+    links: [
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.roblox.com/download" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.roblox.client" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/roblox/id431946152" }
+    ]
+  },
+  {
+    slug: "cs2",
+    name: "Counter-Strike 2",
+    ar: "كاونتر سترايك 2",
+    emoji: "💣",
+    cat: "pc",
+    price: "free",
+    ch: "#💣・counter-strike-2-chat",
+    col: "#FACC15",
+    noteAr: "مجانية ورسمياً على متجر Steam فقط",
+    noteEn: "Free-to-play exclusively on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/730/CounterStrike_2/" }
+    ]
+  },
+  {
+    slug: "rocket_league",
+    name: "Rocket League",
+    ar: "روكيت ليغ",
+    emoji: "🚀",
+    cat: "pc",
+    price: "free",
+    ch: "#🚀・rocket-league-chat",
+    col: "#3B82F6",
+    noteAr: "مجانية على متجر Epic Games",
+    noteEn: "Free-to-play via Epic Games Store",
+    links: [
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/rocket-league" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.rocketleague.com/" }
+    ]
+  },
+  {
+    slug: "apex_legends",
+    name: "Apex Legends",
+    ar: "أبيكس ليجندز",
+    emoji: "🦅",
+    cat: "pc",
+    price: "free",
+    ch: "#🦅・apex-legends-chat",
+    col: "#DC2626",
+    noteAr: "باتل رويال مجانية على Steam و EA App",
+    noteEn: "Free hero battle royale on Steam & EA App",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1172470/Apex_Legends/" },
+      { type: "ea", labelAr: "EA App", labelEn: "EA App", url: "https://www.ea.com/games/apex-legends" }
+    ]
+  },
+  {
+    slug: "league_of_legends",
+    name: "League of Legends",
+    ar: "ليغ أوف ليجندز",
+    emoji: "🧙",
+    cat: "pc",
+    price: "free",
+    ch: "#🧙・league-of-legends-chat",
+    col: "#C29A45",
+    noteAr: "لعبة MOBA المجانية من Riot Games",
+    noteEn: "Classic free MOBA by Riot Games",
+    links: [
+      { type: "riot", labelAr: "Riot (الموقع الرسمي)", labelEn: "Riot Official", url: "https://www.leagueoflegends.com/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/league-of-legends" }
+    ]
+  },
+  {
+    slug: "dota2",
+    name: "Dota 2",
+    ar: "دوتا 2",
+    emoji: "🛡️",
+    cat: "pc",
+    price: "free",
+    ch: "#🛡️・dota-2-chat",
+    col: "#E11D48",
+    noteAr: "مجانية بالكامل على متجر Steam",
+    noteEn: "Completely free on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/570/Dota_2/" }
+    ]
+  },
+  {
+    slug: "overwatch2",
+    name: "Overwatch 2",
+    ar: "أوفرواتش 2",
+    emoji: "🦾",
+    cat: "pc",
+    price: "free",
+    ch: "#🦾・overwatch-2-chat",
+    col: "#F97316",
+    noteAr: "مجانية على Steam و Battle.net",
+    noteEn: "Free-to-play on Steam & Battle.net",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/2357570/Overwatch_2/" },
+      { type: "battlenet", labelAr: "Battle.net", labelEn: "Battle.net", url: "https://overwatch.blizzard.com/" }
+    ]
+  },
+  {
+    slug: "phasmophobia",
+    name: "Phasmophobia",
+    ar: "فازمو فوبيا",
+    emoji: "👻",
+    cat: "pc",
+    price: "paid",
+    ch: "#👻・phasmophobia-chat",
+    col: "#4CADD0",
+    noteAr: "لعبة رعب تعاوني مع الأصدقاء على Steam",
+    noteEn: "Co-op ghost hunting horror on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/739630/Phasmophobia/" }
+    ]
+  },
+  {
+    slug: "repo",
+    name: "R.E.P.O.",
+    ar: "ريبو",
+    emoji: "🤖",
+    cat: "pc",
+    price: "paid",
+    ch: "#🤖・repo-chat",
+    col: "#22D3EE",
+    noteAr: "رعب وكوميديا جماعية أونلاين على Steam",
+    noteEn: "Co-op online horror comedy on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/3241660/REPO/" }
+    ]
+  },
+  {
+    slug: "elden_ring",
+    name: "Elden Ring",
+    ar: "إلدن رينغ",
+    emoji: "💍",
+    cat: "pc",
+    price: "paid",
+    ch: "#💍・elden-ring-chat",
+    col: "#E6D7D7",
+    noteAr: "أكشن RPG شهيرة متوفرة على Steam",
+    noteEn: "Award-winning action RPG on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1245620/ELDEN_RING/" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://en.bandainamcoent.eu/elden-ring/elden-ring" }
+    ]
+  },
+  {
+    slug: "l4d2",
+    name: "Left 4 Dead 2",
+    ar: "ليفت فور ديد 2",
+    emoji: "🧟",
+    cat: "pc",
+    price: "paid",
+    ch: "#🧟・left-4-dead-2-chat",
+    col: "#D4843D",
+    noteAr: "كلاسيكية البقاء التعاوني ضد الزومبي",
+    noteEn: "Classic 4-player co-op zombie survival",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/550/Left_4_Dead_2/" }
+    ]
+  },
+  {
+    slug: "forza_horizon",
+    name: "Forza Horizon 5",
+    ar: "فورزا هورايزن",
+    emoji: "🏎️",
+    cat: "pc",
+    price: "paid",
+    ch: "#🏎️・forza-horizon-chat",
+    col: "#A855F7",
+    noteAr: "سباقات عالم مفتوح على Steam و Xbox Store",
+    noteEn: "Open-world racing on Steam & Xbox Store",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1551360/Forza_Horizon_5/" },
+      { type: "xbox", labelAr: "Xbox / Microsoft", labelEn: "Xbox / Microsoft", url: "https://www.xbox.com/games/forza-horizon-5" }
+    ]
+  },
+  {
+    slug: "fifa",
+    name: "EA Sports FC (FIFA)",
+    ar: "فيفا",
+    emoji: "⚽",
+    cat: "pc",
+    price: "paid",
+    ch: "#⚽・fifa-chat",
+    col: "#16A34A",
+    noteAr: "النسخة الرسمية لكرة القدم على Steam و Epic و EA",
+    noteEn: "Official EA football series on Steam, Epic & EA",
+    links: [
+      { type: "official", labelAr: "الموقع الرسمي (EA)", labelEn: "Official EA Site", url: "https://www.ea.com/games/ea-sports-fc" },
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/search/?term=EA+SPORTS+FC" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/browse?q=EA%20SPORTS%20FC" }
+    ]
+  },
+  {
+    slug: "among_us",
+    name: "Among Us",
+    ar: "أمونغ أس",
+    emoji: "🔪",
+    cat: "pc",
+    price: "free",
+    ch: "#🔪・among-us-chat",
+    col: "#EF4444",
+    noteAr: "مجانية على الموبايل ومدفوعة على Steam/Epic",
+    noteEn: "Free on Mobile, paid on Steam & Epic Games",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.innersloth.spacemafia" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/among-us/id1351168404" },
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/945360/Among_Us/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/among-us" }
+    ]
+  },
+
+  // ==================== EXTRA POPULAR GAMES (+16 = 44 TOTAL) ====================
+  {
+    slug: "genshin_impact", name: "Genshin Impact", ar: "قنشن إمباكت", emoji: "✨", cat: "pc", price: "free", ch: "#🎮・games", col: "#38BDF8", noBanner: true,
+    noteAr: "عالم مفتوح RPG مجانية على PC والموبايل", noteEn: "Free open-world action RPG on PC & Mobile",
+    links: [
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://genshin.hoyoverse.com/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/genshin-impact" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.miHoYo.GenshinImpact" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/genshin-impact/id1517783697" }
+    ]
+  },
+  {
+    slug: "honkai_star_rail", name: "Honkai: Star Rail", ar: "هونكاي ستار ريل", emoji: "🌠", cat: "pc", price: "free", ch: "#🎮・games", col: "#A78BFA", noBanner: true,
+    noteAr: "RPG فضائية مجانية برسوم أنمي خارقة", noteEn: "Free sci-fi turn-based RPG by HoYoverse",
+    links: [
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://hsr.hoyoverse.com/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/honkai-star-rail" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.HoYoverse.hkrpgoversea" }
+    ]
+  },
+  {
+    slug: "marvel_rivals", name: "Marvel Rivals", ar: "مارفل رايفلز", emoji: "🦸", cat: "pc", price: "free", ch: "#🎮・games", col: "#F43F5E", noBanner: true,
+    noteAr: "شوتر أبطال 6v6 مجانية وسريعة على Steam/Epic", noteEn: "Free 6v6 superhero shooter on Steam & Epic",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/2767030/Marvel_Rivals/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/marvel-rivals-182004" }
+    ]
+  },
+  {
+    slug: "warzone", name: "Call of Duty: Warzone", ar: "وارزون", emoji: "🪖", cat: "pc", price: "free", ch: "#🎮・games", col: "#22C55E", noBanner: true,
+    noteAr: "باتل رويال مجانية على Steam و Battle.net", noteEn: "Free-to-play battle royale on Steam & Battle.net",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1962663/Call_of_Duty_Warzone/" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.callofduty.com/warzone" }
+    ]
+  },
+  {
+    slug: "warframe", name: "Warframe", ar: "وارفريم", emoji: "⚔️", cat: "pc", price: "free", ch: "#🎮・games", col: "#06B6D4", noBanner: true,
+    noteAr: "أكشن فضائية مجانية Co-op بمحتوى ضخم جداً", noteEn: "Massive free co-op sci-fi action shooter",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/230410/Warframe/" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.warframe.com/" }
+    ]
+  },
+  {
+    slug: "destiny_2", name: "Destiny 2", ar: "ديستني 2", emoji: "🪐", cat: "pc", price: "free", ch: "#🎮・games", col: "#818CF8", noBanner: true,
+    noteAr: "لعبة شوتر وRaids فضائية مجانية", noteEn: "Free sci-fi MMO FPS with raids & PvP",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1085660/Destiny_2/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/destiny-2" }
+    ]
+  },
+  {
+    slug: "rainbow_six", name: "Rainbow Six Siege", ar: "رينبو سيكس سيج", emoji: "🛡️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F59E0B", noBanner: true,
+    noteAr: "شوتر تكتيكية 5v5 مشهورة على Steam/Ubisoft", noteEn: "Tactical 5v5 FPS on Steam & Ubisoft Connect",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/359550/Tom_Clancys_Rainbow_Six_Siege/" },
+      { type: "official", labelAr: "Ubisoft الرسمي", labelEn: "Official Ubisoft", url: "https://www.ubisoft.com/game/rainbow-six/siege" }
+    ]
+  },
+  {
+    slug: "rust", name: "Rust", ar: "راست", emoji: "🏚️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EA580C", noBanner: true,
+    noteAr: "بقاء وبناء وغارات PvP أونلاين على Steam", noteEn: "Hardcore multiplayer survival & base raiding",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/252490/Rust/" }
+    ]
+  },
+  {
+    slug: "dead_by_daylight", name: "Dead by Daylight", ar: "ديد باي دايلايت", emoji: "🎃", cat: "pc", price: "paid", ch: "#🎮・games", col: "#DC2626", noBanner: true,
+    noteAr: "رعب 4v1 مثالية لسهرات السكواد والضحك", noteEn: "4v1 asymmetrical horror game for squad nights",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/381210/Dead_by_Daylight/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/dead-by-daylight" }
+    ]
+  },
+  {
+    slug: "terraria", name: "Terraria", ar: "تيراريا", emoji: "🌳", cat: "pc", price: "paid", ch: "#🎮・games", col: "#10B981", noBanner: true,
+    noteAr: "مغامرة وبناء وقتال زعماء خفيفة وتعمل على أي جهاز", noteEn: "Iconic 2D sandbox adventure — runs on any PC",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/105600/Terraria/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.and.games505.TerrariaPaid" }
+    ]
+  },
+  {
+    slug: "stardew_valley", name: "Stardew Valley", ar: "ستاردو فالي", emoji: "🌾", cat: "pc", price: "paid", ch: "#🎮・games", col: "#84CC16", noBanner: true,
+    noteAr: "لعبة مزرعة واسترخاء Co-op أسطورية", noteEn: "Beloved cozy farming sim with co-op multiplayer",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/413150/Stardew_Valley/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.chucklefish.stardewvalley" }
+    ]
+  },
+  {
+    slug: "clash_royale", name: "Clash Royale", ar: "كلاش رويال", emoji: "🏰", cat: "mobile", price: "free", ch: "#🎮・games", col: "#3B82F6", noBanner: true,
+    noteAr: "استراتيجية 1v1 و2v2 سريعة من Supercell", noteEn: "Fast 1v1 & 2v2 strategy card arena by Supercell",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.supercell.clashroyale" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/clash-royale/id1053012308" }
+    ]
+  },
+  {
+    slug: "clash_of_clans", name: "Clash of Clans", ar: "كلاش أوف كلانس", emoji: "🛡️", cat: "mobile", price: "free", ch: "#🎮・games", col: "#F59E0B", noBanner: true,
+    noteAr: "بناء القرية وحروب الكلانات الكلاسيكية", noteEn: "Classic village building & clan wars",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.supercell.clashofclans" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/clash-of-clans/id529479190" }
+    ]
+  },
+  {
+    slug: "wild_rift", name: "LoL: Wild Rift", ar: "وايلد ريفت", emoji: "⚡", cat: "mobile", price: "free", ch: "#🎮・games", col: "#0EA5E9", noBanner: true,
+    noteAr: "نسخة الموبايل الرسمية لـ League of Legends", noteEn: "Official mobile League of Legends MOBA",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.riotgames.league.wildrift" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/league-of-legends-wild-rift/id1480616990" }
+    ]
+  },
+  {
+    slug: "geometry_dash", name: "Geometry Dash", ar: "جيومتري داش", emoji: "🔺", cat: "mobile", price: "paid", ch: "#🎮・games", col: "#22D3EE", noBanner: true,
+    noteAr: "إيقاع وتحدي تركيز عالي على PC والموبايل", noteEn: "Rhythm-based precision platformer",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/322170/Geometry_Dash/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.robtopx.geometryjump" }
+    ]
+  },
+  {
+    slug: "trackmania", name: "Trackmania", ar: "تراك مانيا", emoji: "🏁", cat: "pc", price: "free", ch: "#🎮・games", col: "#34D399", noBanner: true,
+    noteAr: "سباقات أركيد تنافسية مجانية على PC", noteEn: "Free competitive arcade racing on PC",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/2225070/Trackmania/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/trackmania" }
+    ]
+  },
+
+  // ==================== EXTRA LEGENDS (+12 = 56 TOTAL) ====================
+  {
+    slug: "cyberpunk_2077", name: "Cyberpunk 2077", ar: "سايبربانك 2077", emoji: "🌃", cat: "pc", price: "paid", ch: "#🎮・games", col: "#FACC15", noBanner: true,
+    noteAr: "عالم مستقبلي ضخم وقصة مذهلة على Steam/GOG/Epic", noteEn: "Stunning futuristic open-world RPG",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1091500/Cyberpunk_2077/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/cyberpunk-2077" }
+    ]
+  },
+  {
+    slug: "rdr2", name: "Red Dead Redemption 2", ar: "ريد ديد ريدمبشن 2", emoji: "🤠", cat: "pc", price: "paid", ch: "#🎮・games", col: "#DC2626", noBanner: true,
+    noteAr: "أعظم قصة وعالم مفتوح واقعي على Steam/Rockstar", noteEn: "Masterpiece Western open-world epic",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/" },
+      { type: "rockstar", labelAr: "Rockstar Games", labelEn: "Rockstar Games", url: "https://store.rockstargames.com/game/buy-red-dead-redemption-2" }
+    ]
+  },
+  {
+    slug: "baldurs_gate_3", name: "Baldur's Gate 3", ar: "بالدرز غيت 3", emoji: "🐉", cat: "pc", price: "paid", ch: "#🎮・games", col: "#D97706", noBanner: true,
+    noteAr: "لعبة السنة RPG مع Co-op أسطوري", noteEn: "Game of the Year RPG with epic co-op",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1086940/Baldurs_Gate_3/" }
+    ]
+  },
+  {
+    slug: "dark_souls_3", name: "Dark Souls III", ar: "دارك سولز 3", emoji: "🔥", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EA580C", noBanner: true,
+    noteAr: "تحفة التحدي والزعماء من FromSoftware", noteEn: "Iconic boss-rush action RPG classic",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/374320/DARK_SOULS_III/" }
+    ]
+  },
+  {
+    slug: "hollow_knight", name: "Hollow Knight", ar: "هولو نايت", emoji: "🦋", cat: "pc", price: "paid", ch: "#🎮・games", col: "#6366F1", noBanner: true,
+    noteAr: "خفيفة، رخيصة، ومن أفضل ألعاب الإندي بالتاريخ", noteEn: "Lightweight indie masterpiece on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/367520/Hollow_Knight/" }
+    ]
+  },
+  {
+    slug: "hades", name: "Hades", ar: "هادس", emoji: "⚡", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F43F5E", noBanner: true,
+    noteAr: "أكشن Roguelike سريعة وممتعة على أي PC", noteEn: "Fast-paced award-winning roguelike",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1145360/Hades/" },
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/hades" }
+    ]
+  },
+  {
+    slug: "lethal_company", name: "Lethal Company", ar: "ليثل كومباني", emoji: "🚀", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F97316", noBanner: true,
+    noteAr: "ضحك ورعب Co-op مع السكواد في الفويس!", noteEn: "Viral co-op horror-comedy for Discord squads",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1966720/Lethal_Company/" }
+    ]
+  },
+  {
+    slug: "palworld", name: "Palworld", ar: "بال وورلد", emoji: "🐾", cat: "pc", price: "paid", ch: "#🎮・games", col: "#38BDF8", noBanner: true,
+    noteAr: "بقاء وعالم مفتوح Co-op مع مخلوقات ممتعة", noteEn: "Open-world creature survival & crafting",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1623730/Palworld/" }
+    ]
+  },
+  {
+    slug: "sea_of_thieves", name: "Sea of Thieves", ar: "سي أوف ثيفز", emoji: "🏴‍☠️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#14B8A6", noBanner: true,
+    noteAr: "مغامرات قراصنة بالسفينة مع أصحابك", noteEn: "Co-op pirate adventures across open seas",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1172620/Sea_of_Thieves/" },
+      { type: "xbox", labelAr: "Xbox / Microsoft", labelEn: "Xbox / Microsoft", url: "https://www.xbox.com/games/sea-of-thieves" }
+    ]
+  },
+  {
+    slug: "tekken_8", name: "Tekken 8", ar: "تيكن 8", emoji: "🥊", cat: "pc", price: "paid", ch: "#🎮・games", col: "#E11D48", noBanner: true,
+    noteAr: "أشهر لعبة قتال 1v1 للبطولات والتحديات", noteEn: "Premier 1v1 3D fighting game for cups",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1778820/TEKKEN_8/" }
+    ]
+  },
+  {
+    slug: "street_fighter_6", name: "Street Fighter 6", ar: "ستريت فايتر 6", emoji: "💥", cat: "pc", price: "paid", ch: "#🎮・games", col: "#0EA5E9", noBanner: true,
+    noteAr: "قتال كلاسيكي متطوّر وتنافس أونلاين نقي", noteEn: "Modern iconic competitive fighter",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1364780/Street_Fighter_6/" }
+    ]
+  },
+  {
+    slug: "fall_guys", name: "Fall Guys", ar: "فول غايز", emoji: "🫘", cat: "pc", price: "free", ch: "#🎮・games", col: "#EC4899", noBanner: true,
+    noteAr: "مجانية وضحك بلا حدود على متجر Epic Games", noteEn: "Free party battle royale on Epic Games",
+    links: [
+      { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/fall-guys" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.fallguys.com/" }
+    ]
+  }
+];

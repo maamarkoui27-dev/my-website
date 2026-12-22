@@ -115,6 +115,56 @@
       navFeatures: "المميزات",
       navLevels: "الرتب",
       navGames: "الألعاب",
+      navDownloads: "تحميل الألعاب",
+      navHomeTab: "🏠 الرئيسية",
+      navDownloadsTab: "⬇️ التحميلات",
+      navMediaTab: "🎬 الميديا",
+      navLiveTab: "🔴 اللايفات",
+      ribbonText: "🚀 وصلنا LV.3 (24 بوست) و 344+ عضو! شاهد لايفات steex.b1 على Kick & TikTok",
+      ribbonDl: "⬇️ التحميلات",
+      ribbonMedia: "🎬 الميديا",
+      ribbonLive: "🔴 اللايفات",
+      switchDlTitle: "صفحة تحميل الألعاب",
+      switchDlSub: "روابط رسمية لكل الـ 28 لعبة ومن وين تحمّلها",
+      switchMediaTitle: "الأنمي والمانهوا والمشاهدة",
+      switchMediaSub: "ترشيحات + مفضلتك + غرف Watch Party",
+      switchLiveTitle: "صفحة اللايفات والحسابات",
+      switchLiveSub: "مشغّل Kick المباشر وحسابات steex.b1",
+      dockHome: "الرئيسية",
+      dockDl: "التحميلات",
+      dockMedia: "الميديا",
+      dockLive: "اللايفات",
+      statChannels: "قناة وغرفة صوتية",
+      statBoosts: "24 بوست للسيرفر",
+      statRoles: "رتبة منظّمة",
+      wheelTitle: "🎡 عجلة السهرة والتحدي العشوائي",
+      wheelDesc: "محتارين واش تديروا الليلة في الفويس؟ دور العجلة وخلي الحظ يقرر!",
+      wheelReady: "اضغط تدوير لاختيار نشاط الليلة!",
+      wheelReadySub: "ألعاب، بطولات، Watch Party، أو لايف مع steex.b1",
+      spinWheelBtn: "🎲 تدوير العجلة الآن",
+      scheduleTitle: "🗓️ أبرز فعاليات السيرفر الأسبوعية",
+      sc1t: "بثوث Kick & TikTok المباشرة",
+      sc1d: "إشعار تلقائي في #server-news و #راني-لايف عند فتح البث",
+      sc2t: "سهرات Watch Party (أنمي & أفلام)",
+      sc2d: "تصويت مسبق بـ /poll ومشاهدة جماعية بجودة 96kbps",
+      sc3t: "بطولات وكاستم السكوادات",
+      sc3d: "تجمّع داخل 📢・قاعة-الفعاليات مع تحكيم الإدارة",
+      sc4t: "جلسات الدراسة والمراجعة",
+      sc4d: "غرف #study-chat و Study Voice الهادئة يومياً",
+      smapTag: "خريطة السيرفر الحية",
+      smapTitle: "استكشف أقسام ورومات السيرفر قبل الدخول",
+      smapDesc: "121+ قناة وغرفة صوتية موزعة على 26 قسماً منظّماً — اضغط على أي تبويب لتصفّح الغرف",
+      bioTag: "🪪 أداة بطاقة اللاعب",
+      bioTitle: "صمّم بطاقتك الشخصية قبل /setbio",
+      bioDesc: "جرّب كيف ستظهر بطاقتك داخل ديسكورد وانسخ معلوماتك جاهزة في ثانية",
+      bbLblName: "اسمك / اللقب",
+      bbLblGames: "ألعابك المفضلة",
+      bbLblBio: "نبذة قصيرة (Bio)",
+      bbLblSteam: "Steam (رابط أو Friend Code)",
+      bbLblRiot: "Riot / Epic / PSN",
+      bbLblMobile: "Mobile IDs (FF • PUBG • MLBB)",
+      copyBioBtn: "📋 نسخ البطاقة الجاهزة",
+      bioPrevHead: "👀 معاينة مباشرة داخل ديسكورد",
       navTools: "أدوات السكواد",
       navFaq: "الأسئلة",
       navJoinBtn: "دخول الديسكورد",
@@ -136,8 +186,6 @@
       ctaJoin: "انضم للسيرفر الآن",
       ctaCopy: "نسخ رابط الدعوة",
       statGames: "لعبة متخصصة",
-      statChannels: "قناة وغرفة صوتية",
-      statBoosts: "14 بوست للسيرفر",
       statProtect: "حماية ودعم فني",
       socialsTag: "حسابات الأونر والسيرفر",
       socialsTitle: "تواصل معنا في كل المنصات",
@@ -191,6 +239,8 @@
       filterAll: "الكل (28)",
       filterMobile: "ألعاب الموبايل (10)",
       filterPc: "الكمبيوتر والمنصات المشتركة (18)",
+      openDownloadsPageBtn: "⬇️ صفحة تحميل الألعاب",
+      gameDownloadMini: "تحميل ⬇",
       randomGameBtn: "🎲 واش نلعبو؟",
       randomPickLabel: "اختيار الليلة العشوائي:",
       randomUseLfgBtn: "🔥 جهّز طلب سكواد",
@@ -240,6 +290,56 @@
       navFeatures: "Features",
       navLevels: "Ranks",
       navGames: "Games",
+      navDownloads: "Downloads",
+      navHomeTab: "🏠 Home",
+      navDownloadsTab: "⬇️ Downloads",
+      navMediaTab: "🎬 Media",
+      navLiveTab: "🔴 Live",
+      ribbonText: "🚀 Now LV.3 (24 Boosts) & 344+ Members! Catch steex.b1 Live on Kick & TikTok",
+      ribbonDl: "⬇️ Downloads",
+      ribbonMedia: "🎬 Media",
+      ribbonLive: "🔴 Live",
+      switchDlTitle: "Game Downloads Page",
+      switchDlSub: "Official store links for all 28 games",
+      switchMediaTitle: "Anime, Manhwa & Watch Party",
+      switchMediaSub: "Curated picks, Watchlist & Watch Party rooms",
+      switchLiveTitle: "Live & Socials Page",
+      switchLiveSub: "Embedded Kick player & steex.b1 links",
+      dockHome: "Home",
+      dockDl: "Downloads",
+      dockMedia: "Media",
+      dockLive: "Live",
+      statChannels: "Channels & VCs",
+      statBoosts: "24 Server Boosts",
+      statRoles: "Organized Roles",
+      wheelTitle: "🎡 Squad Night Challenge Wheel",
+      wheelDesc: "Can't decide what to play tonight? Spin the wheel and let fate pick!",
+      wheelReady: "Press Spin to pick tonight's activity!",
+      wheelReadySub: "Games, tournaments, Watch Party or steex.b1 live",
+      spinWheelBtn: "🎲 Spin the Wheel",
+      scheduleTitle: "🗓️ Weekly Community Highlights",
+      sc1t: "Kick & TikTok Live Streams",
+      sc1d: "Auto alerts in #server-news & #راني-لايف when live starts",
+      sc2t: "Watch Party Nights (Anime & Movies)",
+      sc2d: "Vote via /poll and watch together at 96kbps",
+      sc3t: "Tournaments & Custom Lobbies",
+      sc3d: "Gather in 📢・قاعة-الفعاليات with staff hosting",
+      sc4t: "Daily Study & Focus Sessions",
+      sc4d: "Quiet #study-chat & Study Voice lounge every day",
+      smapTag: "LIVE SERVER MAP",
+      smapTitle: "Explore Our Discord Rooms Before Joining",
+      smapDesc: "121+ channels across 26 organized categories — tap any tab to browse",
+      bioTag: "🪪 PLAYER CARD BUILDER",
+      bioTitle: "Preview Your Card Before /setbio",
+      bioDesc: "See how your embed looks in Discord and copy your info instantly",
+      bbLblName: "Name / Nickname",
+      bbLblGames: "Favorite Games",
+      bbLblBio: "Short Bio",
+      bbLblSteam: "Steam (URL or Friend Code)",
+      bbLblRiot: "Riot / Epic / PSN",
+      bbLblMobile: "Mobile IDs (FF • PUBG • MLBB)",
+      copyBioBtn: "📋 Copy Ready Card",
+      bioPrevHead: "👀 Live Discord Embed Preview",
       navTools: "Squad Tools",
       navFaq: "FAQ",
       navJoinBtn: "Join Discord",
@@ -261,8 +361,6 @@
       ctaJoin: "Join Discord Server",
       ctaCopy: "Copy Invite Link",
       statGames: "Dedicated Games",
-      statChannels: "Channels & VCs",
-      statBoosts: "14 Server Boosts",
       statProtect: "Security & Support",
       socialsTag: "OWNER & SERVER LINKS",
       socialsTitle: "Connect Across All Platforms",
@@ -316,6 +414,8 @@
       filterAll: "All (28)",
       filterMobile: "Mobile Arena (10)",
       filterPc: "PC & Crossplay (18)",
+      openDownloadsPageBtn: "⬇️ Game Downloads Page",
+      gameDownloadMini: "Download ⬇",
       randomGameBtn: "🎲 Random Pick",
       randomPickLabel: "Tonight's Random Pick:",
       randomUseLfgBtn: "🔥 Build LFG Invite",
@@ -354,7 +454,14 @@
     }
   };
 
-  let lang = "ar";
+  let lang = (() => {
+    try {
+      const saved = localStorage.getItem("eclipse_lang");
+      return saved === "en" ? "en" : "ar";
+    } catch (_) {
+      return "ar";
+    }
+  })();
   let currentFilter = "all";
   let selectedRankIdx = 0;
 
@@ -391,15 +498,15 @@
     const pTtUrl = p.tiktok?.url || "https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii";
     const pIgUrl = p.instagram?.url || "https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn";
 
-    ["cardPersonalKick", "footPersonalKick", "heroKickPill"].forEach(id => {
+    ["cardPersonalKick", "footPersonalKick", "heroKickPill", "topKickIcon", "drawerKick"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.href = pKickUrl;
     });
-    ["cardPersonalTiktok", "footPersonalTiktok", "heroTiktokPill"].forEach(id => {
+    ["cardPersonalTiktok", "footPersonalTiktok", "heroTiktokPill", "topTiktokIcon", "drawerTiktok"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.href = pTtUrl;
     });
-    ["cardPersonalInstagram", "footPersonalInstagram", "heroIgPill"].forEach(id => {
+    ["cardPersonalInstagram", "footPersonalInstagram", "heroIgPill", "topInstagramIcon", "drawerInstagram"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.href = pIgUrl;
     });
@@ -548,7 +655,7 @@
         : (g.cat === "mobile" ? "MOBILE" : "PC / CROSSPLAY");
       card.innerHTML = `
         <div class="game-banner-wrap">
-          <img src="assets/games/${g.slug}.jpg" alt="${g.name}" class="game-banner-img" loading="lazy" />
+          <img src="assets/games/${g.slug}.webp" alt="${g.name}" class="game-banner-img" loading="lazy" decoding="async" />
         </div>
         <div class="game-card-body">
           <div class="game-top">
@@ -556,7 +663,10 @@
             <span class="game-plat">${platLabel}</span>
           </div>
           <div class="game-name">${g.name}${lang === "ar" && g.ar ? ` <span class="game-ar-sub">• ${g.ar}</span>` : ""}</div>
-          <div class="game-chan">${g.ch}</div>
+          <div class="game-card-foot">
+            <div class="game-chan">${g.ch}</div>
+            <a href="downloads.html#${g.slug}" class="game-dl-mini">${I18N[lang].gameDownloadMini}</a>
+          </div>
         </div>
       `;
       grid.appendChild(card);
@@ -644,8 +754,8 @@
     });
   }
 
-  let liveMembers = cfg.fallbackMembers || 318;
-  let liveOnline = cfg.fallbackOnline || 46;
+  let liveMembers = cfg.fallbackMembers || 344;
+  let liveOnline = cfg.fallbackOnline || 55;
 
   function updateLiveStats(members, online) {
     liveMembers = members;
@@ -698,6 +808,7 @@
     if (window.__renderGameSelectOptions) window.__renderGameSelectOptions();
     if (window.__updateLfgPreview) window.__updateLfgPreview();
     if (window.__syncQuranLang) window.__syncQuranLang();
+    if (window.__refreshHomeExtras) window.__refreshHomeExtras();
     const toggleBtn = document.getElementById("toggleKickPlayerBtn");
     if (toggleBtn) {
       toggleBtn.textContent = toggleBtn.dataset.open === "1" ? dict.closeKickPlayerBtn : dict.openKickPlayerBtn;
@@ -844,51 +955,16 @@
     };
   }
 
-  function initStars() {
-    const canvas = document.getElementById("starsCanvas");
-    const ctx = canvas.getContext("2d");
-    let w, h, stars;
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      stars = Array.from({ length: 70 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 1.6 + 0.4,
-        vy: Math.random() * 0.2 + 0.05,
-        a: Math.random() * 0.7 + 0.2,
-      }));
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (const s of stars) {
-        s.y -= s.vy;
-        if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
-        ctx.fillStyle = `rgba(196, 181, 253, ${s.a})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
-
-    window.addEventListener("resize", resize);
-    resize();
-    draw();
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     wireSocialLinks();
     initSquadBuilder();
     initQuranPlayer();
     applyLang();
     fetchDiscordCounts();
-    initStars();
 
     document.getElementById("langBtn").addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";
+      try { localStorage.setItem("eclipse_lang", lang); } catch (_) {}
       applyLang();
     });
 
