@@ -1,7 +1,7 @@
-// ECLIPSE EC — Live Discord Server Radar (Voice Channels, Online Members, Staff Team & Hall of Fame)
+// ECLIPSE EC — Live Discord Server Radar (Zero-truncation Voice Channels, ALL Member Levels Leaderboard & Staff Team)
 (function () {
   const cfg = window.ECLIPSE_CONFIG || {};
-  const gData = window.ECLIPSE_GUILD_DATA || { staff: [], topXp: [] };
+  const gData = window.ECLIPSE_GUILD_DATA || { staff: [], topXp: [], allLevels: [] };
   const guildId = cfg.guildId || "1348700932367454249";
   const inviteUrl = cfg.socials?.discord?.url || "https://discord.gg/Xsfa9tuRNf";
   const WIDGET_URL = `https://discord.com/api/v10/guilds/${guildId}/widget.json`;
@@ -11,6 +11,7 @@
 
   let lastWidget = null;
   let refreshTimer = 0;
+  let prevVcUsers = null; // tracks who was already in VC to highlight instant joins!
 
   function statusClass(st) {
     if (st === "online") return "st-online";
@@ -33,7 +34,7 @@
     const members = Array.isArray(data?.members) ? data.members : [];
     const inVcMembers = members.filter(m => m.channel_id);
 
-    // Group members by channel_id
+    // Group EVERY member by channel_id — zero truncation!
     const byCh = new Map();
     channels.forEach(c => byCh.set(c.id, { ...c, users: [] }));
     inVcMembers.forEach(m => {
@@ -48,31 +49,54 @@
     if (inVcEl) inVcEl.textContent = String(inVcMembers.length);
     if (vcCntEl) vcCntEl.textContent = String(channels.length);
 
-    // Update Hero live pill too if present
     const heroInVc = document.getElementById("heroInVcCount");
     if (heroInVc) heroInVc.textContent = String(inVcMembers.length);
 
+    // Detect newly joined VC members for instant highlighting ("لي يدخل تبان ديراكت")
+    const chNames = new Map(channels.map(c => [c.id, c.name]));
+    const curIds = new Set(inVcMembers.map(m => m.id || m.username));
+    const newlyJoined = new Set();
+    if (prevVcUsers !== null) {
+      inVcMembers.forEach(m => {
+        const k = m.id || m.username;
+        if (!prevVcUsers.has(k)) newlyJoined.add(k);
+      });
+      if (newlyJoined.size > 0 && newlyJoined.size <= 3) {
+        const first = inVcMembers.find(m => newlyJoined.has(m.id || m.username));
+        if (first) {
+          const rName = chNames.get(first.channel_id) || "Voice";
+          window.__eclipseToast?.(
+            isEn() ? `🎧 ${first.username} joined ${rName}!` : `🎧 ${first.username} دخل الآن إلى ${rName}!`,
+            3000
+          );
+        }
+      }
+    }
+    prevVcUsers = curIds;
+
     if (updEl) {
-      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      updEl.textContent = isEn() ? `Live • Updated ${nowStr}` : `مباشر • آخر تحديث ${nowStr}`;
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      updEl.textContent = isEn() ? `Live • ${nowStr}` : `مباشر • ${nowStr}`;
     }
 
-    // Active Voice Rooms (with avatars + soundwave + join button)
+    // Active Voice Rooms — shows 100% of everyone inside every room!
     if (activeChs.length) {
       activeWrap.innerHTML = activeChs.map(ch => {
         const usersHtml = ch.users.map(u => {
           const av = esc(u.avatar_url || "https://cdn.discordapp.com/embed/avatars/0.png");
           const nm = esc(u.username || "Member");
+          const isNew = newlyJoined.has(u.id || u.username);
           const flagsRaw = (u.self_mute || u.mute ? "🔇" : "") + (u.self_deaf || u.deaf ? "🔕" : "");
           const flagsHtml = flagsRaw ? '<span class="dc-flags">' + flagsRaw + "</span>" : "";
+          const newHtml = isNew ? '<span class="new-vc-tag">NEW</span>' : "";
           const game = u.game?.name ? '<small class="dc-user-game">🎮 ' + esc(u.game.name) + "</small>" : "";
-          return `<div class="dc-vc-user">
+          return `<div class="dc-vc-user${isNew ? " is-new" : ""}">
             <div class="dc-av-wrap">
               <img src="${av}" alt="${nm}" loading="lazy" width="34" height="34" />
               <span class="dc-st-dot ${statusClass(u.status)}"></span>
             </div>
             <div class="dc-user-info">
-              <span class="dc-user-name">${nm} ${flagsHtml}</span>
+              <span class="dc-user-name">${nm} ${newHtml}${flagsHtml}</span>
               ${game}
             </div>
           </div>`;
@@ -98,20 +122,19 @@
       </div>`;
     }
 
-    // Compact chips for empty public voice rooms
     if (emptyWrap) {
       emptyWrap.innerHTML = emptyChs.map(ch =>
         `<a href="https://discord.com/channels/${guildId}/${esc(ch.id)}" target="_blank" rel="noopener noreferrer" class="dc-empty-chip">${esc(ch.name)}</a>`
       ).join("");
     }
 
-    // Online members avatar strip (prioritize those currently playing a game!)
+    // Online members strip — shows ALL online members (no .slice(0, 24) cutoff!)
     if (onlineStrip) {
-      const sorted = [...members].sort((a, b) => (b.game ? 1 : 0) - (a.game ? 1 : 0) || (b.channel_id ? 1 : 0) - (a.channel_id ? 1 : 0));
-      onlineStrip.innerHTML = sorted.slice(0, 24).map(u => {
+      const sorted = [...members].sort((a, b) => (b.channel_id ? 2 : 0) - (a.channel_id ? 2 : 0) || (b.game ? 1 : 0) - (a.game ? 1 : 0));
+      onlineStrip.innerHTML = sorted.map(u => {
         const av = esc(u.avatar_url || "https://cdn.discordapp.com/embed/avatars/0.png");
         const nm = esc(u.username || "Member");
-        const tag = u.game?.name ? `🎮 ${esc(u.game.name)}` : (u.channel_id ? (isEn() ? "In Voice" : "في فويس") : "");
+        const tag = u.channel_id ? (isEn() ? "🎧 In Voice" : "🎧 في فويس") : (u.game?.name ? `🎮 ${esc(u.game.name)}` : "");
         return `<div class="dc-online-chip" title="${nm}${tag ? " • " + tag : ""}">
           <div class="dc-av-wrap sm">
             <img src="${av}" alt="${nm}" loading="lazy" width="28" height="28" />
@@ -133,11 +156,13 @@
     try {
       const ctrl = new AbortController();
       const tm = setTimeout(() => ctrl.abort(), 7000);
-      const res = await fetch(`${WIDGET_URL}?_=${Date.now()}`, { signal: ctrl.signal });
+      const res = await fetch(`${WIDGET_URL}?cb=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
       clearTimeout(tm);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       lastWidget = await res.json();
       renderWidget(lastWidget);
+      window.__eclipseWidgetData = lastWidget;
+      window.dispatchEvent(new CustomEvent("eclipse:widget", { detail: lastWidget }));
     } catch (_) {
       if (activeWrap && !lastWidget) {
         activeWrap.innerHTML = `<div class="dc-vc-empty-state">
@@ -147,11 +172,10 @@
         </div>`;
       }
     } finally {
-      if (refreshBtn) setTimeout(() => refreshBtn.classList.remove("spinning"), 450);
+      if (refreshBtn) setTimeout(() => refreshBtn.classList.remove("spinning"), 350);
     }
   }
 
-  // Render real Staff Team Showcase from guild-data.js
   function renderStaffTeam() {
     const grid = document.getElementById("staffTeamGrid");
     if (!grid || !gData.staff?.length) return;
@@ -170,51 +194,88 @@
     }).join("");
   }
 
-  // Render real XP Hall of Fame Podium from guild-data.js
-  function renderHallOfFame() {
+  // Full Members Levels Leaderboard (ALL leveled members + Podium + Search!)
+  function renderHallOfFame(filterQuery = "") {
     const podium = document.getElementById("hofPodium");
     const list = document.getElementById("hofList");
-    if (!podium || !gData.topXp?.length) return;
+    const metaEl = document.getElementById("hofMeta");
+    const levels = (gData.allLevels && gData.allLevels.length) ? gData.allLevels : (gData.topXp || []);
+    if (!podium || !levels.length) return;
 
-    const top = gData.topXp;
+    const top = levels.slice(0, 3);
     const order = [top[1], top[0], top[2]].filter(Boolean);
     const ranks = top.length >= 3 ? [2, 1, 3] : [1, 2, 3];
 
     podium.innerHTML = order.map((m, idx) => {
       const rk = ranks[idx];
       const crown = rk === 1 ? "👑" : rk === 2 ? "🥈" : "🥉";
+      const nextXp = m.nextXp || Math.max(100, m.level * 100);
+      const pct = typeof m.pct === "number" ? m.pct : Math.min(100, Math.round((m.xp / nextXp) * 100));
       return `<div class="hof-spot place-${rk}">
         <div class="hof-crown">${crown}</div>
         <div class="hof-av"><img src="${esc(m.avatar)}" alt="${esc(m.name)}" loading="lazy" width="76" height="76" /></div>
         <strong>${esc(m.name)}</strong>
-        <span class="hof-lvl">Lv.${m.level} • ${m.xp} XP</span>
+        ${m.role ? `<span class="hof-role" style="--rc:${esc(m.roleCol || "#a78bfa")}">${esc(m.role)}</span>` : ""}
+        <span class="hof-lvl">Lv.${m.level} • ${m.xp}/${nextXp} XP</span>
+        <div class="hof-xp-track"><div class="hof-xp-fill" style="width:${pct}%"></div></div>
       </div>`;
     }).join("");
 
-    if (list && top.length > 3) {
-      list.innerHTML = top.slice(3, 6).map((m, i) => `
-        <div class="hof-row">
-          <span class="hof-num">#${i + 4}</span>
-          <img src="${esc(m.avatar)}" alt="${esc(m.name)}" loading="lazy" width="32" height="32" />
-          <strong>${esc(m.name)}</strong>
-          <span class="hof-lvl">Lv.${m.level} • ${m.xp} XP</span>
-        </div>
-      `).join("");
+    if (metaEl) {
+      metaEl.textContent = isEn()
+        ? `${levels.length} Ranked Members • Updated ${gData.updatedAt || "recently"}`
+        : `${levels.length} عضو مصنّف • آخر تحديث: ${gData.updatedAt || "حديثاً"}`;
+    }
+
+    if (list) {
+      const q = filterQuery.trim().toLowerCase();
+      const rows = levels.map((m, i) => ({ m, rank: i + 1 })).filter(({ m }) =>
+        !q || (m.name || "").toLowerCase().includes(q) || (m.username || "").toLowerCase().includes(q) || (m.role || "").toLowerCase().includes(q)
+      );
+      if (!rows.length) {
+        list.innerHTML = `<div class="games-empty">${isEn() ? "No matching member found." : "لا يوجد عضو مطابق للبحث."}</div>`;
+        return;
+      }
+      list.innerHTML = rows.map(({ m, rank }) => {
+        const nextXp = m.nextXp || Math.max(100, m.level * 100);
+        const pct = typeof m.pct === "number" ? m.pct : Math.min(100, Math.round((m.xp / nextXp) * 100));
+        const badge = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
+        return `<div class="hof-row${rank <= 3 ? " is-top3" : ""}">
+          <span class="hof-num">${badge}</span>
+          <img src="${esc(m.avatar)}" alt="${esc(m.name)}" loading="lazy" width="38" height="38" />
+          <div class="hof-user-col">
+            <div class="hof-user-line">
+              <strong>${esc(m.name)}</strong>
+              ${m.role ? `<span class="hof-role sm" style="--rc:${esc(m.roleCol || "#a78bfa")}">${esc(m.role)}</span>` : ""}
+            </div>
+            <div class="hof-xp-track sm"><div class="hof-xp-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="hof-score-col">
+            <span class="hof-lvl-pill">Lv.${m.level}</span>
+            <small>${m.xp}/${nextXp} XP (${pct}%)</small>
+          </div>
+        </div>`;
+      }).join("");
     }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     renderStaffTeam();
-    renderHallOfFame();
+    renderHallOfFame("");
+    document.getElementById("hofSearch")?.addEventListener("input", (e) => renderHallOfFame(e.target.value));
     fetchLiveWidget();
     document.getElementById("dcRefreshBtn")?.addEventListener("click", fetchLiveWidget);
     window.__syncLiveDiscordLang = () => {
       if (lastWidget) renderWidget(lastWidget);
+      renderHallOfFame(document.getElementById("hofSearch")?.value || "");
     };
-    // Refresh live voice presence every 35s (only while tab is visible)
+    // Fast 6s live auto-refresh + immediate refresh when returning to tab
     refreshTimer = setInterval(() => {
       if (!document.hidden) fetchLiveWidget();
-    }, 35000);
+    }, 6000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) fetchLiveWidget();
+    });
     window.addEventListener("beforeunload", () => clearInterval(refreshTimer));
   });
 })();

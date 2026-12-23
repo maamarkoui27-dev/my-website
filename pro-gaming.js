@@ -219,9 +219,9 @@
   ];
 
   function totalXpForLevel(lv) {
-    // Smooth standard RPG curve similar to leveling.py
+    // Matches cogs/leveling.py exactly: required_xp = level * 100
     let sum = 0;
-    for (let i = 0; i < lv; i++) sum += 5 * i * i + 50 * i + 100;
+    for (let i = 1; i < lv; i++) sum += i * 100;
     return sum;
   }
 
@@ -241,8 +241,8 @@
       let t = Math.max(c + 1, Math.min(50, Number(tgt.value) || 30));
       const perDay = Math.max(5, Math.min(500, Number(msg.value) || 40));
       const needXp = Math.max(0, totalXpForLevel(t) - totalXpForLevel(c));
-      // Avg 18 XP per message (with cooldown)
-      const needMsgs = Math.ceil(needXp / 18);
+      // Avg 10 XP per message (random 5..15 XP, 60s cooldown)
+      const needMsgs = Math.ceil(needXp / 10);
       const days = Math.max(1, Math.ceil(needMsgs / perDay));
       if (outXp) outXp.textContent = needXp.toLocaleString();
       if (outMsgs) outMsgs.textContent = `~${needMsgs.toLocaleString()}`;

@@ -76,6 +76,7 @@
       navHome: "🏠 الرئيسية",
       navDownloads: "⬇️ التحميلات",
       navMedia: "🎬 الميديا",
+      navSetups: "🖥️ التجميعات",
       navLive: "🔴 اللايفات",
       navJoinBtn: "دخول الديسكورد",
       ctaJoin: "انضم للسيرفر الآن",
@@ -105,7 +106,7 @@
       goHomeTitle: "العودة للرئيسية", goHomeSub: "خريطة السيرفر، الرتب، وأدوات السكواد",
       goDlTitle: "صفحة تحميل الألعاب", goDlSub: "روابط رسمية لكل الـ 28 لعبة",
       goLiveTitle: "صفحة اللايفات", goLiveSub: "مشغّل Kick وحسابات steex.b1",
-      dockHome: "الرئيسية", dockDl: "التحميلات", dockMedia: "الميديا", dockLive: "اللايفات",
+      dockHome: "الرئيسية", dockDl: "التحميلات", dockMedia: "الميديا", dockSetups: "التجميعات", dockLive: "اللايفات",
       footerCopy: "— ركن الأنمي والمانهوا والمشاهدة",
       saveLabel: "☆ حفظ", savedLabel: "★ محفوظ",
       doneLabel: "تمت المشاهدة", todoLabel: "لم يُشاهد",
@@ -116,6 +117,7 @@
       typeLabels: { anime: "🌸 أنمي", manhwa: "📖 مانهوا/مانغا", movie: "🍿 فيلم/مسلسل" },
       randPick: "اختيار السهرة العشوائي:",
       randSpin: "🔄 غيره!",
+      moodLbl: "🎭 اختار حسب مزاجك:",
     },
     en: {
       pageTitle: "Anime, Manhwa & Watch Party — ECLIPSE EC 🌑",
@@ -123,6 +125,7 @@
       navHome: "🏠 Home",
       navDownloads: "⬇️ Downloads",
       navMedia: "🎬 Media",
+      navSetups: "🖥️ Setups",
       navLive: "🔴 Live",
       navJoinBtn: "Join Discord",
       ctaJoin: "Join Discord Server",
@@ -152,7 +155,7 @@
       goHomeTitle: "Back to Home", goHomeSub: "Server map, ranks & squad tools",
       goDlTitle: "Game Downloads", goDlSub: "Official store links for 28 games",
       goLiveTitle: "Live & Socials", goLiveSub: "Kick player & steex.b1 links",
-      dockHome: "Home", dockDl: "Downloads", dockMedia: "Media", dockLive: "Live",
+      dockHome: "Home", dockDl: "Downloads", dockMedia: "Media", dockSetups: "Setups", dockLive: "Live",
       footerCopy: "— Anime, Manhwa & Watch Party Hub",
       saveLabel: "☆ Save", savedLabel: "★ Saved",
       doneLabel: "Watched", todoLabel: "Unwatched",
@@ -163,8 +166,11 @@
       typeLabels: { anime: "🌸 Anime", manhwa: "📖 Manhwa/Manga", movie: "🍿 Movie/Series" },
       randPick: "Tonight's Random Pick:",
       randSpin: "🔄 Spin Again",
+      moodLbl: "🎭 Filter by Mood:",
     },
   };
+
+  let curMood = null;
 
   let lang = (() => { try { return localStorage.getItem("eclipse_lang") === "en" ? "en" : "ar"; } catch (_) { return "ar"; } })();
   let curCat = "all";
@@ -205,8 +211,15 @@
 
     const list = allItems().filter(item => {
       const catOk = curCat === "all" || (curCat === "saved" ? savedIds.has(item.id) : item.type === curCat);
+      const moodOk = !curMood || (
+        curMood === "action" ? (item.tags || []).some(t => /Action|Shonen|Hype|OP MC|War/i.test(t))
+        : curMood === "mystery" ? (item.tags || []).some(t => /Mystery|Thriller|Psychological|Mind|Strategy|Time/i.test(t))
+        : curMood === "chill" ? (item.tags || []).some(t => /Chill|Drama|Adventure|Wholesome|Classic/i.test(t))
+        : curMood === "comedy" ? (item.tags || []).some(t => /Comedy/i.test(t))
+        : (item.tags || []).some(t => /Murim|Samurai|Swordplay|Fights/i.test(t))
+      );
       const textOk = !q || item.title.toLowerCase().includes(q) || (item.ar || "").toLowerCase().includes(q) || (item.tags || []).some(t => t.toLowerCase().includes(q));
-      return catOk && textOk;
+      return catOk && moodOk && textOk;
     });
 
     grid.innerHTML = "";
@@ -227,6 +240,9 @@
       const desc = lang === "ar" ? (item.descAr || item.note || "") : (item.descEn || item.note || "");
 
       card.innerHTML = `
+        <div class="mp-poster-wrap">
+          <img src="assets/media/${item.id}.webp" alt="${item.title}" class="mp-poster-img" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" />
+        </div>
         <div class="mp-top">
           <span class="mp-type">${d.typeLabels[item.type] || item.type}</span>
           ${item.rating ? `<span class="mp-rating">⭐ ${item.rating}</span>` : ""}
@@ -322,6 +338,26 @@
     });
 
     document.getElementById("mediaSearch").addEventListener("input", render);
+
+    document.querySelectorAll("[data-mood]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-mood");
+        curMood = curMood === m ? null : m;
+        document.querySelectorAll("[data-mood]").forEach(b => b.classList.toggle("active", b.getAttribute("data-mood") === curMood));
+        render();
+      });
+    });
+
+    document.getElementById("exportWlBtn")?.addEventListener("click", () => {
+      const data = { saved: [...savedIds], watched: [...watchedIds], progress: epProgress, custom: customItems };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "eclipse-watchlist.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(lang === "ar" ? "📤 تم تصدير مفضلتك كملف JSON!" : "📤 Watchlist exported as JSON!");
+    });
 
     document.getElementById("copyWatchPollBtn").addEventListener("click", async () => {
       const cmd = lang === "ar"

@@ -54,6 +54,7 @@
         <a href="index.html" class="page-tab active-link" aria-current="page" data-i18n="navHomeTab">🏠 الرئيسية</a>
         <a href="downloads.html" class="page-tab" data-i18n="navDownloadsTab">⬇️ التحميلات</a>
         <a href="media.html" class="page-tab" data-i18n="navMediaTab">🎬 الميديا</a>
+        <a href="setups.html" class="page-tab" data-i18n="navSetupsTab">🖥️ التجميعات</a>
         <a href="live.html" class="page-tab" data-i18n="navLiveTab">🔴 اللايفات</a>
       </nav>
 
@@ -265,7 +266,7 @@
         <span>👥 <strong>344+ Members</strong></span>
         <span>🟢 <strong>Kick Live • steexff</strong></span>
         <span>🔴 <strong>TikTok Live • @steexb1</strong></span>
-        <span>🎮 <strong>28 Official Games</strong></span>
+        <span>🎮 <strong>56 Official Games</strong></span>
         <span>🎬 <strong>Anime &amp; Manhwa Hub</strong></span>
         <span>🍿 <strong>Watch Party 96kbps</strong></span>
         <span>🏆 <strong>Tournaments &amp; Brackets</strong></span>
@@ -275,7 +276,7 @@
         <span>👥 <strong>344+ Members</strong></span>
         <span>🟢 <strong>Kick Live • steexff</strong></span>
         <span>🔴 <strong>TikTok Live • @steexb1</strong></span>
-        <span>🎮 <strong>28 Official Games</strong></span>
+        <span>🎮 <strong>56 Official Games</strong></span>
         <span>🎬 <strong>Anime &amp; Manhwa Hub</strong></span>
         <span>🍿 <strong>Watch Party 96kbps</strong></span>
         <span>🏆 <strong>Tournaments &amp; Brackets</strong></span>
@@ -283,8 +284,21 @@
       </div>
     </div>
 
+    <!-- Quick Navigation Bar for Effortless Flow -->
+    <div id="quickJumpBar" class="quick-jump-bar" aria-label="اختصار الأقسام">
+      <div class="container qjb-inner">
+        <a href="#live-discord" class="qjb-pill">🔴 رادار الفويس</a>
+        <a href="#hall-of-fame" class="qjb-pill">🏆 لفلات الأعضاء</a>
+        <a href="#socials" class="qjb-pill">📡 لايفات الأونر</a>
+        <a href="#server-map" class="qjb-pill">🗺️ خريطة السيرفر</a>
+        <a href="#games" class="qjb-pill">🎮 الألعاب</a>
+        <a href="#tools" class="qjb-pill">🧰 أدوات إكليبس</a>
+        <a href="#staff-team" class="qjb-pill">👑 الإدارة</a>
+      </div>
+    </div>
+
     <!-- Live Discord Server Radar: Voice Channels & Online Activity -->
-    <section id="live-discord" class="section live-radar-section">
+        <section id="live-discord" class="section live-radar-section">
       <div class="container">
         <div class="section-head">
           <span class="section-tag">🔴 LIVE DISCORD RADAR</span>
@@ -311,8 +325,36 @@
       </div>
     </section>
 
-    <!-- Official Social Media Links -->
-    <section id="socials" class="section">
+    <section id="hall-of-fame" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">🏆 MEMBER LEVELS • HALL OF FAME</span>
+          <h2>لفلات الأعضاء ولوحة الشرف</h2>
+          <p>ترتيب كل أعضاء سيرفر ECLIPSE EC حسب مستواهم ونقاط التفاعل (XP) والرتبة الحالية — محدّث تلقائياً من البوت عبر <code>/web_sync</code>.</p>
+        </div>
+        <div id="hofPodium" class="hof-podium"></div>
+        <div class="hof-controls">
+          <span id="hofMeta" class="hof-meta"></span>
+          <input id="hofSearch" type="search" class="form-control hof-search" placeholder="ابحث عن اسم عضو أو رتبة..." />
+        </div>
+        <div id="hofList" class="hof-list"></div>
+      </div>
+    </section>
+
+    <section id="levels" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="lvlTag">مسار الترقية المجاني</span>
+          <h2 data-i18n="lvlTitle">رتب التفاعل والمكانة في السيرفر</h2>
+          <p data-i18n="lvlDesc">اضغط على أي رتبة لمعرفة شروط الحصول عليها ومزاياها</p>
+        </div>
+
+        <div id="ranksGrid" class="ranks-grid"></div>
+        <div id="rankDetailBox" class="rank-detail-box"></div>
+      </div>
+    </section>
+
+    <section id="socials" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-i18n="socialsTag">حسابات الأونر والسيرفر</span>
@@ -473,8 +515,7 @@
       </div>
     </section>
 
-    <!-- Server Highlights / Features Section -->
-    <section id="features" class="section section-alt">
+    <section id="features" class="section">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-i18n="featTag">أنظمة السيرفر</span>
@@ -522,22 +563,19 @@
       </div>
     </section>
 
-    <!-- Rank & Leveling Progression Roadmap -->
-    <section id="levels" class="section">
+    <section id="server-map" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-i18n="lvlTag">مسار الترقية المجاني</span>
-          <h2 data-i18n="lvlTitle">رتب التفاعل والمكانة في السيرفر</h2>
-          <p data-i18n="lvlDesc">اضغط على أي رتبة لمعرفة شروط الحصول عليها ومزاياها</p>
+          <span class="section-tag" data-i18n="smapTag">خريطة السيرفر الحية</span>
+          <h2 data-i18n="smapTitle">استكشف أقسام ورومات السيرفر قبل الدخول</h2>
+          <p data-i18n="smapDesc">121+ قناة وغرفة صوتية موزعة على 26 قسماً منظّماً — اضغط على أي تبويب لتصفّح الغرف</p>
         </div>
-
-        <div id="ranksGrid" class="ranks-grid"></div>
-        <div id="rankDetailBox" class="rank-detail-box"></div>
+        <div id="serverMapTabs" class="filter-pills smap-tabs" role="tablist"></div>
+        <div id="serverMapBody" class="smap-card"></div>
       </div>
     </section>
 
-    <!-- Interactive 28 Games Arena Explorer -->
-    <section id="games" class="section section-alt">
+    <section id="games" class="section">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-i18n="gamesTag">ساحات الألعاب الـ 28</span>
@@ -564,16 +602,24 @@
       </div>
     </section>
 
-    <!-- Interactive Squad Invitation Builder & Commands Cheatsheet -->
-    <section id="tools" class="section">
+    <section id="tools" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-i18n="toolsTag">أدوات السكواد والأوامر</span>
-          <h2 data-i18n="toolsTitle">جهّز طلب سكواد أو انسخ أهم أوامر البوت</h2>
-          <p data-i18n="toolsDesc">انسخ دعوة سكواد منسّقة للصقها مباشرة في السيرفر أو تعرّف على أشهر الأوامر السريعة</p>
+          <span class="section-tag" data-i18n="toolsTag">🧰 ECLIPSE PRO SUITE</span>
+          <h2 data-i18n="toolsTitle">مركز أدوات إكليبس المتكامل</h2>
+          <p data-i18n="toolsDesc">كل أدوات السكواد، البطولات، الكروس هير، الـ DNS والتنسيق في مكان واحد منظّم بـ 4 تبويبات سريعة!</p>
         </div>
 
-        <div class="tools-split">
+        <div class="suite-tabs" role="tablist" aria-label="أقسام الأدوات">
+          <button type="button" class="suite-tab active" data-suite-tab="tab-squad">🔥 السكواد والأوامر</button>
+          <button type="button" class="suite-tab" data-suite-tab="tab-bio">🪪 بطاقة /setbio والإنجازات</button>
+          <button type="button" class="suite-tab" data-suite-tab="tab-esports">🏆 البطولات والريفلكس</button>
+          <button type="button" class="suite-tab" data-suite-tab="tab-aim">🎯 الكروس هير والـ DNS والأدوات</button>
+        </div>
+
+        <div class="suite-panels">
+          <div id="tab-squad" class="suite-pane active">
+            <div class="tools-split">
           <div class="tool-box">
             <h3 data-i18n="lfgBoxTitle">🔥 صانع رسالة طلب السكواد</h3>
             <div class="lfg-form">
@@ -648,31 +694,11 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
+          </div>
 
-    <!-- Interactive Discord-Style Server Map -->
-    <section id="server-map" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-i18n="smapTag">خريطة السيرفر الحية</span>
-          <h2 data-i18n="smapTitle">استكشف أقسام ورومات السيرفر قبل الدخول</h2>
-          <p data-i18n="smapDesc">121+ قناة وغرفة صوتية موزعة على 26 قسماً منظّماً — اضغط على أي تبويب لتصفّح الغرف</p>
-        </div>
-        <div id="serverMapTabs" class="filter-pills smap-tabs" role="tablist"></div>
-        <div id="serverMapBody" class="smap-card"></div>
-      </div>
-    </section>
-
-    <!-- Interactive /setbio Player Card Generator -->
-    <section id="bio-builder" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-i18n="bioTag">🪪 أداة بطاقة اللاعب</span>
-          <h2 data-i18n="bioTitle">صمّم بطاقتك الشخصية قبل /setbio</h2>
-          <p data-i18n="bioDesc">جرّب كيف ستظهر بطاقتك داخل ديسكورد وانسخ معلوماتك جاهزة في ثانية</p>
-        </div>
-        <div class="tools-split">
+          <div id="tab-bio" class="suite-pane" hidden>
+            <div id="bio-builder" class="suite-anchor"></div>
+            <div class="tools-split">
           <form id="bioBuilderForm" class="tool-box bio-form" onsubmit="return false;">
             <div class="form-row-2">
               <div class="form-row">
@@ -710,19 +736,76 @@
             <div id="bioCardPreview"></div>
           </div>
         </div>
-      </div>
-    </section>
+            
+          <div class="tool-box lab-card" style="margin-top:18px;">
+            <div class="lab-badge">🏅 ECLIPSE EXPLORER • <span id="achScoreTxt">0 / 6</span></div>
+            <h3>🎖️ إنجازاتك وأوسمتك داخل الموقع</h3>
+            <div id="achGrid" class="ach-grid">
+              <div class="ach-item" data-ach="radar"><span>🎧</span><strong>مستكشف الرادار</strong><small>زرت رادار الفويس المباشر</small></div>
+              <div class="ach-item" data-ach="reflex"><span>⚡</span><strong>صاحب رد فعل</strong><small>جرّبت اختبار Aim Reflex</small></div>
+              <div class="ach-item" data-ach="xh"><span>🎯</span><strong>مصمّم كروس هير</strong><small>نسخت كود كروس هير</small></div>
+              <div class="ach-item" data-ach="wheel"><span>🎡</span><strong>راعي السهرة</strong><small>دورت عجلة التحدي العشوائي</small></div>
+              <div class="ach-item" data-ach="lfg"><span>🔥</span><strong>قائد السكواد</strong><small>نسخت دعوة LFG أو بطاقة</small></div>
+              <div class="ach-item" data-ach="share"><span>🔗</span><strong>داعم المجتمع</strong><small>شاركت أو نسخت رابط الدعوة</small></div>
+            </div>
+          </div>
+          </div>
 
-    <!-- Pro Esports Lab: Countdown, Reflex Test, Team Splitter & XP Calc -->
-    <section id="esports-lab" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">⚡ ECLIPSE PRO LAB</span>
-          <h2>مختبر اللاعبين والأدوات الاحترافية</h2>
-          <p>عدّاد السهرة الأسبوعية، اختبار سرعة رد الفعل، مقسّم الفرق العشوائي، وحاسبة رتب السيرفر!</p>
+          <div id="tab-esports" class="suite-pane" hidden>
+            <div id="esports-lab" class="suite-anchor"></div>
+            <div id="arena-tools" class="suite-anchor"></div>
+            <div class="arena-pro-grid">
+          <!-- Interactive Tournament Bracket Maker -->
+          <div class="tool-box lab-card arena-bracket-card">
+            <div class="lab-badge">🏆 Single Elimination • 4 / 8 Teams</div>
+            <h3>⚡ صانع جدول البطولات التفاعلي (Bracket)</h3>
+            <textarea id="bkInput" class="form-control lab-textarea" rows="2" placeholder="اكتب 4 أو 8 فرق/لاعبين (بفصلة أو سطر جديد)...&#10;مثال: Team Eclipse, Team Shadow, Phoenix DZ, Viper Squad"></textarea>
+            <div class="lab-row-btns">
+              <button id="bkGenBtn" type="button" class="btn-kick-primary">🎲 إنشاء القرعة</button>
+              <button id="bkCopyBtn" type="button" class="btn-hero-secondary" hidden>📋 نسخ النتيجة لديسكورد</button>
+            </div>
+            <div id="bkBoard" class="bk-board"></div>
+            <div id="bkChamp" class="bk-champ" hidden></div>
+          </div>
+
+          <!-- Gaming Sensitivity & eDPI Converter -->
+          <div class="tool-box lab-card">
+            <div class="lab-badge">🎯 FPS Aim Lab</div>
+            <h3>🖱️ محوّل حساسية الماوس و eDPI</h3>
+            <div class="xp-inputs-row">
+              <label><span>اللعبة الأصلية</span>
+                <select id="sensFrom" class="form-control">
+                  <option value="valorant">Valorant</option>
+                  <option value="cs2">CS2</option>
+                  <option value="apex">Apex Legends</option>
+                  <option value="overwatch">Overwatch 2</option>
+                  <option value="fortnite">Fortnite (%)</option>
+                  <option value="cod">COD / Warzone</option>
+                </select>
+              </label>
+              <label><span>الحساسية الحالية</span><input id="sensVal" type="number" step="0.01" class="form-control" value="0.35" /></label>
+              <label><span>DPI الماوس</span><input id="sensDpi" type="number" step="50" class="form-control" value="800" /></label>
+            </div>
+            <label class="sens-to-label"><span>تحويل إلى</span>
+              <select id="sensTo" class="form-control">
+                <option value="cs2">CS2</option>
+                <option value="valorant">Valorant</option>
+                <option value="apex">Apex Legends</option>
+                <option value="overwatch">Overwatch 2</option>
+                <option value="fortnite">Fortnite (%)</option>
+                <option value="cod">COD / Warzone</option>
+              </select>
+            </label>
+            <div class="sens-result-box">
+              <div><span>الحساسية الجديدة</span><strong id="sensOutVal">1.114</strong></div>
+              <div><span>eDPI</span><strong id="sensEdpiVal">280</strong></div>
+              <div><span>cm / 360°</span><strong id="sensCmVal">46.7 cm</strong></div>
+            </div>
+            <button id="sensCopyBtn" type="button" class="btn-hero-secondary btn-full">📋 نسخ إعدادات الحساسية</button>
+          </div>
         </div>
-
-        <div class="esports-lab-grid">
+            <div style="margin-top:20px;"></div>
+            <div class="esports-lab-grid">
           <!-- 1. Next Event Countdown -->
           <div class="tool-box lab-card lab-countdown">
             <div class="lab-badge">📅 الفعالية القادمة • الجمعة 21:00 DZ</div>
@@ -783,81 +866,11 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Pro Community Arena: Tournament Bracket & Sensitivity Converter -->
-    <section id="arena-tools" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">🏆 PRO ESPORTS ARENA</span>
-          <h2>منظّم البطولات وحاسبة حساسية الماوس</h2>
-          <p>أدوات احترافية موجودة في أكبر مواقع الـ Esports — اصنع جدول بطولة تفاعلي أو حوّل حساسيتك بين الألعاب فوراً!</p>
-        </div>
-
-        <div class="arena-pro-grid">
-          <!-- Interactive Tournament Bracket Maker -->
-          <div class="tool-box lab-card arena-bracket-card">
-            <div class="lab-badge">🏆 Single Elimination • 4 / 8 Teams</div>
-            <h3>⚡ صانع جدول البطولات التفاعلي (Bracket)</h3>
-            <textarea id="bkInput" class="form-control lab-textarea" rows="2" placeholder="اكتب 4 أو 8 فرق/لاعبين (بفصلة أو سطر جديد)...&#10;مثال: Team Eclipse, Team Shadow, Phoenix DZ, Viper Squad"></textarea>
-            <div class="lab-row-btns">
-              <button id="bkGenBtn" type="button" class="btn-kick-primary">🎲 إنشاء القرعة</button>
-              <button id="bkCopyBtn" type="button" class="btn-hero-secondary" hidden>📋 نسخ النتيجة لديسكورد</button>
-            </div>
-            <div id="bkBoard" class="bk-board"></div>
-            <div id="bkChamp" class="bk-champ" hidden></div>
           </div>
 
-          <!-- Gaming Sensitivity & eDPI Converter -->
-          <div class="tool-box lab-card">
-            <div class="lab-badge">🎯 FPS Aim Lab</div>
-            <h3>🖱️ محوّل حساسية الماوس و eDPI</h3>
-            <div class="xp-inputs-row">
-              <label><span>اللعبة الأصلية</span>
-                <select id="sensFrom" class="form-control">
-                  <option value="valorant">Valorant</option>
-                  <option value="cs2">CS2</option>
-                  <option value="apex">Apex Legends</option>
-                  <option value="overwatch">Overwatch 2</option>
-                  <option value="fortnite">Fortnite (%)</option>
-                  <option value="cod">COD / Warzone</option>
-                </select>
-              </label>
-              <label><span>الحساسية الحالية</span><input id="sensVal" type="number" step="0.01" class="form-control" value="0.35" /></label>
-              <label><span>DPI الماوس</span><input id="sensDpi" type="number" step="50" class="form-control" value="800" /></label>
-            </div>
-            <label class="sens-to-label"><span>تحويل إلى</span>
-              <select id="sensTo" class="form-control">
-                <option value="cs2">CS2</option>
-                <option value="valorant">Valorant</option>
-                <option value="apex">Apex Legends</option>
-                <option value="overwatch">Overwatch 2</option>
-                <option value="fortnite">Fortnite (%)</option>
-                <option value="cod">COD / Warzone</option>
-              </select>
-            </label>
-            <div class="sens-result-box">
-              <div><span>الحساسية الجديدة</span><strong id="sensOutVal">1.114</strong></div>
-              <div><span>eDPI</span><strong id="sensEdpiVal">280</strong></div>
-              <div><span>cm / 360°</span><strong id="sensCmVal">46.7 cm</strong></div>
-            </div>
-            <button id="sensCopyBtn" type="button" class="btn-hero-secondary btn-full">📋 نسخ إعدادات الحساسية</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Super Useful Gamers Toolbox (Crosshair, Timestamps, Nicknames, Pomodoro, Ping) -->
-    <section id="super-tools" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">🧰 SUPER TOOLBOX</span>
-          <h2>صندوق أدوات اللاعبين والديسكورد</h2>
-          <p>أدوات عملية تستعملها كل يوم: صانع كروس هير Valorant/CS2، توقيت ديسكورد، زخرفة أسماء، مؤقت دراسة/لعب، وقياس البينغ!</p>
-        </div>
-
-        <div class="super-tools-grid">
+          <div id="tab-aim" class="suite-pane" hidden>
+            <div id="super-tools" class="suite-anchor"></div>
+            <div class="super-tools-grid">
           <!-- 1. Crosshair Studio -->
           <div class="tool-box lab-card">
             <div class="lab-badge">🎯 Valorant • CS2</div>
@@ -970,23 +983,23 @@
           </div>
           <div id="clanNamesGrid" class="nick-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:8px;"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- Hall of Fame & Real Staff Team -->
-    <section id="hall-of-fame" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">🏆 HALL OF FAME</span>
-          <h2>لوحة الشرف وأعلى المتفاعلين</h2>
-          <p>ترتيب الأعضاء الأكثر تفاعلاً ونشاطاً داخل سيرفر ECLIPSE EC (محدّث مباشرة من قاعدة بيانات البوت).</p>
+            
+          <div class="tool-box lab-card" style="margin-top:18px;">
+            <div class="lab-badge">🌐 Low Ping • Algeria &amp; EU</div>
+            <h3>⚡ أفضل DNS للألعاب والتصفح السريع (اضغط للنسخ)</h3>
+            <div class="dns-grid">
+              <button type="button" class="dns-chip" data-dns="1.1.1.1 / 1.0.0.1"><strong>Cloudflare Gaming</strong><code>1.1.1.1 • 1.0.0.1</code></button>
+              <button type="button" class="dns-chip" data-dns="8.8.8.8 / 8.8.4.4"><strong>Google DNS</strong><code>8.8.8.8 • 8.8.4.4</code></button>
+              <button type="button" class="dns-chip" data-dns="94.140.14.14 / 94.140.15.15"><strong>AdGuard (بدون إعلانات)</strong><code>94.140.14.14</code></button>
+              <button type="button" class="dns-chip" data-dns="9.9.9.9 / 149.112.112.112"><strong>Quad9 (حماية عالية)</strong><code>9.9.9.9</code></button>
+            </div>
+          </div>
+          </div>
         </div>
-        <div id="hofPodium" class="hof-podium"></div>
-        <div id="hofList" class="hof-list"></div>
       </div>
     </section>
 
-    <section id="staff-team" class="section section-alt">
+    <section id="staff-team" class="section">
       <div class="container">
         <div class="section-head">
           <span class="section-tag">👑 MEET THE TEAM</span>
@@ -997,8 +1010,7 @@
       </div>
     </section>
 
-    <!-- FAQ & Quick Rules Accordion -->
-    <section id="faq" class="section">
+    <section id="faq" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-i18n="faqTag">الأسئلة الشائعة</span>
@@ -1009,7 +1021,6 @@
       </div>
     </section>
 
-    <!-- Bottom Cosmic CTA Banner -->
     <section id="join" class="section cta-section">
       <div class="container">
         <div class="cta-banner">
@@ -1030,32 +1041,36 @@
         </div>
 
         <div class="page-switch-cards">
-          <a href="downloads.html" class="page-switch-card accent">
+          <a href="downloads.html" class="page-switch-card has-art accent">
+            <img src="assets/banner-downloads.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">⬇️</span>
             <div>
               <strong data-i18n="switchDlTitle">صفحة تحميل الألعاب</strong>
-              <span data-i18n="switchDlSub">روابط رسمية لكل الـ 28 لعبة ومن وين تحمّلها</span>
+              <span data-i18n="switchDlSub">روابط رسمية لكل الـ 56 لعبة ومن وين تحمّلها</span>
             </div>
           </a>
-          <a href="media.html" class="page-switch-card">
+          <a href="media.html" class="page-switch-card has-art">
+            <img src="assets/banner-anime.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">🎬</span>
             <div>
               <strong data-i18n="switchMediaTitle">الأنمي والمانهوا والمشاهدة</strong>
-              <span data-i18n="switchMediaSub">ترشيحات + مفضلتك + غرف Watch Party</span>
+              <span data-i18n="switchMediaSub">54 عمل + منصات القراءة + غرف Watch Party</span>
             </div>
           </a>
-          <a href="live.html" class="page-switch-card">
-            <span class="ps-ico">🔴</span>
-            <div>
-              <strong data-i18n="switchLiveTitle">صفحة اللايفات والحسابات</strong>
-              <span data-i18n="switchLiveSub">مشغّل Kick المباشر وحسابات steex.b1</span>
-            </div>
-          </a>
-          <a href="setups.html" class="page-switch-card">
+          <a href="setups.html" class="page-switch-card has-art">
+            <img src="assets/banner-setups.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">🖥️</span>
             <div>
               <strong>التجميعات ونصائح المحترفين</strong>
               <span>شارك سيت أب جهازك + تجميعات لكل ميزانية</span>
+            </div>
+          </a>
+          <a href="live.html" class="page-switch-card has-art">
+            <img src="assets/banner-live.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
+            <span class="ps-ico">🔴</span>
+            <div>
+              <strong data-i18n="switchLiveTitle">صفحة اللايفات والحسابات</strong>
+              <span data-i18n="switchLiveSub">مشغّل Kick المباشر وحسابات steex.b1</span>
             </div>
           </a>
         </div>
@@ -1088,8 +1103,8 @@
     <a href="index.html" class="dock-item active"><span class="dock-ico">🏠</span><span data-i18n="dockHome">الرئيسية</span></a>
     <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span data-i18n="dockDl">التحميلات</span></a>
     <a href="media.html" class="dock-item"><span class="dock-ico">🎬</span><span data-i18n="dockMedia">الميديا</span></a>
+    <a href="setups.html" class="dock-item"><span class="dock-ico">🖥️</span><span data-i18n="dockSetups">التجميعات</span></a>
     <a href="live.html" class="dock-item"><span class="dock-ico">🔴</span><span data-i18n="dockLive">اللايفات</span></a>
-    <a href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="dock-item"><span class="dock-ico">💬</span><span>Discord</span></a>
   </nav>
 
   <button id="backTop" class="back-top" type="button" aria-label="العودة للأعلى">↑</button>

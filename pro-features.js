@@ -334,7 +334,23 @@
     if (sb) sb.title = isEn() ? "Share website" : "مشاركة الموقع";
   });
 
+  function wireGlobalSocialIcons() {
+    const map = [
+      [["topKickIcon", "drawerKick"], kickUrl],
+      [["topTiktokIcon", "drawerTiktok"], ttUrl],
+      [["topInstagramIcon", "drawerInstagram"], igUrl],
+      [["navDiscordBtn", "drawerDiscordBtn"], dcUrl],
+    ];
+    for (const [ids, url] of map) {
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && url) el.href = url;
+      }
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    wireGlobalSocialIcons();
     injectSearchTrigger();
     initFooterExtras();
     initCardSpotlight();

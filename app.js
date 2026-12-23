@@ -119,6 +119,7 @@
       navHomeTab: "🏠 الرئيسية",
       navDownloadsTab: "⬇️ التحميلات",
       navMediaTab: "🎬 الميديا",
+      navSetupsTab: "🖥️ التجميعات",
       navLiveTab: "🔴 اللايفات",
       ribbonText: "🚀 وصلنا LV.3 (24 بوست) و 344+ عضو! شاهد لايفات steex.b1 على Kick & TikTok",
       ribbonDl: "⬇️ التحميلات",
@@ -133,6 +134,7 @@
       dockHome: "الرئيسية",
       dockDl: "التحميلات",
       dockMedia: "الميديا",
+      dockSetups: "التجميعات",
       dockLive: "اللايفات",
       statChannels: "قناة وغرفة صوتية",
       statBoosts: "24 بوست للسيرفر",
@@ -294,6 +296,7 @@
       navHomeTab: "🏠 Home",
       navDownloadsTab: "⬇️ Downloads",
       navMediaTab: "🎬 Media",
+      navSetupsTab: "🖥️ Setups",
       navLiveTab: "🔴 Live",
       ribbonText: "🚀 Now LV.3 (24 Boosts) & 344+ Members! Catch steex.b1 Live on Kick & TikTok",
       ribbonDl: "⬇️ Downloads",
@@ -308,6 +311,7 @@
       dockHome: "Home",
       dockDl: "Downloads",
       dockMedia: "Media",
+      dockSetups: "Setups",
       dockLive: "Live",
       statChannels: "Channels & VCs",
       statBoosts: "24 Server Boosts",
@@ -1030,6 +1034,7 @@
           sel.value = g.name;
           if (window.__updateLfgPreview) window.__updateLfgPreview();
         }
+        window.__openSuiteTab?.("tab-squad");
         document.getElementById("tools")?.scrollIntoView({ behavior: "smooth" });
       });
     }
@@ -1049,7 +1054,7 @@
 
     // Subtle scroll-reveal animation (respects reduced motion)
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-      const revealEls = document.querySelectorAll(".feature-card, .social-card, .live-spotlight-card, .tool-box, .faq-item");
+      const revealEls = document.querySelectorAll(".feature-card, .social-card, .live-spotlight-card, .faq-item");
       revealEls.forEach(el => el.classList.add("reveal-item"));
       const io = new IntersectionObserver((entries, obs) => {
         entries.forEach(en => {

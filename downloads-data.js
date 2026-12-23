@@ -467,7 +467,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
 
   // ==================== EXTRA POPULAR GAMES (+16 = 44 TOTAL) ====================
   {
-    slug: "genshin_impact", name: "Genshin Impact", ar: "قنشن إمباكت", emoji: "✨", cat: "pc", price: "free", ch: "#🎮・games", col: "#38BDF8", noBanner: true,
+    slug: "genshin_impact", name: "Genshin Impact", ar: "قنشن إمباكت", emoji: "✨", cat: "pc", price: "free", ch: "#🎮・games", col: "#38BDF8",
     noteAr: "عالم مفتوح RPG مجانية على PC والموبايل", noteEn: "Free open-world action RPG on PC & Mobile",
     links: [
       { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://genshin.hoyoverse.com/" },
@@ -477,7 +477,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "honkai_star_rail", name: "Honkai: Star Rail", ar: "هونكاي ستار ريل", emoji: "🌠", cat: "pc", price: "free", ch: "#🎮・games", col: "#A78BFA", noBanner: true,
+    slug: "honkai_star_rail", name: "Honkai: Star Rail", ar: "هونكاي ستار ريل", emoji: "🌠", cat: "pc", price: "free", ch: "#🎮・games", col: "#A78BFA",
     noteAr: "RPG فضائية مجانية برسوم أنمي خارقة", noteEn: "Free sci-fi turn-based RPG by HoYoverse",
     links: [
       { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://hsr.hoyoverse.com/" },
@@ -486,7 +486,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "marvel_rivals", name: "Marvel Rivals", ar: "مارفل رايفلز", emoji: "🦸", cat: "pc", price: "free", ch: "#🎮・games", col: "#F43F5E", noBanner: true,
+    slug: "marvel_rivals", name: "Marvel Rivals", ar: "مارفل رايفلز", emoji: "🦸", cat: "pc", price: "free", ch: "#🎮・games", col: "#F43F5E",
     noteAr: "شوتر أبطال 6v6 مجانية وسريعة على Steam/Epic", noteEn: "Free 6v6 superhero shooter on Steam & Epic",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/2767030/Marvel_Rivals/" },
@@ -494,7 +494,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "warzone", name: "Call of Duty: Warzone", ar: "وارزون", emoji: "🪖", cat: "pc", price: "free", ch: "#🎮・games", col: "#22C55E", noBanner: true,
+    slug: "warzone", name: "Call of Duty: Warzone", ar: "وارزون", emoji: "🪖", cat: "pc", price: "free", ch: "#🎮・games", col: "#22C55E",
     noteAr: "باتل رويال مجانية على Steam و Battle.net", noteEn: "Free-to-play battle royale on Steam & Battle.net",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1962663/Call_of_Duty_Warzone/" },
@@ -502,7 +502,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "warframe", name: "Warframe", ar: "وارفريم", emoji: "⚔️", cat: "pc", price: "free", ch: "#🎮・games", col: "#06B6D4", noBanner: true,
+    slug: "warframe", name: "Warframe", ar: "وارفريم", emoji: "⚔️", cat: "pc", price: "free", ch: "#🎮・games", col: "#06B6D4",
     noteAr: "أكشن فضائية مجانية Co-op بمحتوى ضخم جداً", noteEn: "Massive free co-op sci-fi action shooter",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/230410/Warframe/" },
@@ -510,7 +510,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "destiny_2", name: "Destiny 2", ar: "ديستني 2", emoji: "🪐", cat: "pc", price: "free", ch: "#🎮・games", col: "#818CF8", noBanner: true,
+    slug: "destiny_2", name: "Destiny 2", ar: "ديستني 2", emoji: "🪐", cat: "pc", price: "free", ch: "#🎮・games", col: "#818CF8",
     noteAr: "لعبة شوتر وRaids فضائية مجانية", noteEn: "Free sci-fi MMO FPS with raids & PvP",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1085660/Destiny_2/" },
@@ -518,7 +518,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "rainbow_six", name: "Rainbow Six Siege", ar: "رينبو سيكس سيج", emoji: "🛡️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F59E0B", noBanner: true,
+    slug: "rainbow_six", name: "Rainbow Six Siege", ar: "رينبو سيكس سيج", emoji: "🛡️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F59E0B",
     noteAr: "شوتر تكتيكية 5v5 مشهورة على Steam/Ubisoft", noteEn: "Tactical 5v5 FPS on Steam & Ubisoft Connect",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/359550/Tom_Clancys_Rainbow_Six_Siege/" },
@@ -526,14 +526,14 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "rust", name: "Rust", ar: "راست", emoji: "🏚️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EA580C", noBanner: true,
+    slug: "rust", name: "Rust", ar: "راست", emoji: "🏚️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EA580C",
     noteAr: "بقاء وبناء وغارات PvP أونلاين على Steam", noteEn: "Hardcore multiplayer survival & base raiding",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/252490/Rust/" }
     ]
   },
   {
-    slug: "dead_by_daylight", name: "Dead by Daylight", ar: "ديد باي دايلايت", emoji: "🎃", cat: "pc", price: "paid", ch: "#🎮・games", col: "#DC2626", noBanner: true,
+    slug: "dead_by_daylight", name: "Dead by Daylight", ar: "ديد باي دايلايت", emoji: "🎃", cat: "pc", price: "paid", ch: "#🎮・games", col: "#DC2626",
     noteAr: "رعب 4v1 مثالية لسهرات السكواد والضحك", noteEn: "4v1 asymmetrical horror game for squad nights",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/381210/Dead_by_Daylight/" },
@@ -541,7 +541,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "terraria", name: "Terraria", ar: "تيراريا", emoji: "🌳", cat: "pc", price: "paid", ch: "#🎮・games", col: "#10B981", noBanner: true,
+    slug: "terraria", name: "Terraria", ar: "تيراريا", emoji: "🌳", cat: "pc", price: "paid", ch: "#🎮・games", col: "#10B981",
     noteAr: "مغامرة وبناء وقتال زعماء خفيفة وتعمل على أي جهاز", noteEn: "Iconic 2D sandbox adventure — runs on any PC",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/105600/Terraria/" },
@@ -549,7 +549,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "stardew_valley", name: "Stardew Valley", ar: "ستاردو فالي", emoji: "🌾", cat: "pc", price: "paid", ch: "#🎮・games", col: "#84CC16", noBanner: true,
+    slug: "stardew_valley", name: "Stardew Valley", ar: "ستاردو فالي", emoji: "🌾", cat: "pc", price: "paid", ch: "#🎮・games", col: "#84CC16",
     noteAr: "لعبة مزرعة واسترخاء Co-op أسطورية", noteEn: "Beloved cozy farming sim with co-op multiplayer",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/413150/Stardew_Valley/" },
@@ -557,7 +557,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "clash_royale", name: "Clash Royale", ar: "كلاش رويال", emoji: "🏰", cat: "mobile", price: "free", ch: "#🎮・games", col: "#3B82F6", noBanner: true,
+    slug: "clash_royale", name: "Clash Royale", ar: "كلاش رويال", emoji: "🏰", cat: "mobile", price: "free", ch: "#🎮・games", col: "#3B82F6",
     noteAr: "استراتيجية 1v1 و2v2 سريعة من Supercell", noteEn: "Fast 1v1 & 2v2 strategy card arena by Supercell",
     links: [
       { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.supercell.clashroyale" },
@@ -565,7 +565,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "clash_of_clans", name: "Clash of Clans", ar: "كلاش أوف كلانس", emoji: "🛡️", cat: "mobile", price: "free", ch: "#🎮・games", col: "#F59E0B", noBanner: true,
+    slug: "clash_of_clans", name: "Clash of Clans", ar: "كلاش أوف كلانس", emoji: "🛡️", cat: "mobile", price: "free", ch: "#🎮・games", col: "#F59E0B",
     noteAr: "بناء القرية وحروب الكلانات الكلاسيكية", noteEn: "Classic village building & clan wars",
     links: [
       { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.supercell.clashofclans" },
@@ -573,7 +573,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "wild_rift", name: "LoL: Wild Rift", ar: "وايلد ريفت", emoji: "⚡", cat: "mobile", price: "free", ch: "#🎮・games", col: "#0EA5E9", noBanner: true,
+    slug: "wild_rift", name: "LoL: Wild Rift", ar: "وايلد ريفت", emoji: "⚡", cat: "mobile", price: "free", ch: "#🎮・games", col: "#0EA5E9",
     noteAr: "نسخة الموبايل الرسمية لـ League of Legends", noteEn: "Official mobile League of Legends MOBA",
     links: [
       { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.riotgames.league.wildrift" },
@@ -581,7 +581,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "geometry_dash", name: "Geometry Dash", ar: "جيومتري داش", emoji: "🔺", cat: "mobile", price: "paid", ch: "#🎮・games", col: "#22D3EE", noBanner: true,
+    slug: "geometry_dash", name: "Geometry Dash", ar: "جيومتري داش", emoji: "🔺", cat: "mobile", price: "paid", ch: "#🎮・games", col: "#22D3EE",
     noteAr: "إيقاع وتحدي تركيز عالي على PC والموبايل", noteEn: "Rhythm-based precision platformer",
     links: [
       { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/322170/Geometry_Dash/" },
@@ -589,7 +589,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "trackmania", name: "Trackmania", ar: "تراك مانيا", emoji: "🏁", cat: "pc", price: "free", ch: "#🎮・games", col: "#34D399", noBanner: true,
+    slug: "trackmania", name: "Trackmania", ar: "تراك مانيا", emoji: "🏁", cat: "pc", price: "free", ch: "#🎮・games", col: "#34D399",
     noteAr: "سباقات أركيد تنافسية مجانية على PC", noteEn: "Free competitive arcade racing on PC",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/2225070/Trackmania/" },
@@ -599,7 +599,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
 
   // ==================== EXTRA LEGENDS (+12 = 56 TOTAL) ====================
   {
-    slug: "cyberpunk_2077", name: "Cyberpunk 2077", ar: "سايبربانك 2077", emoji: "🌃", cat: "pc", price: "paid", ch: "#🎮・games", col: "#FACC15", noBanner: true,
+    slug: "cyberpunk_2077", name: "Cyberpunk 2077", ar: "سايبربانك 2077", emoji: "🌃", cat: "pc", price: "paid", ch: "#🎮・games", col: "#FACC15",
     noteAr: "عالم مستقبلي ضخم وقصة مذهلة على Steam/GOG/Epic", noteEn: "Stunning futuristic open-world RPG",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1091500/Cyberpunk_2077/" },
@@ -607,7 +607,7 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "rdr2", name: "Red Dead Redemption 2", ar: "ريد ديد ريدمبشن 2", emoji: "🤠", cat: "pc", price: "paid", ch: "#🎮・games", col: "#DC2626", noBanner: true,
+    slug: "rdr2", name: "Red Dead Redemption 2", ar: "ريد ديد ريدمبشن 2", emoji: "🤠", cat: "pc", price: "paid", ch: "#🎮・games", col: "#DC2626",
     noteAr: "أعظم قصة وعالم مفتوح واقعي على Steam/Rockstar", noteEn: "Masterpiece Western open-world epic",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/" },
@@ -615,28 +615,28 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "baldurs_gate_3", name: "Baldur's Gate 3", ar: "بالدرز غيت 3", emoji: "🐉", cat: "pc", price: "paid", ch: "#🎮・games", col: "#D97706", noBanner: true,
+    slug: "baldurs_gate_3", name: "Baldur's Gate 3", ar: "بالدرز غيت 3", emoji: "🐉", cat: "pc", price: "paid", ch: "#🎮・games", col: "#D97706",
     noteAr: "لعبة السنة RPG مع Co-op أسطوري", noteEn: "Game of the Year RPG with epic co-op",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1086940/Baldurs_Gate_3/" }
     ]
   },
   {
-    slug: "dark_souls_3", name: "Dark Souls III", ar: "دارك سولز 3", emoji: "🔥", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EA580C", noBanner: true,
+    slug: "dark_souls_3", name: "Dark Souls III", ar: "دارك سولز 3", emoji: "🔥", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EA580C",
     noteAr: "تحفة التحدي والزعماء من FromSoftware", noteEn: "Iconic boss-rush action RPG classic",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/374320/DARK_SOULS_III/" }
     ]
   },
   {
-    slug: "hollow_knight", name: "Hollow Knight", ar: "هولو نايت", emoji: "🦋", cat: "pc", price: "paid", ch: "#🎮・games", col: "#6366F1", noBanner: true,
+    slug: "hollow_knight", name: "Hollow Knight", ar: "هولو نايت", emoji: "🦋", cat: "pc", price: "paid", ch: "#🎮・games", col: "#6366F1",
     noteAr: "خفيفة، رخيصة، ومن أفضل ألعاب الإندي بالتاريخ", noteEn: "Lightweight indie masterpiece on Steam",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/367520/Hollow_Knight/" }
     ]
   },
   {
-    slug: "hades", name: "Hades", ar: "هادس", emoji: "⚡", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F43F5E", noBanner: true,
+    slug: "hades", name: "Hades", ar: "هادس", emoji: "⚡", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F43F5E",
     noteAr: "أكشن Roguelike سريعة وممتعة على أي PC", noteEn: "Fast-paced award-winning roguelike",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1145360/Hades/" },
@@ -644,21 +644,21 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "lethal_company", name: "Lethal Company", ar: "ليثل كومباني", emoji: "🚀", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F97316", noBanner: true,
+    slug: "lethal_company", name: "Lethal Company", ar: "ليثل كومباني", emoji: "🚀", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F97316",
     noteAr: "ضحك ورعب Co-op مع السكواد في الفويس!", noteEn: "Viral co-op horror-comedy for Discord squads",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1966720/Lethal_Company/" }
     ]
   },
   {
-    slug: "palworld", name: "Palworld", ar: "بال وورلد", emoji: "🐾", cat: "pc", price: "paid", ch: "#🎮・games", col: "#38BDF8", noBanner: true,
+    slug: "palworld", name: "Palworld", ar: "بال وورلد", emoji: "🐾", cat: "pc", price: "paid", ch: "#🎮・games", col: "#38BDF8",
     noteAr: "بقاء وعالم مفتوح Co-op مع مخلوقات ممتعة", noteEn: "Open-world creature survival & crafting",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1623730/Palworld/" }
     ]
   },
   {
-    slug: "sea_of_thieves", name: "Sea of Thieves", ar: "سي أوف ثيفز", emoji: "🏴‍☠️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#14B8A6", noBanner: true,
+    slug: "sea_of_thieves", name: "Sea of Thieves", ar: "سي أوف ثيفز", emoji: "🏴‍☠️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#14B8A6",
     noteAr: "مغامرات قراصنة بالسفينة مع أصحابك", noteEn: "Co-op pirate adventures across open seas",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1172620/Sea_of_Thieves/" },
@@ -666,21 +666,21 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     ]
   },
   {
-    slug: "tekken_8", name: "Tekken 8", ar: "تيكن 8", emoji: "🥊", cat: "pc", price: "paid", ch: "#🎮・games", col: "#E11D48", noBanner: true,
+    slug: "tekken_8", name: "Tekken 8", ar: "تيكن 8", emoji: "🥊", cat: "pc", price: "paid", ch: "#🎮・games", col: "#E11D48",
     noteAr: "أشهر لعبة قتال 1v1 للبطولات والتحديات", noteEn: "Premier 1v1 3D fighting game for cups",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1778820/TEKKEN_8/" }
     ]
   },
   {
-    slug: "street_fighter_6", name: "Street Fighter 6", ar: "ستريت فايتر 6", emoji: "💥", cat: "pc", price: "paid", ch: "#🎮・games", col: "#0EA5E9", noBanner: true,
+    slug: "street_fighter_6", name: "Street Fighter 6", ar: "ستريت فايتر 6", emoji: "💥", cat: "pc", price: "paid", ch: "#🎮・games", col: "#0EA5E9",
     noteAr: "قتال كلاسيكي متطوّر وتنافس أونلاين نقي", noteEn: "Modern iconic competitive fighter",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/1364780/Street_Fighter_6/" }
     ]
   },
   {
-    slug: "fall_guys", name: "Fall Guys", ar: "فول غايز", emoji: "🫘", cat: "pc", price: "free", ch: "#🎮・games", col: "#EC4899", noBanner: true,
+    slug: "fall_guys", name: "Fall Guys", ar: "فول غايز", emoji: "🫘", cat: "pc", price: "free", ch: "#🎮・games", col: "#EC4899",
     noteAr: "مجانية وضحك بلا حدود على متجر Epic Games", noteEn: "Free party battle royale on Epic Games",
     links: [
       { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/fall-guys" },

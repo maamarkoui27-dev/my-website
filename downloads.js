@@ -22,6 +22,7 @@
       navHome: "🏠 الرئيسية",
       navDownloads: "⬇️ التحميلات",
       navMedia: "🎬 الميديا",
+      navSetups: "🖥️ التجميعات",
       navLive: "🔴 اللايفات",
       goHomeTitle: "العودة للرئيسية",
       goHomeSub: "المميزات، الرتب، الألعاب وأدوات السكواد",
@@ -32,6 +33,7 @@
       dockHome: "الرئيسية",
       dockDl: "التحميلات",
       dockMedia: "الميديا",
+      dockSetups: "التجميعات",
       dockLive: "اللايفات",
       trackerTitle: "🎮 متتبّع ألعابك المثبّتة",
       filterFav: "⭐ المفضلة",
@@ -55,6 +57,7 @@
       filterPc: "كمبيوتر / Crossplay",
       filterFree: "مجانية",
       filterPaid: "مدفوعة",
+      filterLight: "🟢 خفيفة للـ PC",
       storeAll: "كل المتاجر",
       searchPh: "ابحث عن لعبة... (مثال: Valorant, ببجي, GTA)",
       safeTitle: "ملاحظة أمان مهمة",
@@ -76,6 +79,7 @@
       navHome: "🏠 Home",
       navDownloads: "⬇️ Downloads",
       navMedia: "🎬 Media",
+      navSetups: "🖥️ Setups",
       navLive: "🔴 Live",
       goHomeTitle: "Back to Home",
       goHomeSub: "Features, ranks, arenas & squad tools",
@@ -86,6 +90,7 @@
       dockHome: "Home",
       dockDl: "Downloads",
       dockMedia: "Media",
+      dockSetups: "Setups",
       dockLive: "Live",
       trackerTitle: "🎮 My Installed Games Tracker",
       filterFav: "⭐ Favorites",
@@ -109,6 +114,7 @@
       filterPc: "PC / Crossplay",
       filterFree: "Free",
       filterPaid: "Paid",
+      filterLight: "🟢 Low-End PC",
       storeAll: "All Stores",
       searchPh: "Search a game... (e.g. Valorant, PUBG, GTA)",
       safeTitle: "Safety Notice",
@@ -251,6 +257,16 @@
     if (paidEl) paidEl.textContent = String(paidCount);
   }
 
+  const LIGHT_SLUGS = new Set(["free_fire","blood_strike","pubg_mobile","cod_mobile","brawl_stars","stumble_guys","efootball","mobile_legends","arena_breakout","car_parking","valorant","minecraft","roblox","rocket_league","league_of_legends","among_us","terraria","stardew_valley","hollow_knight","hades","lethal_company","geometry_dash","clash_royale","clash_of_clans","wild_rift","trackmania","fall_guys"]);
+  const HEAVY_SLUGS = new Set(["cyberpunk_2077","rdr2","baldurs_gate_3","warzone","elden_ring","forza_horizon","gta_v","destiny_2","rust"]);
+  const SPEC_EST = {
+    cyberpunk_2077: "70 GB", rdr2: "120 GB", baldurs_gate_3: "130 GB", warzone: "95 GB",
+    elden_ring: "60 GB", forza_horizon: "110 GB", gta_v: "115 GB", destiny_2: "105 GB",
+    genshin_impact: "75 GB", rainbow_six: "60 GB", valorant: "32 GB", cs2: "35 GB",
+    fortnite: "45 GB", apex_legends: "65 GB", overwatch2: "50 GB", minecraft: "2 GB",
+    roblox: "1 GB", among_us: "500 MB", terraria: "600 MB", stardew_valley: "1 GB", hollow_knight: "9 GB",
+  };
+
   function renderDownloads() {
     const grid = document.getElementById("downloadsGrid");
     const countEl = document.getElementById("dlResultCount");
@@ -261,11 +277,13 @@
       const catOk = currentCat === "all"
         || (currentCat === "free" || currentCat === "paid"
           ? g.price === currentCat
-          : currentCat === "fav"
-            ? favGames.has(g.slug)
-            : currentCat === "installed"
-              ? installedGames.has(g.slug)
-              : g.cat === currentCat);
+          : currentCat === "light"
+            ? LIGHT_SLUGS.has(g.slug)
+            : currentCat === "fav"
+              ? favGames.has(g.slug)
+              : currentCat === "installed"
+                ? installedGames.has(g.slug)
+                : g.cat === currentCat);
       const storeOk = currentStore === "all" || g.links.some(l => l.type === currentStore);
       const packObj = activePack ? STARTER_PACKS.find(p => p.id === activePack) : null;
       const packOk = !packObj || packObj.slugs.includes(g.slug);
@@ -335,6 +353,16 @@
             <button type="button" class="dl-fav-btn ${isFav ? "active" : ""}" aria-label="Favorite">${isFav ? "★" : "☆"}</button>
           </div>
           <p class="dl-note">${note || ""}</p>
+          <div class="dl-spec-row">
+            <span class="dl-spec-pill ${LIGHT_SLUGS.has(g.slug) ? "is-light" : HEAVY_SLUGS.has(g.slug) ? "is-heavy" : "is-mid"}">${
+              LIGHT_SLUGS.has(g.slug)
+                ? (lang === "ar" ? "🟢 يشتغل على أي جهاز" : "🟢 Low-End Friendly")
+                : HEAVY_SLUGS.has(g.slug)
+                  ? (lang === "ar" ? "🔴 مواصفات عالية" : "🔴 High Spec")
+                  : (lang === "ar" ? "🟡 جهاز متوسط" : "🟡 Mid Spec")
+            }</span>
+            ${SPEC_EST[g.slug] ? `<span class="dl-size-pill">💾 ~${SPEC_EST[g.slug]}</span>` : ""}
+          </div>
           <div class="dl-buttons-grid">${btnsHtml}</div>
           <div class="dl-card-footer">
             <button type="button" class="dl-inst-btn ${isInst ? "active" : ""}">${isInst ? "✓ " + dict.markInstalled : dict.markTodo}</button>

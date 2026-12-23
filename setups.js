@@ -178,8 +178,10 @@
       cls = "ok";
     }
     const fpsEst = (g === 1 ? "60–110" : g === 2 ? "120–200" : g === 3 ? "180–280" : "240–400+");
+    const watts = 220 + c * 65 + g * 115;
+    const psuRec = watts <= 480 ? "550W 80+ Bronze" : watts <= 600 ? "650W 80+ Gold" : watts <= 720 ? "750W 80+ Gold" : "850W+ 80+ Gold";
     box.className = `bn-result-box ${cls}`;
-    box.innerHTML = `<strong>${verdict}</strong><span>🎮 ${lang === "ar" ? "الأداء التقديري:" : "Est. Esports FPS:"} <b>${fpsEst} FPS</b> (${r})</span>`;
+    box.innerHTML = `<strong>${verdict}</strong><span>🎮 ${lang === "ar" ? "الأداء التقديري:" : "Est. Esports FPS:"} <b>${fpsEst} FPS</b> (${r}) • 🔌 ${lang === "ar" ? "الباور المقترح:" : "Rec. PSU:"} <b>${psuRec}</b></span>`;
   }
 
   function applyLang() {

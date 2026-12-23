@@ -62,19 +62,36 @@
   function initRibbon() {
     const ribbon = document.getElementById("topRibbon");
     const closeBtn = document.getElementById("closeRibbonBtn");
-    if (!ribbon) return;
+    const syncOffset = () => {
+      if (!ribbon || ribbon.hidden) {
+        document.documentElement.style.setProperty("--ribbon-h", "0px");
+        return;
+      }
+      document.documentElement.style.setProperty("--ribbon-h", `${ribbon.offsetHeight}px`);
+    };
+    if (!ribbon) {
+      document.documentElement.style.setProperty("--ribbon-h", "0px");
+      return;
+    }
     try {
       if (sessionStorage.getItem("eclipse_ribbon_closed") === "1") {
         ribbon.hidden = true;
         document.body.classList.remove("has-ribbon");
+        syncOffset();
         return;
       }
     } catch (_) {}
     document.body.classList.add("has-ribbon");
+    syncOffset();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(syncOffset).observe(ribbon);
+    }
+    window.addEventListener("resize", syncOffset, { passive: true });
     if (closeBtn) {
       closeBtn.addEventListener("click", () => {
         ribbon.hidden = true;
         document.body.classList.remove("has-ribbon");
+        syncOffset();
         try { sessionStorage.setItem("eclipse_ribbon_closed", "1"); } catch (_) {}
       });
     }

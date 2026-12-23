@@ -29,11 +29,11 @@
   let lastFetchTs = 0;
 
   async function getWidgetData(force = false) {
-    if (!force && cachedWidget && Date.now() - lastFetchTs < 25000) return cachedWidget;
+    if (!force && cachedWidget && Date.now() - lastFetchTs < 4000) return cachedWidget;
     try {
       const ctrl = new AbortController();
       const tm = setTimeout(() => ctrl.abort(), 7000);
-      const res = await fetch(`${WIDGET_URL}?_=${Date.now()}`, { signal: ctrl.signal });
+      const res = await fetch(`${WIDGET_URL}?cb=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
       clearTimeout(tm);
       if (!res.ok) return cachedWidget;
       cachedWidget = await res.json();
@@ -71,18 +71,18 @@
       return;
     }
 
-    listEl.innerHTML = active.slice(0, 4).map(ch => {
-      const avs = ch.users.slice(0, 6).map(u =>
+    // Show ALL active voice rooms & ALL members inside them (zero truncation!)
+    listEl.innerHTML = active.map(ch => {
+      const avs = ch.users.map(u =>
         `<img src="${esc(u.avatar_url)}" alt="${esc(u.username)}" title="${esc(u.username)}" loading="lazy" width="28" height="28" />`
       ).join("");
-      const extra = ch.users.length > 6 ? `<span class="hlp-more">+${ch.users.length - 6}</span>` : "";
-      const names = ch.users.slice(0, 3).map(u => esc(u.username)).join("، ") + (ch.users.length > 3 ? "…" : "");
+      const names = ch.users.map(u => esc(u.username)).join("، ");
       return `<a class="hlp-room" href="https://discord.com/channels/${guildId}/${esc(ch.id)}" target="_blank" rel="noopener noreferrer">
         <div class="hlp-room-top">
           <span class="hlp-rname"><span class="eq-bars sm" aria-hidden="true"><i></i><i></i><i></i></span>${esc(ch.name)}</span>
           <span class="hlp-rcnt">${ch.users.length}</span>
         </div>
-        <div class="hlp-avs">${avs}${extra}</div>
+        <div class="hlp-avs">${avs}</div>
         <div class="hlp-names">${names}</div>
       </a>`;
     }).join("");
@@ -159,7 +159,7 @@
       byCh.get(m.channel_id).users.push(m);
     });
     const active = [...byCh.values()].filter(c => c.users.length > 0).sort((a, b) => b.users.length - a.users.length);
-    const playing = members.filter(m => m.game?.name).slice(0, 6);
+    const playing = members.filter(m => m.game?.name);
 
     let html = "";
     if (active.length) {
@@ -494,10 +494,148 @@
     }
   }
 
+  // ---- 10. Clean Azkar / Quiet Reflection Strip inside Quran Card ----
+  function initZikrPill() {
+    const qCard = document.getElementById("quranCard");
+    if (!qCard || document.getElementById("zikrStrip")) return;
+    const AZKAR = [
+      "سبحان الله وبحمده، سبحان الله العظيم 🤍",
+      "أستغفر الله العظيم وأتوب إليه 🌙",
+      "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد ✨",
+      "اللهم صلّ وسلّم على نبينا محمد ﷺ 🌿",
+      "حافظ على صلاتك قبل أي قيم — الفلاح في طاعة الله 🕌",
+      "لا حول ولا قوة إلا بالله العلي العظيم 💫",
+    ];
+    let idx = Math.floor(Math.random() * AZKAR.length);
+    const bar = document.createElement("div");
+    bar.id = "zikrStrip";
+    bar.className = "zikr-strip";
+    bar.innerHTML = `<span id="zikrText">${AZKAR[idx]}</span><button type="button" id="zikrNextBtn" title="ذكر آخر" aria-label="Next Zikr">↻</button>`;
+    qCard.appendChild(bar);
+    bar.querySelector("#zikrNextBtn").addEventListener("click", () => {
+      idx = (idx + 1) % AZKAR.length;
+      bar.querySelector("#zikrText").textContent = AZKAR[idx];
+    });
+  }
+
+  // ---- 11. Unified Pro Suite Tabs + Auto-Hash Routing ----
+  const HASH_TO_TAB = {
+    "#tools": "tab-squad",
+    "#bio-builder": "tab-bio",
+    "#esports-lab": "tab-esports",
+    "#arena-tools": "tab-esports",
+    "#super-tools": "tab-aim",
+  };
+  function openSuiteTab(tabId) {
+    const btns = document.querySelectorAll(".suite-tab");
+    const panes = document.querySelectorAll(".suite-pane");
+    if (!btns.length || !panes.length) return;
+    btns.forEach(b => b.classList.toggle("active", b.dataset.suiteTab === tabId));
+    panes.forEach(p => {
+      const show = p.id === tabId;
+      p.hidden = !show;
+      p.classList.toggle("active", show);
+    });
+  }
+  window.__openSuiteTab = openSuiteTab;
+
+  function initSuiteTabs() {
+    const btns = document.querySelectorAll(".suite-tab");
+    if (!btns.length) return;
+    btns.forEach(b => {
+      b.addEventListener("click", () => openSuiteTab(b.dataset.suiteTab));
+    });
+    const syncFromHash = () => {
+      const h = location.hash;
+      if (HASH_TO_TAB[h]) {
+        openSuiteTab(HASH_TO_TAB[h]);
+        setTimeout(() => document.getElementById("tools")?.scrollIntoView({ behavior: "smooth" }), 60);
+      }
+    };
+    window.addEventListener("hashchange", syncFromHash);
+    if (HASH_TO_TAB[location.hash]) syncFromHash();
+  }
+
+  // ---- 12. Gaming DNS Copy Chips ----
+  function initDnsCopy() {
+    document.querySelectorAll("[data-dns]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const val = btn.getAttribute("data-dns");
+        await copyTxt(val);
+        toast(isEn() ? `✅ Copied DNS: ${val}` : `✅ تم نسخ DNS: ${val}`);
+      });
+    });
+  }
+
+  // ---- 13. Interactive Visitor Achievements Tracker ----
+  function initAchievements() {
+    const grid = document.getElementById("achGrid");
+    if (!grid) return;
+    const scoreEl = document.getElementById("achScoreTxt");
+    let unlocked = {};
+    try { unlocked = JSON.parse(localStorage.getItem("eclipse_ach") || "{}"); } catch (_) {}
+
+    const paint = () => {
+      const items = grid.querySelectorAll(".ach-item");
+      let cnt = 0;
+      items.forEach(it => {
+        const ok = !!unlocked[it.dataset.ach];
+        it.classList.toggle("is-unlocked", ok);
+        if (ok) cnt++;
+      });
+      if (scoreEl) scoreEl.textContent = `${cnt} / ${items.length}`;
+    };
+
+    const unlock = (key) => {
+      if (unlocked[key]) return;
+      unlocked[key] = 1;
+      try { localStorage.setItem("eclipse_ach", JSON.stringify(unlocked)); } catch (_) {}
+      paint();
+      if (Object.keys(unlocked).length === 6) window.__eclipseConfetti?.();
+    };
+
+    // Wire triggers across the page
+    document.getElementById("dcRefreshBtn")?.addEventListener("click", () => unlock("radar"));
+    document.getElementById("reflexPad")?.addEventListener("pointerdown", () => unlock("reflex"));
+    document.getElementById("xhCopyVal")?.addEventListener("click", () => unlock("xh"));
+    document.getElementById("xhCopyCs")?.addEventListener("click", () => unlock("xh"));
+    document.getElementById("spinWheelBtn")?.addEventListener("click", () => unlock("wheel"));
+    document.getElementById("copyLfgBtn")?.addEventListener("click", () => unlock("lfg"));
+    document.getElementById("copyBioBtn")?.addEventListener("click", () => unlock("lfg"));
+    document.getElementById("copyInviteBtn")?.addEventListener("click", () => unlock("share"));
+    document.getElementById("shareSiteBtn")?.addEventListener("click", () => unlock("share"));
+
+    // Unlock "radar" automatically on live radar scroll or click
+    if (document.getElementById("live-discord")) unlock("radar");
+    paint();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initFloatingDock();
-    syncLiveEverywhere(false);
-    setInterval(() => { if (!document.hidden) syncLiveEverywhere(true); }, 35000);
+    if (window.__eclipseWidgetData) {
+      cachedWidget = window.__eclipseWidgetData;
+      lastFetchTs = Date.now();
+      renderHeroLiveCard(cachedWidget);
+      renderFloatingDock(cachedWidget);
+    } else {
+      syncLiveEverywhere(false);
+    }
+    window.addEventListener("eclipse:widget", (e) => {
+      if (!e.detail) return;
+      cachedWidget = e.detail;
+      lastFetchTs = Date.now();
+      renderHeroLiveCard(cachedWidget);
+      renderFloatingDock(cachedWidget);
+    });
+    // Subpages without live-discord.js refresh directly every 6s
+    if (!document.getElementById("dcActiveVcs")) {
+      setInterval(() => { if (!document.hidden) syncLiveEverywhere(true); }, 6000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) syncLiveEverywhere(true); });
+    }
+    initZikrPill();
+    initSuiteTabs();
+    initDnsCopy();
+    initAchievements();
     initCrosshair();
     initTimestamps();
     initNickStyler();

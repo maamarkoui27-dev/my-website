@@ -1,5 +1,5 @@
 // ECLIPSE EC — Lightweight Service Worker (instant repeat loads + offline fallback)
-const CACHE_NAME = "eclipse-ec-v10";
+const CACHE_NAME = "eclipse-ec-v12";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -29,6 +29,10 @@ const SHELL_ASSETS = [
   "./assets/neon-moon.webp",
   "./assets/neon-moon-poster.jpg",
   "./assets/eclipse-qr.png",
+  "./assets/banner-anime.webp",
+  "./assets/banner-downloads.webp",
+  "./assets/banner-setups.webp",
+  "./assets/banner-live.webp",
 ];
 
 self.addEventListener("install", (event) => {
