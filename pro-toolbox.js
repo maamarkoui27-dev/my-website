@@ -24,23 +24,29 @@
     return true;
   }
 
-  // Shared Discord widget cache so hero + radar + floating dock share 1 request
+  // Shared Discord voice provider (uses zero-429 __eclipseGetLiveVoice + embedded snapshot)
   let cachedWidget = null;
   let lastFetchTs = 0;
 
   async function getWidgetData(force = false) {
     if (!force && cachedWidget && Date.now() - lastFetchTs < 4000) return cachedWidget;
     try {
-      const ctrl = new AbortController();
-      const tm = setTimeout(() => ctrl.abort(), 7000);
-      const res = await fetch(`${WIDGET_URL}?cb=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
-      clearTimeout(tm);
-      if (!res.ok) return cachedWidget;
-      cachedWidget = await res.json();
-      lastFetchTs = Date.now();
+      if (typeof window.__eclipseGetLiveVoice === "function") {
+        const data = await window.__eclipseGetLiveVoice(force);
+        if (data) {
+          cachedWidget = data;
+          lastFetchTs = Date.now();
+          return cachedWidget;
+        }
+      }
+      if (window.ECLIPSE_GUILD_DATA?.voiceSnapshot) {
+        cachedWidget = window.ECLIPSE_GUILD_DATA.voiceSnapshot;
+        lastFetchTs = Date.now();
+        return cachedWidget;
+      }
       return cachedWidget;
     } catch (_) {
-      return cachedWidget;
+      return cachedWidget || window.ECLIPSE_GUILD_DATA?.voiceSnapshot || null;
     }
   }
 

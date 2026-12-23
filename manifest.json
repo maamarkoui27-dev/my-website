@@ -1,7 +1,7 @@
 {
   "name": "ECLIPSE EC — Gaming, Live & Media Hub",
   "short_name": "ECLIPSE EC",
-  "description": "الموقع الرسمي لمجتمع ECLIPSE EC — لايفات Kick و TikTok، تحميل 28 لعبة رسمية، عالم الأنمي والمانهوا والمشاهدة، وتلاوات قرآنية هادئة.",
+  "description": "الموقع الرسمي لمجتمع ECLIPSE EC — لايفات Kick و TikTok، تحميل 56 لعبة رسمية، عالم الأنمي والمانهوا والمشاهدة، التجميعات وتلاوات قرآنية هادئة.",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#050611",
@@ -10,12 +10,12 @@
   "lang": "ar",
   "icons": [
     {
-      "src": "https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.png?size=192",
+      "src": "assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.png?size=512",
+      "src": "assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

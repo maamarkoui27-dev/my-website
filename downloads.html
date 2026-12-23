@@ -161,6 +161,13 @@
               <option value="rockstar">Rockstar Games</option>
             </select>
             <input id="dlSearch" type="search" class="game-search" placeholder="ابحث عن لعبة..." />
+            <select id="dlSort" class="form-control dl-store-select" aria-label="الترتيب">
+              <option value="default" data-dl-i18n="sortDef">الترتيب الافتراضي</option>
+              <option value="az" data-dl-i18n="sortAz">أبجدي A–Z</option>
+              <option value="free" data-dl-i18n="sortFree">المجانية أولاً</option>
+              <option value="fav" data-dl-i18n="sortFav">المفضلة أولاً</option>
+            </select>
+            <button id="shareMyGamesBtn" type="button" class="btn-kick-primary btn-sm-pill" data-dl-i18n="shareGamesBtn">📋 شارك ألعابي لديسكورد</button>
           </div>
         </div>
 
@@ -215,7 +222,7 @@
         <a href="https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii" target="_blank" rel="noopener noreferrer">TikTok @steexb1</a>
         <a href="https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn" target="_blank" rel="noopener noreferrer">IG @stee_x</a>
         <a href="index.html" data-dl-i18n="navHome">الرئيسية</a>
-        <a href="setups.html">🖥️ التجميعات</a>
+        <a href="setups.html" data-dl-i18n="navSetups">🖥️ التجميعات</a>
         <a id="footDiscord" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
     </div>
@@ -234,6 +241,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="site-config.js" defer></script>
+  <script src="guild-data.js" defer></script>
   <script src="ui-extras.js" defer></script>
   <script src="pro-features.js" defer></script>
   <script src="pro-toolbox.js" defer></script>

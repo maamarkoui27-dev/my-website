@@ -118,6 +118,9 @@
       randPick: "اختيار السهرة العشوائي:",
       randSpin: "🔄 غيره!",
       moodLbl: "🎭 اختار حسب مزاجك:",
+      sortDef: "الترتيب الافتراضي",
+      sortRate: "⭐ الأعلى تقييماً",
+      sortAz: "أبجدي A–Z",
     },
     en: {
       pageTitle: "Anime, Manhwa & Watch Party — ECLIPSE EC 🌑",
@@ -167,6 +170,9 @@
       randPick: "Tonight's Random Pick:",
       randSpin: "🔄 Spin Again",
       moodLbl: "🎭 Filter by Mood:",
+      sortDef: "Default Order",
+      sortRate: "⭐ Top Rated",
+      sortAz: "Alphabetical A–Z",
     },
   };
 
@@ -221,6 +227,10 @@
       const textOk = !q || item.title.toLowerCase().includes(q) || (item.ar || "").toLowerCase().includes(q) || (item.tags || []).some(t => t.toLowerCase().includes(q));
       return catOk && moodOk && textOk;
     });
+
+    const sortMode = document.getElementById("mediaSort")?.value || "default";
+    if (sortMode === "rating") list.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+    else if (sortMode === "az") list.sort((a, b) => a.title.localeCompare(b.title));
 
     grid.innerHTML = "";
     if (!list.length) {
@@ -338,6 +348,18 @@
     });
 
     document.getElementById("mediaSearch").addEventListener("input", render);
+    document.getElementById("mediaSort")?.addEventListener("change", render);
+
+    document.getElementById("shareTopMediaBtn")?.addEventListener("click", async () => {
+      const picks = allItems().filter(i => savedIds.has(i.id));
+      const chosen = (picks.length ? picks : allItems().slice(0, 5)).slice(0, 8);
+      const lines = chosen.map(i => `• **${i.title}**${i.rating ? ` (⭐ ${i.rating})` : ""}`).join("\n");
+      const msg = lang === "ar"
+        ? `🎬 **ترشيحاتي في الأنمي والمانهوا على ECLIPSE EC:**\n${lines}\n🍿 تعالو تناقشونا في #🌸・anime-chat!`
+        : `🎬 **My Anime & Manhwa Picks on ECLIPSE EC:**\n${lines}\n🍿 Let's chat in #🌸・anime-chat!`;
+      try { await navigator.clipboard.writeText(msg); } catch (_) {}
+      toast(lang === "ar" ? "✅ تم نسخ قائمتك للمشاركة في ديسكورد!" : "✅ Copied your picks for Discord!");
+    });
 
     document.querySelectorAll("[data-mood]").forEach(btn => {
       btn.addEventListener("click", () => {

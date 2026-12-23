@@ -162,6 +162,7 @@
             <button type="button" class="pack-pill" data-mood="chill">🌿 هادئ ومريح</button>
             <button type="button" class="pack-pill" data-mood="comedy">😂 كوميديا</button>
             <button type="button" class="pack-pill" data-mood="murim">⚔️ موريم وقتال</button>
+            <button type="button" id="shareTopMediaBtn" class="pack-pill">📋 شارك ذوقي لديسكورد</button>
             <button type="button" id="exportWlBtn" class="pack-pill">📤 حفظ مفضلتي JSON</button>
           </div>
         </div>
@@ -176,6 +177,11 @@
             <button class="pill-btn" data-md-cat="saved" data-md-i18n="filterSaved">⭐ مفضلتي</button>
           </div>
           <div class="dl-search-wrap">
+            <select id="mediaSort" class="form-control dl-store-select" aria-label="الترتيب">
+              <option value="default" data-md-i18n="sortDef">الترتيب الافتراضي</option>
+              <option value="rating" data-md-i18n="sortRate">⭐ الأعلى تقييماً</option>
+              <option value="az" data-md-i18n="sortAz">أبجدي A–Z</option>
+            </select>
             <input id="mediaSearch" type="search" class="game-search" placeholder="ابحث عن أنمي أو مانهوا..." />
           </div>
         </div>
@@ -191,28 +197,28 @@
           </div>
           <div class="readers-grid">
             <a href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener noreferrer" class="reader-card">
-              <span class="rd-ico">📖</span><div><strong>MANGA Plus (Shueisha)</strong><span>مانغا رسمية ومجانية (One Piece, JJK, Dandadan)</span></div>
+              <img src="assets/platforms/mangaplus.webp" alt="MANGA Plus" class="rd-thumb rd-logo" width="42" height="42" loading="lazy" /><div><strong>MANGA Plus (Shueisha)</strong><span>مانغا رسمية ومجانية (One Piece, JJK, Dandadan)</span></div>
             </a>
             <a href="https://www.webtoons.com/" target="_blank" rel="noopener noreferrer" class="reader-card">
-              <span class="rd-ico">🟢</span><div><strong>WEBTOON</strong><span>أكبر منصة مانهوا ويب تون (ORV, Tower of God, Wind Breaker)</span></div>
+              <img src="assets/platforms/webtoon.webp" alt="WEBTOON" class="rd-thumb rd-logo" width="42" height="42" loading="lazy" /><div><strong>WEBTOON</strong><span>أكبر منصة مانهوا ويب تون (ORV, Tower of God, Wind Breaker)</span></div>
             </a>
             <a href="https://tapas.io/" target="_blank" rel="noopener noreferrer" class="reader-card">
-              <span class="rd-ico">🟡</span><div><strong>Tapas</strong><span>مانهوا رسمية (TBATE, Solo Leveling)</span></div>
+              <img src="assets/platforms/tapas.webp" alt="Tapas" class="rd-thumb rd-logo" width="42" height="42" loading="lazy" /><div><strong>Tapas</strong><span>مانهوا رسمية (TBATE, Solo Leveling)</span></div>
             </a>
             <a href="https://www.viz.com/" target="_blank" rel="noopener noreferrer" class="reader-card">
-              <span class="rd-ico">🔴</span><div><strong>VIZ Media</strong><span>أرشيف شونين جمب الرسمي (Naruto, Bleach)</span></div>
+              <img src="assets/platforms/viz.webp" alt="VIZ Media" class="rd-thumb rd-logo" width="42" height="42" loading="lazy" /><div><strong>VIZ Media</strong><span>أرشيف شونين جمب الرسمي (Naruto, Bleach)</span></div>
             </a>
             <a href="https://www.crunchyroll.com/" target="_blank" rel="noopener noreferrer" class="reader-card">
-              <span class="rd-ico">🟠</span><div><strong>Crunchyroll</strong><span>أكبر مكتبة أنمي رسمية بجودة FHD ومترجمة</span></div>
+              <img src="assets/platforms/crunchyroll.webp" alt="Crunchyroll" class="rd-thumb rd-logo" width="42" height="42" loading="lazy" /><div><strong>Crunchyroll</strong><span>أكبر مكتبة أنمي رسمية بجودة FHD ومترجمة</span></div>
             </a>
             <a href="https://www.netflix.com/" target="_blank" rel="noopener noreferrer" class="reader-card">
-              <span class="rd-ico">🎬</span><div><strong>Netflix Anime</strong><span>أفلام ومسلسلات حصرية (Arcane, Cyberpunk, Vinland)</span></div>
+              <img src="assets/platforms/netflix.webp" alt="Netflix" class="rd-thumb rd-logo" width="42" height="42" loading="lazy" /><div><strong>Netflix Anime</strong><span>أفلام ومسلسلات حصرية (Arcane, Cyberpunk, Vinland)</span></div>
             </a>
             <a href="https://www.youtube.com/@MuseAsia" target="_blank" rel="noopener noreferrer" class="reader-card">
-              <span class="rd-ico">▶️</span><div><strong>Muse Asia (YouTube)</strong><span>حلقات أنمي رسمية مجانية 100%</span></div>
+              <img src="assets/platforms/youtube.webp" alt="Muse Asia YouTube" class="rd-thumb rd-logo" width="42" height="42" loading="lazy" /><div><strong>Muse Asia (YouTube)</strong><span>حلقات أنمي رسمية مجانية 100%</span></div>
             </a>
             <a href="https://anilist.co/" target="_blank" rel="noopener noreferrer" class="reader-card">
-              <span class="rd-ico">📊</span><div><strong>AniList / MyAnimeList</strong><span>تتبّع حلقاتك وتقييمات الأعمال بسهولة</span></div>
+              <img src="assets/platforms/anilist.webp" alt="AniList" class="rd-thumb rd-logo" width="42" height="42" loading="lazy" /><div><strong>AniList / MyAnimeList</strong><span>تتبّع حلقاتك وتقييمات الأعمال بسهولة</span></div>
             </a>
           </div>
         </div>
@@ -258,7 +264,7 @@
         <a href="downloads.html" data-md-i18n="navDownloads">⬇️ التحميلات</a>
         <a href="media.html" data-md-i18n="navMedia">🎬 الميديا</a>
         <a href="live.html" data-md-i18n="navLive">🔴 اللايفات</a>
-        <a href="setups.html">🖥️ التجميعات</a>
+        <a href="setups.html" data-md-i18n="navSetups">🖥️ التجميعات</a>
       </div>
     </div>
   </footer>
@@ -275,6 +281,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="site-config.js" defer></script>
+  <script src="guild-data.js" defer></script>
   <script src="ui-extras.js" defer></script>
   <script src="pro-features.js" defer></script>
   <script src="pro-toolbox.js" defer></script>

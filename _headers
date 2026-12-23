@@ -15,3 +15,9 @@
 
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
+
+/live-state.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/guild-data.js
+  Cache-Control: no-cache, no-store, must-revalidate
