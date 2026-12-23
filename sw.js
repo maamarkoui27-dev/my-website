@@ -1,5 +1,5 @@
 // ECLIPSE EC — Lightweight Service Worker (instant repeat loads + offline fallback)
-const CACHE_NAME = "eclipse-ec-v15";
+const CACHE_NAME = "eclipse-ec-v12";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -57,8 +57,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // Never cache real-time bot voice/presence feeds or audio byte ranges
-  if (url.pathname.endsWith("live-state.json") || url.pathname.endsWith("guild-data.js") || url.pathname.endsWith(".mp3")) return;
+  // Never cache audio byte ranges aggressively
+  if (url.pathname.endsWith(".mp3")) return;
 
   // HTML pages: Network-first so site updates appear immediately
   if (req.headers.get("accept")?.includes("text/html") || url.pathname.endsWith(".html") || url.pathname === "/") {

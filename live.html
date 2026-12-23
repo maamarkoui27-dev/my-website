@@ -157,7 +157,7 @@
         </div>
 
         <!-- Embedded Kick Player -->
-        <div class="live-spotlight-card has-art" id="liveSpotlight">
+        <div class="live-spotlight-card" id="liveSpotlight">
           <div class="live-spotlight-head">
             <div class="live-spotlight-info">
               <span class="live-badge-mini">🟢 Kick Live Player</span>
@@ -262,7 +262,7 @@
             <span class="ps-ico">⬇️</span>
             <div>
               <strong data-lv-i18n="goDlTitle">صفحة تحميل الألعاب</strong>
-              <span data-lv-i18n="goDlSub">روابط رسمية لكل الـ 56 لعبة ومن وين تحمّلها</span>
+              <span data-lv-i18n="goDlSub">روابط رسمية لكل الـ 28 لعبة ومن وين تحمّلها</span>
             </div>
           </a>
           <a href="media.html" class="page-switch-card">
@@ -285,7 +285,7 @@
         <a href="downloads.html" data-lv-i18n="navDownloads">⬇️ التحميلات</a>
         <a href="media.html" data-lv-i18n="navMedia">🎬 الميديا</a>
         <a href="live.html" data-lv-i18n="navLive">🔴 اللايفات</a>
-        <a href="setups.html" data-lv-i18n="navSetups">🖥️ التجميعات</a>
+        <a href="setups.html">🖥️ التجميعات</a>
       </div>
     </div>
   </footer>
@@ -303,7 +303,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="site-config.js" defer></script>
-  <script src="guild-data.js" defer></script>
   <script src="ui-extras.js" defer></script>
   <script src="pro-features.js" defer></script>
   <script src="pro-community.js" defer></script>
@@ -367,7 +366,7 @@
           srvIg: "إنستغرام السيرفر", srvIgPill: "التصاميم والبطولات",
           srvTt: "تيك توك السيرفر", srvTtPill: "مقاطع ولقطات الأعضاء",
           goHomeTitle: "العودة للرئيسية", goHomeSub: "المميزات، الرتب، الألعاب وأدوات السكواد",
-          goDlTitle: "صفحة تحميل الألعاب", goDlSub: "روابط رسمية لكل الـ 56 لعبة ومن وين تحمّلها",
+          goDlTitle: "صفحة تحميل الألعاب", goDlSub: "روابط رسمية لكل الـ 28 لعبة ومن وين تحمّلها",
           dockHome: "الرئيسية", dockDl: "التحميلات", dockSetups: "التجميعات", dockLive: "اللايفات"
         },
         en: {
@@ -411,7 +410,7 @@
           srvIg: "Server Instagram", srvIgPill: "Designs & Tournaments",
           srvTt: "Server TikTok", srvTtPill: "Clips & Highlights",
           goHomeTitle: "Back to Home", goHomeSub: "Features, ranks, arenas & squad tools",
-          goDlTitle: "Game Downloads Page", goDlSub: "Official store links for all 56 games",
+          goDlTitle: "Game Downloads Page", goDlSub: "Official store links for all 28 games",
           dockHome: "Home", dockDl: "Downloads", dockSetups: "Setups", dockLive: "Live"
         }
       };
@@ -419,25 +418,6 @@
       const wrap = document.getElementById("kickPlayerWrap");
       const frame = document.getElementById("kickPlayerFrame");
       const toggleBtn = document.getElementById("toggleKickPlayerBtn");
-
-      // Follow checklist state must initialize BEFORE applyLiveLang() invokes syncChk()
-      let followed = {};
-      try { followed = JSON.parse(localStorage.getItem("eclipse_followed") || "{}"); } catch (_) {}
-      const chkMsg = document.getElementById("chkStatusMsg");
-      function syncChk() {
-        const boxes = document.querySelectorAll('#followChecklist input[type="checkbox"]');
-        let done = 0;
-        boxes.forEach(b => {
-          b.checked = !!followed[b.dataset.chk];
-          if (b.checked) done++;
-        });
-        if (chkMsg) {
-          chkMsg.textContent = done === 4
-            ? (lang === "ar" ? "🎉 يعطيك الصحة! راك متابع كلش (4 / 4)" : "🎉 Legend! Following all 4 / 4!")
-            : `${done} / 4`;
-        }
-      }
-
       function applyLiveLang() {
         const d = dict[lang];
         document.documentElement.lang = lang;
@@ -449,7 +429,7 @@
           if (d[k]) el.textContent = d[k];
         });
         toggleBtn.textContent = wrap.hidden ? d.showPlayerBtn : d.openPlayerBtn;
-        syncChk();
+        if (typeof syncChk === "function") syncChk();
       }
       applyLiveLang();
       toggleBtn.addEventListener("click", () => {
@@ -474,6 +454,23 @@
         setTimeout(() => t.classList.remove("show"), 2600);
       });
 
+      // Follow checklist persistence
+      let followed = {};
+      try { followed = JSON.parse(localStorage.getItem("eclipse_followed") || "{}"); } catch (_) {}
+      const chkMsg = document.getElementById("chkStatusMsg");
+      function syncChk() {
+        const boxes = document.querySelectorAll('#followChecklist input[type="checkbox"]');
+        let done = 0;
+        boxes.forEach(b => {
+          b.checked = !!followed[b.dataset.chk];
+          if (b.checked) done++;
+        });
+        if (chkMsg) {
+          chkMsg.textContent = done === 4
+            ? (lang === "ar" ? "🎉 يعطيك الصحة! راك متابع كلش (4 / 4)" : "🎉 Legend! Following all 4 / 4!")
+            : `${done} / 4`;
+        }
+      }
       document.querySelectorAll('#followChecklist input[type="checkbox"]').forEach(b => {
         b.addEventListener("change", () => {
           followed[b.dataset.chk] = b.checked;

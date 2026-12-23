@@ -86,7 +86,7 @@
           const av = esc(u.avatar_url || "https://cdn.discordapp.com/embed/avatars/0.png");
           const nm = esc(u.username || "Member");
           const isNew = newlyJoined.has(u.id || u.username);
-          const flagsRaw = (u.self_stream ? "📺" : "") + (u.self_video ? "📷" : "") + (u.self_mute || u.mute ? "🔇" : "") + (u.self_deaf || u.deaf ? "🔕" : "");
+          const flagsRaw = (u.self_mute || u.mute ? "🔇" : "") + (u.self_deaf || u.deaf ? "🔕" : "");
           const flagsHtml = flagsRaw ? '<span class="dc-flags">' + flagsRaw + "</span>" : "";
           const newHtml = isNew ? '<span class="new-vc-tag">NEW</span>' : "";
           const game = u.game?.name ? '<small class="dc-user-game">🎮 ' + esc(u.game.name) + "</small>" : "";
@@ -102,12 +102,11 @@
           </div>`;
         }).join("");
 
-        const lockBadge = ch.locked ? `<span class="dc-lock-tag" title="${isEn() ? "Broadcast / Staff room" : "روم بث / إدارة"}">🔒</span>` : "";
         return `<article class="dc-vc-card is-active">
           <div class="dc-vc-head">
             <div class="dc-vc-title">
               <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <strong>${lockBadge}${esc(ch.name)}</strong>
+              <strong>${esc(ch.name)}</strong>
             </div>
             <span class="dc-vc-count">${ch.users.length} 🎧</span>
           </div>
@@ -150,25 +149,22 @@
     }
   }
 
-  async function fetchLiveWidget(forceWidget = false) {
+  async function fetchLiveWidget() {
     const activeWrap = document.getElementById("dcActiveVcs");
     const refreshBtn = document.getElementById("dcRefreshBtn");
     if (refreshBtn) refreshBtn.classList.add("spinning");
     try {
-      const data = typeof window.__eclipseGetLiveVoice === "function"
-        ? await window.__eclipseGetLiveVoice(Boolean(forceWidget))
-        : (window.ECLIPSE_GUILD_DATA?.voiceSnapshot || null);
-      if (!data) throw new Error("Live voice unavailable");
-      lastWidget = data;
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), 7000);
+      const res = await fetch(`${WIDGET_URL}?cb=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
+      clearTimeout(tm);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      lastWidget = await res.json();
       renderWidget(lastWidget);
       window.__eclipseWidgetData = lastWidget;
       window.dispatchEvent(new CustomEvent("eclipse:widget", { detail: lastWidget }));
     } catch (_) {
-      if (!lastWidget && window.ECLIPSE_GUILD_DATA?.voiceSnapshot) {
-        lastWidget = window.ECLIPSE_GUILD_DATA.voiceSnapshot;
-        renderWidget(lastWidget);
-        window.__eclipseWidgetData = lastWidget;
-      } else if (activeWrap && !lastWidget) {
+      if (activeWrap && !lastWidget) {
         activeWrap.innerHTML = `<div class="dc-vc-empty-state">
           <span>📡</span>
           <strong>${isEn() ? "Live Voice feed temporarily unavailable — open Discord directly!" : "تعذّر تحديث رادار الفويس لحظياً — اضغط للتحقق داخل ديسكورد!"}</strong>
@@ -267,17 +263,16 @@
     renderStaffTeam();
     renderHallOfFame("");
     document.getElementById("hofSearch")?.addEventListener("input", (e) => renderHallOfFame(e.target.value));
-    fetchLiveWidget(false);
-    document.getElementById("dcRefreshBtn")?.addEventListener("click", () => fetchLiveWidget(true));
+    fetchLiveWidget();
+    document.getElementById("dcRefreshBtn")?.addEventListener("click", fetchLiveWidget);
     window.__syncLiveDiscordLang = () => {
       if (lastWidget) renderWidget(lastWidget);
       renderHallOfFame(document.getElementById("hofSearch")?.value || "");
     };
-    // Fast 5s polling on HTTP (reads local bot live-state.json at zero API cost) or 30s fallback
-    const pollMs = location.protocol.startsWith("http") ? 5000 : 30000;
+    // Fast 6s live auto-refresh + immediate refresh when returning to tab
     refreshTimer = setInterval(() => {
-      if (!document.hidden) fetchLiveWidget(false);
-    }, pollMs);
+      if (!document.hidden) fetchLiveWidget();
+    }, 6000);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) fetchLiveWidget();
     });

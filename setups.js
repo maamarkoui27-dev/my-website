@@ -2,32 +2,24 @@
 (function () {
   const DEFAULT_SETUPS = [
     {
-      id: "ref_budget", ref: true, plat: "pc", img: "assets/setups/budget.webp",
-      owner: "💡 تجميعة اقتصادية (~600$)", ownerEn: "💡 Budget Esports Build (~$600)",
+      id: "ref_budget", ref: true, plat: "pc", owner: "💡 تجميعة اقتصادية (~600$)",
       cpu: "Ryzen 5 5500 / i3-12100F", gpu: "RX 6600 8GB • 16GB DDR4",
-      monitor: "1080p 144Hz-165Hz • NVMe 512GB", monitorEn: "1080p 144Hz-165Hz • 512GB NVMe",
-      note: "Valorant 240+ FPS • CS2 180+ FPS • Fortnite 160+ FPS", noteEn: "Valorant 240+ FPS • CS2 180+ FPS • Fortnite 160+ FPS", likes: 42
+      monitor: "1080p 144Hz-165Hz • NVMe 512GB", note: "Valorant 240+ FPS • CS2 180+ FPS • Fortnite 160+ FPS", likes: 42
     },
     {
-      id: "ref_mid", ref: true, plat: "pc", img: "assets/setups/mid.webp",
-      owner: "🔥 تجميعة متوسطة ممتازة (~1,100$)", ownerEn: "🔥 Mid-Range Sweet Spot (~$1,100)",
+      id: "ref_mid", ref: true, plat: "pc", owner: "🔥 تجميعة متوسطة ممتازة (~1,100$)",
       cpu: "Ryzen 5 7600 / i5-13400F", gpu: "RTX 4060 / RX 7700 XT • 32GB DDR5",
-      monitor: "1080p/1440p 180Hz • NVMe 1TB", monitorEn: "1080p/1440p 180Hz • 1TB NVMe",
-      note: "ممتازة لكل الألعاب والبث المباشر على Kick بجودة FHD!", noteEn: "Great for all AAA games & FHD Kick streaming!", likes: 78
+      monitor: "1080p/1440p 180Hz • NVMe 1TB", note: "ممتازة لكل الألعاب والبث المباشر على Kick بجودة FHD!", likes: 78
     },
     {
-      id: "ref_pro", ref: true, plat: "pc", img: "assets/setups/pro.webp",
-      owner: "👑 تجميعة وحش ستريم وإيسبورتس (~2,000$+)", ownerEn: "👑 Flagship Pro Esports & Stream (~$2,000+)",
+      id: "ref_pro", ref: true, plat: "pc", owner: "👑 تجميعة وحش ستريم وإيسبورتس (~2,000$+)",
       cpu: "Ryzen 7 7800X3D", gpu: "RTX 4070 Ti Super / 4080 • 32GB DDR5",
-      monitor: "240Hz-360Hz OLED / IPS • Mic XLR", monitorEn: "240Hz-360Hz OLED / IPS • XLR Mic",
-      note: "بث 1080p60 + ألعاب ثقيلة + مونتاج بدون أي دروب!", noteEn: "1080p60 streaming + heavy titles + editing with zero drops!", likes: 95
+      monitor: "240Hz-360Hz OLED / IPS • Mic XLR", note: "بث 1080p60 + ألعاب ثقيلة + مونتاج بدون أي دروب!", likes: 95
     },
     {
-      id: "ref_mobile", ref: true, plat: "mobile", img: "assets/setups/mobile.webp",
-      owner: "📱 سيت أب موبايل برو", ownerEn: "📱 Pro Mobile Gaming Setup",
+      id: "ref_mobile", ref: true, plat: "mobile", owner: "📱 سيت أب موبايل برو",
       cpu: "Snapdragon 8 Gen 2 / Dimensity 8300+", gpu: "8-12GB RAM • 120Hz AMOLED",
-      monitor: "مبرد هاتف + Triggers + سماعة IEM", monitorEn: "Phone Cooler + Triggers + IEM Earphones",
-      note: "PUBG 90/120 FPS • Blood Strike & CODM ثابت!", noteEn: "Steady 90/120 FPS in PUBG, Blood Strike & CODM!", likes: 64
+      monitor: "مبرد هاتف + Triggers + سماعة IEM", note: "PUBG 90/120 FPS • Blood Strike & CODM ثابت!", likes: 64
     },
   ];
 
@@ -109,24 +101,18 @@
     grid.innerHTML = list.map(s => {
       const liked = likedIds.has(s.id);
       const count = (s.likes || 0) + (liked ? 1 : 0);
-      const fallbackImg = s.plat === "mobile" ? "assets/setups/mobile.webp" : (s.plat === "console" ? "assets/banner-downloads.webp" : "assets/setups/mid.webp");
-      const thumbSrc = esc(s.img || fallbackImg);
-      const dispOwner = lang === "en" && s.ownerEn ? s.ownerEn : s.owner;
-      const dispMonitor = lang === "en" && s.monitorEn ? s.monitorEn : s.monitor;
-      const dispNote = lang === "en" && s.noteEn ? s.noteEn : s.note;
       return `<article class="setup-card${s.ref ? " is-ref" : ""}">
-        <div class="sc-img-wrap">
-          <img src="${thumbSrc}" alt="${esc(dispOwner)}" loading="lazy" width="640" height="360" />
-          <span class="sc-plat sc-plat-badge">${PLAT_LBL[s.plat] || s.plat}</span>
-          <button type="button" class="sc-like sc-like-badge${liked ? " active" : ""}" data-like="${esc(s.id)}">❤️ ${count}</button>
+        <div class="sc-top">
+          <span class="sc-plat">${PLAT_LBL[s.plat] || s.plat}</span>
+          <button type="button" class="sc-like${liked ? " active" : ""}" data-like="${esc(s.id)}">❤️ ${count}</button>
         </div>
-        <h3>${esc(dispOwner)}</h3>
+        <h3>${esc(s.owner)}</h3>
         <div class="sc-specs">
           <div><span>⚙️ CPU / Device</span><strong>${esc(s.cpu)}</strong></div>
           ${s.gpu ? `<div><span>🎮 GPU / RAM</span><strong>${esc(s.gpu)}</strong></div>` : ""}
-          ${dispMonitor ? `<div><span>🖥️ Gear</span><strong>${esc(dispMonitor)}</strong></div>` : ""}
+          ${s.monitor ? `<div><span>🖥️ Gear</span><strong>${esc(s.monitor)}</strong></div>` : ""}
         </div>
-        ${dispNote ? `<p class="sc-note">${esc(dispNote)}</p>` : ""}
+        ${s.note ? `<p class="sc-note">${esc(s.note)}</p>` : ""}
         <div class="sc-actions">
           <button type="button" class="btn-kick-primary btn-sm-pill" data-copy="${esc(s.id)}">${d.copyCard}</button>
           ${!s.ref ? `<button type="button" class="mp-btn del" data-del="${esc(s.id)}">${d.del}</button>` : ""}
@@ -198,23 +184,6 @@
     box.innerHTML = `<strong>${verdict}</strong><span>🎮 ${lang === "ar" ? "الأداء التقديري:" : "Est. Esports FPS:"} <b>${fpsEst} FPS</b> (${r}) • 🔌 ${lang === "ar" ? "الباور المقترح:" : "Rec. PSU:"} <b>${psuRec}</b></span>`;
   }
 
-  function updateObsCalc() {
-    const up = Math.max(1, Number(document.getElementById("obsUpload")?.value || 15));
-    const res = document.getElementById("obsRes")?.value || "1080p60";
-    const enc = document.getElementById("obsEnc")?.value || "nvenc";
-    const box = document.getElementById("obsResult");
-    if (!box) return;
-    const cap = res === "1080p60" ? 8000 : res === "1080p30" ? 5500 : res === "720p60" ? 5000 : 3000;
-    // Leave ~30% upload headroom for game ping stability
-    const maxSafe = Math.max(1800, Math.floor(up * 1000 * 0.7));
-    const bitrate = Math.min(cap, maxSafe);
-    const actualRes = maxSafe < 2800 ? "720p30" : maxSafe < 4200 && res === "1080p60" ? "720p60" : res;
-    const encTxt = enc === "nvenc" ? "NVENC H.264 (Preset P5)" : enc === "amd" ? "AMD HW H.264" : "x264 (veryfast)";
-    const warn = bitrate < 3500;
-    box.className = `bn-result-box ${warn ? "warn" : "ok"}`;
-    box.innerHTML = `<strong>${warn ? (lang === "ar" ? "⚠️ سرعة الرفع محدودة — يُنصح بدقة 720p حتى لا يرتفع البينغ" : "⚠️ Limited upload — 720p keeps game ping stable") : (lang === "ar" ? "✅ إعدادات Kick / TikTok المثالية لبث ناعم:" : "✅ Ideal Kick / TikTok OBS Settings:")}</strong><span>📊 Bitrate: <b>${bitrate} kbps</b> (CBR • Keyframe 2s) • 🎬 <b>${actualRes}</b> • ⚙️ <b>${encTxt}</b> • Audio: <b>160 kbps</b></span>`;
-  }
-
   function applyLang() {
     const d = I18N[lang];
     document.documentElement.lang = lang;
@@ -228,7 +197,6 @@
     renderSetups();
     renderTips();
     updateBottleneck();
-    updateObsCalc();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -247,8 +215,6 @@
       });
     });
     ["bnCpu", "bnGpu", "bnRes"].forEach(id => document.getElementById(id)?.addEventListener("change", updateBottleneck));
-    ["obsUpload", "obsRes", "obsEnc"].forEach(id => document.getElementById(id)?.addEventListener("input", updateObsCalc));
-    ["obsRes", "obsEnc"].forEach(id => document.getElementById(id)?.addEventListener("change", updateObsCalc));
     document.getElementById("setupForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const s = {

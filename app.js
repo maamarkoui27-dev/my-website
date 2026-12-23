@@ -821,31 +821,11 @@
 
   async function fetchDiscordCounts() {
     const code = cfg.inviteCode || "Xsfa9tuRNf";
-    const gd = window.ECLIPSE_GUILD_DATA;
-    if (gd?.membersTotal) {
-      updateLiveStats(gd.membersTotal, gd.voiceSnapshot?.presence_count || liveOnline);
-    }
     try {
-      const cacheKey = `eclipse_inv_cnt_${code}`;
-      const raw = sessionStorage.getItem(cacheKey);
-      if (raw) {
-        const c = JSON.parse(raw);
-        if (c && Date.now() - c.ts < 300000 && c.total) {
-          updateLiveStats(c.total, c.online || liveOnline);
-          return;
-        }
-      }
       const res = await fetch(`https://discord.com/api/v10/invites/${code}?with_counts=true`);
       if (!res.ok) return;
       const data = await res.json();
       if (data.approximate_member_count) {
-        try {
-          sessionStorage.setItem(cacheKey, JSON.stringify({
-            ts: Date.now(),
-            total: data.approximate_member_count,
-            online: data.approximate_presence_count || liveOnline,
-          }));
-        } catch (_) {}
         updateLiveStats(data.approximate_member_count, data.approximate_presence_count || liveOnline);
       }
     } catch (_) {}

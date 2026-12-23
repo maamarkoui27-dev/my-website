@@ -58,11 +58,6 @@
       filterFree: "مجانية",
       filterPaid: "مدفوعة",
       filterLight: "🟢 خفيفة للـ PC",
-      sortDef: "الترتيب الافتراضي",
-      sortAz: "أبجدي A–Z",
-      sortFree: "المجانية أولاً",
-      sortFav: "المفضلة أولاً",
-      shareGamesBtn: "📋 شارك ألعابي لديسكورد",
       storeAll: "كل المتاجر",
       searchPh: "ابحث عن لعبة... (مثال: Valorant, ببجي, GTA)",
       safeTitle: "ملاحظة أمان مهمة",
@@ -120,11 +115,6 @@
       filterFree: "Free",
       filterPaid: "Paid",
       filterLight: "🟢 Low-End PC",
-      sortDef: "Default Order",
-      sortAz: "Alphabetical A–Z",
-      sortFree: "Free First",
-      sortFav: "Favorites First",
-      shareGamesBtn: "📋 Share My Games",
       storeAll: "All Stores",
       searchPh: "Search a game... (e.g. Valorant, PUBG, GTA)",
       safeTitle: "Safety Notice",
@@ -304,11 +294,6 @@
       return catOk && storeOk && packOk && textOk;
     });
 
-    const sortMode = document.getElementById("dlSort")?.value || "default";
-    if (sortMode === "az") filtered.sort((a, b) => a.name.localeCompare(b.name));
-    else if (sortMode === "free") filtered.sort((a, b) => (a.price === "free" ? 0 : 1) - (b.price === "free" ? 0 : 1));
-    else if (sortMode === "fav") filtered.sort((a, b) => (favGames.has(b.slug) ? 1 : 0) - (favGames.has(a.slug) ? 1 : 0));
-
     renderTrackerAndStores();
     if (countEl) countEl.textContent = dict.resultTxt(filtered.length);
     grid.innerHTML = "";
@@ -472,20 +457,6 @@
     document.getElementById("storeFilter").addEventListener("change", (e) => {
       currentStore = e.target.value;
       renderDownloads();
-    });
-    document.getElementById("dlSort")?.addEventListener("change", renderDownloads);
-    document.getElementById("shareMyGamesBtn")?.addEventListener("click", async () => {
-      const picked = GAMES.filter(g => installedGames.has(g.slug) || favGames.has(g.slug));
-      if (!picked.length) {
-        showToast(lang === "ar" ? "علّم على ألعابك بـ ⭐ أو ✓ مثبّتة الأول!" : "Mark your favorite or installed games first!");
-        return;
-      }
-      const names = picked.slice(0, 15).map(g => `${g.emoji} ${g.name}`).join(" • ");
-      const txt = lang === "ar"
-        ? `🎮 **ألعابي في سيرفر ECLIPSE EC (${picked.length}):**\n${names}\n💬 تعالو نلعب مع بعض: https://discord.gg/Xsfa9tuRNf`
-        : `🎮 **My ECLIPSE EC Games (${picked.length}):**\n${names}\n💬 Let's squad up: https://discord.gg/Xsfa9tuRNf`;
-      await safeCopy(txt);
-      showToast(lang === "ar" ? `✅ تم نسخ قائمة الـ ${picked.length} لعبة لديسكورد!` : `✅ Copied ${picked.length} games for Discord!`);
     });
 
     document.getElementById("dlSearch").addEventListener("input", renderDownloads);

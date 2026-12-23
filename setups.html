@@ -159,31 +159,6 @@
           <div id="bnResult" class="bn-result-box"></div>
         </div>
 
-        <!-- Stream Bitrate & OBS Settings Calculator (Kick & TikTok) -->
-        <div class="tool-box lab-card" style="margin-top:20px;">
-          <div class="lab-badge">📡 Kick &amp; TikTok Live • OBS Studio</div>
-          <h3>🎥 حاسبة إعدادات البث المباشر (Bitrate &amp; OBS)</h3>
-          <div class="xp-inputs-row">
-            <label><span>سرعة الرفع لديك (Upload Mbps)</span><input id="obsUpload" type="number" min="2" max="1000" value="15" class="form-control" /></label>
-            <label><span>الدقة المستهدفة</span>
-              <select id="obsRes" class="form-control">
-                <option value="1080p60" selected>1080p 60fps (Full HD)</option>
-                <option value="1080p30">1080p 30fps</option>
-                <option value="720p60">720p 60fps (سلس ومستقر)</option>
-                <option value="720p30">720p 30fps (إنترنت ضعيف)</option>
-              </select>
-            </label>
-            <label><span>كرت الشاشة (Encoder)</span>
-              <select id="obsEnc" class="form-control">
-                <option value="nvenc" selected>NVIDIA (NVENC H.264)</option>
-                <option value="amd">AMD (AMF H.264)</option>
-                <option value="x264">CPU فقط (x264 Veryfast)</option>
-              </select>
-            </label>
-          </div>
-          <div id="obsResult" class="bn-result-box"></div>
-        </div>
-
         <!-- Golden Pro Tips Section -->
         <div class="section-head" style="margin-top:46px;">
           <span class="section-tag" data-st-i18n="tipsTag">💡 PRO TIPS</span>
@@ -199,10 +174,10 @@
           <p>مواصفات مضمونة لماوس، كيبورد، سماعة، وشاشة بأحسن قيمة مقابل سعر.</p>
         </div>
         <div class="readers-grid">
-          <div class="reader-card"><img src="assets/setups/gear-mouse.webp" alt="Gaming Mouse" class="rd-thumb" width="52" height="52" loading="lazy" /><div><strong>ماوس ألعاب خفيف</strong><span>اقتصادية: Logitech G203 / Viper Mini • متوسطة: G Pro / Attack Shark X3 • برو: GPX Superlight 2</span></div></div>
-          <div class="reader-card"><img src="assets/setups/gear-keyboard.webp" alt="Mechanical Keyboard" class="rd-thumb" width="52" height="52" loading="lazy" /><div><strong>كيبورد ميكانيكي</strong><span>اقتصادية: Redragon K552 • متوسطة: Aula F75 / RK61 • برو: Wooting 60HE (Rapid Trigger)</span></div></div>
-          <div class="reader-card"><img src="assets/setups/gear-headset.webp" alt="Gaming Headset" class="rd-thumb" width="52" height="52" loading="lazy" /><div><strong>سماعة صوت نقية</strong><span>اقتصادية: HyperX Cloud Stinger • متوسطة: Cloud II / IEMs • برو: Cloud III / DT 990 Pro</span></div></div>
-          <div class="reader-card"><img src="assets/setups/gear-monitor.webp" alt="OLED Gaming Monitor" class="rd-thumb" width="52" height="52" loading="lazy" /><div><strong>شاشة FPS ناعمة</strong><span>1080p 144Hz-180Hz IPS • 1440p 165Hz-240Hz • OLED 240Hz-360Hz لمحترفي الإيسبورتس</span></div></div>
+          <div class="reader-card"><span class="rd-ico">🖱️</span><div><strong>ماوس ألعاب خفيف</strong><span>اقتصادية: Logitech G203 / Viper Mini • متوسطة: G Pro / Attack Shark X3 • برو: GPX Superlight 2</span></div></div>
+          <div class="reader-card"><span class="rd-ico">⌨️</span><div><strong>كيبورد ميكانيكي</strong><span>اقتصادية: Redragon K552 • متوسطة: Aula F75 / RK61 • برو: Wooting 60HE (Rapid Trigger)</span></div></div>
+          <div class="reader-card"><span class="rd-ico">🎧</span><div><strong>سماعة صوت نقية</strong><span>اقتصادية: HyperX Cloud Stinger • متوسطة: Cloud II / IEMs • برو: Cloud III / DT 990 Pro</span></div></div>
+          <div class="reader-card"><span class="rd-ico">🖥️</span><div><strong>شاشة FPS ناعمة</strong><span>1080p 144Hz-180Hz IPS • 1440p 165Hz-240Hz • OLED 240Hz-360Hz لمحترفي الإيسبورتس</span></div></div>
         </div>
 
         <div class="page-switch-cards">
@@ -238,7 +213,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="site-config.js" defer></script>
-  <script src="guild-data.js" defer></script>
   <script src="ui-extras.js" defer></script>
   <script src="pro-features.js" defer></script>
   <script src="pro-toolbox.js" defer></script>
