@@ -5183,3 +5183,133 @@ body.has-ribbon .subpage-hero {
   .suite-tabs { gap: 6px; }
   .suite-tab { padding: 8px 12px; font-size: 0.76rem; }
 }
+.dl-banner-wrap, .game-banner-wrap {
+  aspect-ratio: 480 / 212 !important;
+}
+.dl-sort-select, #dlSort, #mediaSort {
+  min-width: 145px;
+}
+.live-badge-mini.is-streaming {
+  background: rgba(239, 68, 68, 0.24) !important;
+  color: #fecaca !important;
+  border-color: rgba(239, 68, 68, 0.65) !important;
+  animation: livePulseDot 1.6s ease-in-out infinite;
+}
+.live-spotlight-card.is-streaming {
+  border-color: rgba(239, 68, 68, 0.55) !important;
+  box-shadow: 0 0 36px rgba(239, 68, 68, 0.16);
+}
+.live-spotlight-card.has-art {
+  background-image:
+    linear-gradient(125deg, rgba(8, 10, 22, 0.90), rgba(15, 18, 40, 0.80) 56%, rgba(83, 252, 24, 0.14)),
+    url("assets/banner-live.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Visual Artwork Extensions (Setups, Gear Guide, Features, Platforms & VC Lock Badges) */
+.feature-card.has-art {
+  padding: 0 0 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.feature-card.has-art h3,
+.feature-card.has-art p {
+  padding-inline: 22px;
+}
+.feat-art-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0b0d17;
+}
+.feat-art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.38s var(--ease-silk);
+}
+.feature-card.has-art:hover .feat-art-wrap img {
+  transform: scale(1.05);
+}
+.feat-art-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 13, 23, 0.06) 40%, rgba(11, 13, 23, 0.72) 100%);
+  pointer-events: none;
+}
+.feat-art-wrap .feat-icon {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-start: 14px;
+  margin-bottom: 0;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+  background: rgba(15, 17, 30, 0.78);
+}
+
+.sc-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0d17;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sc-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.38s var(--ease-silk);
+}
+.setup-card:hover .sc-img-wrap img {
+  transform: scale(1.04);
+}
+.sc-plat-badge, .sc-like-badge {
+  position: absolute;
+  top: 10px;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+.sc-plat-badge {
+  inset-inline-start: 10px;
+  background: rgba(11, 13, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sc-like-badge {
+  inset-inline-end: 10px;
+  background: rgba(11, 13, 23, 0.78);
+}
+
+.rd-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #101322;
+}
+.rd-thumb.rd-logo {
+  width: 42px;
+  height: 42px;
+  padding: 5px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dc-lock-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  margin-inline-end: 4px;
+  opacity: 0.88;
+}
+

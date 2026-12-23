@@ -27,6 +27,101 @@
     return true;
   }
 
+  // ---- 0. Shared Zero-429 Live Voice Provider (local live-state.json + safe Discord widget + embedded fallback) ----
+  const WD_CACHE_KEY = "eclipse_widget_cache_v2";
+  const WD_BACKOFF_KEY = "eclipse_widget_backoff_until";
+  let _inflightVoice = null;
+
+  function _readJsonLS(k) {
+    try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; }
+  }
+  function _writeJsonLS(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+  }
+
+  window.__eclipseGetLiveVoice = async function (forceWidget = false) {
+    if (_inflightVoice) return _inflightVoice;
+    _inflightVoice = (async () => {
+      const fallback = window.ECLIPSE_GUILD_DATA?.voiceSnapshot || null;
+      let botSnap = null;
+
+      // 1. Try same-origin live-state.json (written every ~1.2s on voice change by cogs/web_sync.py)
+      if (location.protocol.startsWith("http")) {
+        try {
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), 3500);
+          const r = await fetch(`./live-state.json?t=${Math.floor(Date.now() / 4000)}`, { signal: ctrl.signal, cache: "no-store" });
+          clearTimeout(tm);
+          if (r.ok) {
+            const j = await r.json();
+            if (j && Array.isArray(j.channels)) botSnap = j;
+          }
+        } catch (_) {}
+      }
+
+      const effectiveBot = (botSnap && (!fallback || (botSnap.generatedAt || 0) >= (fallback.generatedAt || 0))) ? botSnap : fallback;
+      const botAgeMs = effectiveBot?.generatedAt ? (Date.now() - effectiveBot.generatedAt) : Infinity;
+
+      // If bot snapshot was updated within last 95 seconds, it already has 100% of ALL VCs & members!
+      if (effectiveBot && botAgeMs < 95000) {
+        return { ...effectiveBot, _mode: "bot-live" };
+      }
+
+      // 2. Safely check Discord widget.json WITHOUT cache-buster ?cb= (avoids 429 bans!)
+      const cached = _readJsonLS(WD_CACHE_KEY);
+      const backoffUntil = Number(localStorage.getItem(WD_BACKOFF_KEY) || 0);
+      const canFetchDiscord = Date.now() > backoffUntil && (!cached || (Date.now() - cached.ts) > (forceWidget ? 90000 : 180000));
+
+      let widget = cached?.data || null;
+      if (canFetchDiscord) {
+        try {
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), 6000);
+          const r = await fetch(`https://discord.com/api/guilds/${guildId}/widget.json`, { signal: ctrl.signal });
+          clearTimeout(tm);
+          if (r.status === 429) {
+            const raSec = Number(r.headers.get("Retry-After") || 900);
+            const waitMs = Math.min(3600000, Math.max(120000, raSec * 1000));
+            try { localStorage.setItem(WD_BACKOFF_KEY, String(Date.now() + waitMs)); } catch (_) {}
+          } else if (r.ok) {
+            widget = await r.json();
+            _writeJsonLS(WD_CACHE_KEY, { ts: Date.now(), data: widget });
+          }
+        } catch (_) {}
+      }
+
+      if (widget && Array.isArray(widget.channels)) {
+        // Merge in any extra member fields or recent bot snapshot channels if both exist
+        if (effectiveBot && botAgeMs < 3600000) {
+          const chMap = new Map(widget.channels.map(c => [c.id, c]));
+          const wInVc = new Set((widget.members || []).filter(m => m.channel_id).map(m => m.username));
+          const extraMembers = (effectiveBot.members || []).filter(m => m.channel_id && !wInVc.has(m.username));
+          const extraChs = (effectiveBot.channels || []).filter(c => !chMap.has(c.id) && extraMembers.some(m => m.channel_id === c.id));
+          if (extraMembers.length && botAgeMs < 300000) {
+            return {
+              ...widget,
+              channels: [...widget.channels, ...extraChs],
+              members: [...(widget.members || []), ...extraMembers],
+              _mode: "hybrid-live",
+            };
+          }
+        }
+        return { ...widget, _mode: "discord-widget" };
+      }
+
+      // 3. Clean graceful fallback to bot snapshot (never leave radar blank/error!)
+      if (effectiveBot) {
+        return { ...effectiveBot, _mode: "snapshot" };
+      }
+      return { presence_count: cfg.fallbackOnline || 32, channels: [], members: [], _mode: "offline-fallback" };
+    })();
+    try {
+      return await _inflightVoice;
+    } finally {
+      _inflightVoice = null;
+    }
+  };
+
   // ---- 1. Real-Time Kick Live Status (60s sessionStorage cache) ----
   const KICK_CACHE_KEY = "eclipse_kick_live_v1";
   async function fetchKickLive() {
@@ -72,6 +167,19 @@
         ? `${status.title} (${status.viewers} viewers)`
         : (isEn() ? "steexff is currently offline — open Live page" : "steexff غير متصل حالياً — افتح صفحة اللايفات");
       actions.insertBefore(pill, actions.firstChild);
+    }
+
+    // Home Kick Spotlight live indicator
+    const homeSpot = document.getElementById("kickSpotlight");
+    if (homeSpot && status.live) {
+      const badge = homeSpot.querySelector(".live-badge-mini");
+      if (badge) {
+        badge.textContent = isEn()
+          ? `🔴 LIVE NOW • ${status.viewers || 0} Viewers`
+          : `🔴 فاتح لايف الآن • ${status.viewers || 0} مشاهد`;
+        badge.classList.add("is-streaming");
+      }
+      homeSpot.classList.add("is-streaming");
     }
 
     // Live page rich status banner
