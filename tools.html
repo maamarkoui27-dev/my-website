@@ -13,7 +13,7 @@
   <meta property="og:title" content="مكتبة المواقع والأدوات الذكية — ECLIPSE EC 🌑" />
   <meta property="og:description" content="15 موقع وإضافة Chrome مقسمة لـ 5 أقسام مع شرح خدمة كل موقع بالتفصيل!" />
   <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/banner-tools.webp" />
-  <link rel="icon" type="image/gif" href="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="assets/banner-tools.webp" />
@@ -27,7 +27,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <img src="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" alt="ECLIPSE EC" class="brand-logo" />
+        <img src="assets/icon-192.png" alt="ECLIPSE EC" class="brand-logo" width="36" height="36" />
         <div class="brand-text">
           <span class="brand-title">ECLIPSE EC</span>
           <span class="brand-sub" data-wt-i18n="brandSub">مكتبة المواقع والأدوات</span>
@@ -122,20 +122,26 @@
           </div>
         </div>
 
+        <!-- Quick Starter Bundles Bar -->
+        <div id="toolsBundlesBar" class="wt-bundles-bar" aria-label="حزم أدوات سريعة"></div>
+
         <!-- Divided Sections Container (5 Organized Sections!) -->
         <div id="toolsSectionsHost" class="tools-sections-host"></div>
 
         <!-- Page Switcher -->
         <div class="page-switch-cards" style="margin-top:38px;">
-          <a href="index.html" class="page-switch-card">
+          <a href="index.html" class="page-switch-card has-art">
+            <img src="assets/hero-poster.jpg" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">🏠</span>
             <div><strong data-wt-i18n="goHomeTitle">العودة للرئيسية</strong><span data-wt-i18n="goHomeSub">خريطة السيرفر، اللفلات ورادار الفويس</span></div>
           </a>
-          <a href="downloads.html" class="page-switch-card accent">
+          <a href="downloads.html" class="page-switch-card has-art accent">
+            <img src="assets/banner-downloads.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">⬇️</span>
             <div><strong data-wt-i18n="goDlTitle">تحميل الألعاب والـ VPN</strong><span data-wt-i18n="goDlSub">100 لعبة رسمية ومباشرة للـ PC والموبايل</span></div>
           </a>
-          <a href="setups.html" class="page-switch-card">
+          <a href="setups.html" class="page-switch-card has-art">
+            <img src="assets/banner-setups.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">🖥️</span>
             <div><strong data-wt-i18n="goSetupsTitle">التجميعات ونصائح FPS</strong><span data-wt-i18n="goSetupsSub">شارك تجميعتك واحسب التوافق وإعدادات OBS</span></div>
           </a>

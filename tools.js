@@ -339,12 +339,16 @@
 
     return `<article class="webtool-card" id="tool-${esc(w.id)}" style="--wt-col:${esc(w.col)}">
       <div class="wt-head">
-        <div class="wt-ico">${w.ico}</div>
-        <div class="wt-title-col">
-          <h3>${esc(w.name)}</h3>
-          <span class="wt-host">${esc(host)}</span>
+        <div class="wt-ico">
+          <img src="assets/tools/${esc(w.id)}.webp" alt="${esc(w.name)}" class="wt-ico-img" width="32" height="32" loading="lazy" onerror="this.remove()" />
         </div>
-        <span class="wt-tag">${esc(tag)}</span>
+        <div class="wt-title-col">
+          <h3 dir="auto">${esc(w.name)}</h3>
+          <div class="wt-subline">
+            <span class="wt-host">${esc(host)}</span>
+            <span class="wt-tag">${esc(tag)}</span>
+          </div>
+        </div>
         <button type="button" class="wt-fav-btn${isFav ? " active" : ""}" data-wt-fav="${esc(w.id)}" aria-label="Favorite">${isFav ? "★" : "☆"}</button>
       </div>
       <p class="wt-desc">${esc(desc)}</p>
@@ -356,6 +360,36 @@
     </article>`;
   }
 
+  const BUNDLES = [
+    { id: "safety", lblAr: "🛡️ حزمة الأمان وحظر الإعلانات", lblEn: "🛡️ Security & AdBlock Pack", ids: ["triage", "portmap", "ublock_lite"] },
+    { id: "dev", lblAr: "🤖 حزمة البرمجة و AI", lblEn: "🤖 AI & Developer Pack", ids: ["antigravity", "qoder", "hackerai", "roadmap"] },
+    { id: "creator", lblAr: "🎥 حزمة الستريمر والمونتاج", lblEn: "🎥 Streamer & Audio Pack", ids: ["tikfinity", "myinstants", "elevenlabs", "volume_master"] },
+  ];
+
+  function renderBundlesBar() {
+    const bar = document.getElementById("toolsBundlesBar");
+    if (!bar) return;
+    const prefix = lang === "ar" ? "🎁 نسخ حزمة جاهزة لديسكورد:" : "🎁 Copy Ready Discord Bundles:";
+    bar.innerHTML = `<span class="packs-label">${prefix}</span>` + BUNDLES.map(b =>
+      `<button type="button" class="pack-pill" data-wt-bundle="${b.id}">${lang === "ar" ? b.lblAr : b.lblEn} <span>${b.ids.length}</span></button>`
+    ).join("");
+    bar.querySelectorAll("[data-wt-bundle]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const b = BUNDLES.find(x => x.id === btn.dataset.wtBundle);
+        if (!b) return;
+        const lines = [
+          `🌐 **${lang === "ar" ? b.lblAr : b.lblEn} — ECLIPSE EC**`,
+          ...b.ids.map(id => {
+            const t = TOOLS.find(x => x.id === id);
+            return t ? `• **${t.name}** — ${lang === "ar" ? t.tagAr : t.tagEn}: <${t.url}>` : "";
+          }).filter(Boolean),
+        ];
+        await copyTxt(lines.join("\n"));
+        toast(lang === "ar" ? "✅ تم نسخ روابط الحزمة كاملة لديسكورد!" : "✅ Bundle links copied for Discord!");
+      });
+    });
+  }
+
   function renderToolsSections() {
     const host = document.getElementById("toolsSectionsHost");
     const cnt = document.getElementById("toolsCountTxt");
@@ -363,6 +397,7 @@
     if (!host) return;
     const d = I18N[lang];
     const q = (srch?.value || "").trim().toLowerCase();
+    renderBundlesBar();
 
     const matches = (w) => {
       const catOk = curCat === "all"
@@ -393,12 +428,18 @@
       const badge = lang === "ar" ? sec.badgeAr : sec.badgeEn;
       const title = lang === "ar" ? sec.titleAr : sec.titleEn;
       const sub = lang === "ar" ? sec.subAr : sec.subEn;
+      const copySecTxt = lang === "ar" ? "📋 نسخ القسم" : "📋 Copy Section";
       return `<section class="tools-section-block" id="sec-${sec.id}" style="--sec-col:${esc(sec.col)}">
-        <div class="tools-section-head">
-          <div>
-            <span class="tools-sec-badge">${esc(badge)} • ${items.length}</span>
-            <h2>${esc(title)}</h2>
-            <p>${esc(sub)}</p>
+        <div class="tools-section-head has-art">
+          <img src="assets/tools/sec-${esc(sec.id)}.webp" alt="${esc(title)}" class="tools-sec-art" loading="lazy" decoding="async" data-lightbox-src="assets/tools/sec-${esc(sec.id)}.webp" data-lightbox-title="${esc(title)}" />
+          <div class="tools-sec-scrim"></div>
+          <div class="tools-sec-copy-row">
+            <div>
+              <span class="tools-sec-badge">${esc(badge)} • ${items.length}</span>
+              <h2>${esc(title)}</h2>
+              <p>${esc(sub)}</p>
+            </div>
+            <button type="button" class="sec-copy-btn" data-sec-copy="${esc(sec.id)}">${copySecTxt}</button>
           </div>
         </div>
         <div class="webtools-grid">${items.map(w => renderCard(w, d)).join("")}</div>
@@ -406,6 +447,22 @@
     }).join("");
 
     host.innerHTML = html;
+
+    host.querySelectorAll("[data-sec-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const secId = btn.getAttribute("data-sec-copy");
+        const sec = SECTIONS.find(s => s.id === secId);
+        const items = TOOLS.filter(w => w.cat === secId);
+        if (!sec || !items.length) return;
+        const heading = lang === "ar" ? `${sec.badgeAr} — ${sec.titleAr}` : `${sec.badgeEn} — ${sec.titleEn}`;
+        const txt = [
+          `**${heading}**`,
+          ...items.map(t => `• **${t.name}**: ${lang === "ar" ? t.descAr : t.descEn}\n  <${t.url}>`),
+        ].join("\n");
+        await copyTxt(txt);
+        toast(lang === "ar" ? "✅ تم نسخ جميع مواقع هذا القسم!" : "✅ Section tools copied!");
+      });
+    });
 
     host.querySelectorAll("[data-wt-copy]").forEach(btn => {
       btn.addEventListener("click", async () => {

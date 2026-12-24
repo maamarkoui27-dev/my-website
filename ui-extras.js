@@ -191,12 +191,134 @@
     }, true);
   }
 
+  // Global Iconic Image Lightbox Viewer (works on all pages via [data-lightbox-src] or __openEclipseLightbox)
+  let lbModal = null;
+  let lbItems = [];
+  let lbIdx = 0;
+
+  function renderLightboxItem() {
+    if (!lbModal || !lbItems.length) return;
+    const cur = lbItems[lbIdx] || lbItems[0];
+    const img = lbModal.querySelector("#eclipseLbImg");
+    const cap = lbModal.querySelector("#eclipseLbCap");
+    const cnt = lbModal.querySelector("#eclipseLbCount");
+    const dl = lbModal.querySelector("#eclipseLbDl");
+    const prevBtn = lbModal.querySelector("#eclipseLbPrev");
+    const nextBtn = lbModal.querySelector("#eclipseLbNext");
+    if (img) {
+      img.src = cur.src;
+      img.alt = cur.title || "ECLIPSE EC Showcase";
+    }
+    if (cap) cap.textContent = cur.title || "ECLIPSE EC 🌑";
+    if (cnt) cnt.textContent = lbItems.length > 1 ? `${lbIdx + 1} / ${lbItems.length}` : "";
+    if (dl) {
+      dl.href = cur.src;
+      dl.download = (cur.src.split("/").pop() || "eclipse-art.webp").split("?")[0];
+    }
+    const multi = lbItems.length > 1;
+    if (prevBtn) prevBtn.hidden = !multi;
+    if (nextBtn) nextBtn.hidden = !multi;
+  }
+
+  function closeLightbox() {
+    if (!lbModal) return;
+    lbModal.hidden = true;
+    document.body.classList.remove("cmdk-open");
+  }
+
+  function ensureLightbox() {
+    if (lbModal) return;
+    const isEn = () => document.documentElement.lang === "en";
+    lbModal = document.createElement("div");
+    lbModal.id = "eclipseLightbox";
+    lbModal.className = "cmdk-backdrop";
+    lbModal.hidden = true;
+    lbModal.innerHTML = `
+      <div class="lb-dialog" role="dialog" aria-modal="true" aria-label="Image Preview">
+        <button type="button" id="eclipseLbClose" class="qr-close" aria-label="Close">×</button>
+        <div class="lb-stage">
+          <button type="button" id="eclipseLbPrev" class="lb-nav prev" aria-label="Previous">‹</button>
+          <img id="eclipseLbImg" src="" alt="" />
+          <button type="button" id="eclipseLbNext" class="lb-nav next" aria-label="Next">›</button>
+        </div>
+        <div class="lb-bar">
+          <div class="lb-meta">
+            <strong id="eclipseLbCap"></strong>
+            <span id="eclipseLbCount" class="mono-num"></span>
+          </div>
+          <a id="eclipseLbDl" href="#" download class="btn-kick-primary btn-sm-pill">⬇️ ${isEn() ? "Save HD" : "تحميل الصورة"}</a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(lbModal);
+    lbModal.addEventListener("click", (e) => { if (e.target === lbModal) closeLightbox(); });
+    lbModal.querySelector("#eclipseLbClose")?.addEventListener("click", closeLightbox);
+    lbModal.querySelector("#eclipseLbPrev")?.addEventListener("click", () => {
+      if (lbItems.length < 2) return;
+      lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length;
+      renderLightboxItem();
+    });
+    lbModal.querySelector("#eclipseLbNext")?.addEventListener("click", () => {
+      if (lbItems.length < 2) return;
+      lbIdx = (lbIdx + 1) % lbItems.length;
+      renderLightboxItem();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lbModal || lbModal.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft" && lbItems.length > 1) {
+        lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length;
+        renderLightboxItem();
+      } else if (e.key === "ArrowRight" && lbItems.length > 1) {
+        lbIdx = (lbIdx + 1) % lbItems.length;
+        renderLightboxItem();
+      }
+    });
+  }
+
+  window.__openEclipseLightbox = function (srcOrItems, startIdxOrCaption = 0) {
+    ensureLightbox();
+    if (Array.isArray(srcOrItems)) {
+      lbItems = srcOrItems.filter(x => x && x.src);
+      lbIdx = Math.max(0, Math.min(lbItems.length - 1, Number(startIdxOrCaption) || 0));
+    } else if (srcOrItems) {
+      lbItems = [{ src: String(srcOrItems), title: typeof startIdxOrCaption === "string" ? startIdxOrCaption : "" }];
+      lbIdx = 0;
+    }
+    if (!lbItems.length) return;
+    renderLightboxItem();
+    lbModal.hidden = false;
+    document.body.classList.add("cmdk-open");
+  };
+
+  function initLightboxTriggers() {
+    document.addEventListener("click", (e) => {
+      const trig = e.target.closest?.("[data-lightbox-src]");
+      if (!trig) return;
+      const src = trig.getAttribute("data-lightbox-src");
+      const title = trig.getAttribute("data-lightbox-title") || trig.getAttribute("alt") || "";
+      const groupName = trig.getAttribute("data-lightbox-group");
+      if (groupName) {
+        const els = [...document.querySelectorAll(`[data-lightbox-group="${CSS.escape(groupName)}"]`)];
+        const items = els.map(el => ({
+          src: el.getAttribute("data-lightbox-src"),
+          title: el.getAttribute("data-lightbox-title") || el.getAttribute("alt") || "",
+        }));
+        const idx = Math.max(0, els.indexOf(trig));
+        window.__openEclipseLightbox(items, idx);
+      } else if (src) {
+        window.__openEclipseLightbox(src, title);
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initRibbon();
     initStars();
     initNavScroll();
     initImgFade();
+    initLightboxTriggers();
     initSW();
   });
 })();

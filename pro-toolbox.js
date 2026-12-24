@@ -81,7 +81,7 @@
     const nowMs = Date.now();
     listEl.innerHTML = active.map(ch => {
       const avs = ch.users.map(u =>
-        `<img src="${esc(u.avatar_url)}" alt="${esc(u.username)}" title="${esc(u.username)}${u.is_bot ? " 🤖 BOT" : ""}" loading="lazy" width="28" height="28" />`
+        `<img src="${esc(u.avatar_url)}" alt="${esc(u.username)}" title="${esc(u.username)}${u.is_bot ? " 🤖 BOT" : ""}" loading="lazy" width="28" height="28" onerror="this.onerror=null;this.src='assets/owner-emblem.webp'" />`
       ).join("");
       const names = ch.users.map(u => `${u.is_owner ? "👑 " : ""}${u.is_bot ? "🤖 " : ""}${esc(u.username)}`).join("، ");
       const priv = ch.private ? "🛡️ " : ch.locked ? "🔒 " : "";
@@ -184,7 +184,7 @@
           const uh = Math.floor(uSec / 3600), um = Math.floor((uSec % 3600) / 60), us = uSec % 60;
           const ut = `${String(uh).padStart(2, "0")}:${String(um).padStart(2, "0")}:${String(us).padStart(2, "0")}`;
           return `<div class="lsd-user">
-            <img src="${esc(u.avatar_url)}" alt="${esc(u.username)}" width="24" height="24" loading="lazy" />
+            <img src="${esc(u.avatar_url)}" alt="${esc(u.username)}" width="24" height="24" loading="lazy" onerror="this.onerror=null;this.src='assets/owner-emblem.webp'" />
             <span>${u.is_owner ? "👑 " : ""}${u.is_bot ? "🤖 " : ""}${esc(u.username)}</span>
             <small class="mono-num" data-hlp-since="${uSince}">${ut}</small>
             ${u.game?.name ? `<small>🎮 ${esc(u.game.name)}</small>` : ""}

@@ -122,7 +122,7 @@
         : (lang === "ar" ? "👤 سيت أبك" : "👤 Yours");
       return `<article class="setup-card${s.ref ? " is-ref" : ""}">
         <div class="sc-img-wrap">
-          <img src="${thumbSrc}" alt="${esc(dispOwner)}" loading="lazy" width="640" height="360" />
+          <img src="${thumbSrc}" alt="${esc(dispOwner)}" loading="lazy" width="640" height="360" data-lightbox-src="${thumbSrc}" data-lightbox-title="${esc(dispOwner)}" data-lightbox-group="setup-cards" />
           <span class="sc-plat sc-plat-badge">${PLAT_LBL[s.plat] || s.plat} • ${badgeLabel}</span>
           <button type="button" class="sc-like sc-like-badge${liked ? " active" : ""}" data-like="${esc(s.id)}">${liked ? "❤️" : "🤍"}</button>
         </div>

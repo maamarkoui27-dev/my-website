@@ -68,11 +68,22 @@
   let unlockedFromUrl = false;
   let pendingOAuthToken = "";
   let oauthErrorPending = "";
+  let autoStartOAuth = false;
 
   try {
+    if (window.location.hostname === "localhost" && window.location.port === "8080") {
+      window.location.replace(`http://127.0.0.1:8080/downloads.html${window.location.search}${window.location.hash}`);
+      return;
+    }
     const searchParams = new URLSearchParams(window.location.search);
     const hashParams = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
     let urlChanged = false;
+
+    if (searchParams.has("autooauth")) {
+      autoStartOAuth = searchParams.get("autooauth") === "1";
+      searchParams.delete("autooauth");
+      urlChanged = true;
+    }
 
     const botCode = searchParams.get("unlock");
     if (searchParams.has("unlock")) {
@@ -409,14 +420,48 @@
     showToast(lang === "ar" ? "🔒 تم قفل التحميلات المباشرة." : "🔒 Direct downloads locked.");
   }
 
+  function getOAuthRedirectUri() {
+    const rawSite = String(cfg.siteUrl || "https://eclipse-ec.netlify.app/").trim().replace(/\/+$/, "");
+    let prodOrigin = "https://eclipse-ec.netlify.app";
+    let prodHost = "eclipse-ec.netlify.app";
+    try {
+      const u = new URL(rawSite);
+      prodOrigin = u.origin;
+      prodHost = u.hostname;
+    } catch (_) {}
+
+    const loc = window.location;
+    // Production Netlify (fixes Netlify Pretty URLs /downloads or /downloads/ -> /downloads.html)
+    if (loc.hostname === prodHost || loc.hostname === "eclipse-ec.netlify.app") {
+      return `${prodOrigin}/downloads.html`;
+    }
+    // Local preview server on port 8080 (both 127.0.0.1 and localhost, with or without .html)
+    if ((loc.hostname === "127.0.0.1" || loc.hostname === "localhost") && loc.port === "8080") {
+      return "http://127.0.0.1:8080/downloads.html";
+    }
+    // Local ephemeral/dev HTTP server
+    if (loc.hostname === "127.0.0.1" || loc.hostname === "localhost") {
+      return `${loc.origin}/downloads.html`;
+    }
+    // Deploy preview or alternate mirror -> route through registered production Netlify URL
+    return `${prodOrigin}/downloads.html`;
+  }
+
   function startDiscordOAuth() {
     if (!location.protocol.startsWith("http")) {
       openUnlockModal({ key: "ulHttpOnly" });
       showToast(I18N[lang].ulHttpOnly);
       return;
     }
+    const redirectUri = getOAuthRedirectUri();
+    let expectedOrigin = window.location.origin;
+    try { expectedOrigin = new URL(redirectUri).origin; } catch (_) {}
+    if (window.location.origin !== expectedOrigin) {
+      window.location.assign(`${redirectUri}?autooauth=1`);
+      return;
+    }
+
     const clientId = String(cfg.clientId || "1504946038656467014").trim();
-    const redirectUri = `${window.location.origin}${window.location.pathname}`;
     const state = `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
     try { sessionStorage.setItem(OAUTH_STATE_KEY, state); } catch (_) {}
     openUnlockModal(null);
@@ -939,6 +984,8 @@
       const key = oauthErrorPending === "state_mismatch" ? "ulStateMismatch" : "ulAuthCancelled";
       oauthErrorPending = "";
       openUnlockModal({ key });
+    } else if (autoStartOAuth && !isDirectUnlocked()) {
+      startDiscordOAuth();
     }
 
     document.getElementById("langBtn").addEventListener("click", () => {

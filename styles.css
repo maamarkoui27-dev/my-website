@@ -6050,12 +6050,18 @@ body.has-ribbon .subpage-hero {
   flex: 1;
 }
 .wt-title-col h3 {
-  margin: 0;
+  margin: 0 0 3px;
   font-size: 0.96rem;
   color: #f8fafc;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
+  white-space: normal;
+  word-break: break-word;
+}
+.wt-subline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .wt-host {
   display: block;
@@ -6196,4 +6202,353 @@ body.has-ribbon .subpage-hero {
   background: linear-gradient(90deg, #8b5cf6, #10b981);
   transition: width 0.12s linear;
 }
+
+/* =====================================================================
+   ICONIC VISUAL UPGRADE: Tool Logos & Section Banners, Wallpaper Wall,
+   Fullscreen Lightbox, Owner Emblem & Hall of Fame Championship Crest
+   ===================================================================== */
+[data-lightbox-src] {
+  cursor: zoom-in;
+}
+
+.wt-ico {
+  overflow: hidden;
+  padding: 5px;
+}
+.wt-ico-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 7px;
+  display: block;
+}
+
+.wt-bundles-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(12, 14, 30, 0.72);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.tools-section-head.has-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 20px 22px;
+  border: 1px solid color-mix(in srgb, var(--sec-col, #8b5cf6) 35%, rgba(255, 255, 255, 0.1));
+  background: #0a0c1d;
+  min-height: 130px;
+  display: flex;
+  align-items: flex-end;
+}
+.tools-sec-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.50;
+  transition: transform 0.55s var(--ease-silk), opacity 0.35s var(--ease-silk);
+}
+.tools-section-head.has-art:hover .tools-sec-art {
+  opacity: 0.55;
+  transform: scale(1.03);
+}
+.tools-sec-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(8, 10, 22, 0.92) 20%, rgba(11, 14, 32, 0.72) 65%, color-mix(in srgb, var(--sec-col, #8b5cf6) 24%, rgba(8, 10, 22, 0.58)));
+  pointer-events: none;
+}
+.tools-sec-copy-row {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.sec-copy-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--sec-col, #8b5cf6) 50%, rgba(255, 255, 255, 0.16));
+  background: rgba(15, 18, 38, 0.84);
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.sec-copy-btn:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--sec-col, #8b5cf6) 32%, rgba(15, 18, 38, 0.95));
+}
+
+/* Iconic Owner Emblem & Hall of Fame Crest */
+.socials-group-head.has-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.owner-emblem-chip {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(83, 252, 24, 0.65);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
+  transition: transform 0.25s var(--ease-silk);
+}
+.owner-emblem-chip:hover {
+  transform: scale(1.08) rotate(3deg);
+}
+.hof-crest-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.crest-emblem-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: 1.5px solid rgba(250, 204, 21, 0.5);
+  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.35), 0 0 22px rgba(250, 204, 21, 0.2);
+  transition: transform 0.28s var(--ease-silk);
+}
+.crest-emblem-badge:hover {
+  transform: scale(1.07);
+}
+
+/* Media Posters Zoom Hint & Wallpapers Showcase */
+.mp-poster-wrap {
+  position: relative;
+}
+.img-zoom-hint {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  background: rgba(8, 10, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.media-pick-card:hover .img-zoom-hint {
+  opacity: 1;
+}
+
+.wp-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.wp-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+  transition: transform 0.24s var(--ease-silk), border-color 0.24s var(--ease-silk);
+}
+.wp-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 55%, rgba(255, 255, 255, 0.18));
+}
+.wp-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #090b18;
+  cursor: zoom-in;
+}
+.wp-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--ease-silk);
+}
+.wp-card:hover .wp-img-wrap img {
+  transform: scale(1.06);
+}
+.wp-zoom-pill {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(8, 10, 22, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+}
+.wp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.wp-meta strong {
+  font-size: 0.8rem;
+  color: #f1f5f9;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-dl-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.22);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: #f3e8ff;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 800;
+  transition: background 0.18s ease;
+}
+.wp-dl-btn:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+/* Fullscreen Interactive Image Lightbox */
+.lb-dialog {
+  position: relative;
+  width: min(860px, calc(100vw - 24px));
+  max-height: calc(100vh - 28px);
+  border-radius: 22px;
+  padding: 16px;
+  background: rgba(11, 13, 28, 0.96);
+  border: 1px solid rgba(167, 139, 250, 0.38);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lb-dialog .qr-close {
+  z-index: 6;
+  background: rgba(8, 10, 22, 0.88);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.lb-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: calc(100vh - 140px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #060812;
+}
+.lb-stage img {
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  object-fit: contain;
+  display: block;
+}
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(10, 12, 26, 0.8);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+.lb-nav.prev { inset-inline-start: 10px; }
+.lb-nav.next { inset-inline-end: 10px; }
+.lb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lb-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.lb-meta strong {
+  color: #f8fafc;
+  font-size: 0.92rem;
+}
+.lb-meta span {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+@media (max-width: 640px) {
+  .wp-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tools-section-head.has-art {
+    padding: 14px;
+    min-height: 112px;
+  }
+}
+
+/* Fix #cmdkTriggerBtn pill spacing and mobile hero header clearance */
+.nav-actions .cmdk-trigger {
+  width: auto !important;
+  gap: 6px !important;
+  padding: 0 10px !important;
+}
+.nav-actions .cmdk-trigger kbd {
+  position: static !important;
+  display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+@media (max-width: 1040px) {
+  .nav-actions .cmdk-trigger {
+    width: 34px !important;
+    padding: 0 !important;
+  }
+  .nav-actions .cmdk-trigger kbd {
+    display: none !important;
+  }
+}
+@media (max-width: 720px) {
+  .dl-hero {
+    padding: 112px 0 42px;
+  }
+  .subpage-hero {
+    padding-top: 112px;
+  }
+}
+
 

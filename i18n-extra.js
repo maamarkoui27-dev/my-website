@@ -137,10 +137,12 @@
     ["📱 عرض QR للمشاركة السريعة", "📱 Show Quick Share QR"],
     ["امسحني 📱", "Scan Me 📱"],
 
-    // Media Page Options
+    // Media Page Options & Wallpapers
     ["🌸 أنمي (Anime)", "🌸 Anime"],
     ["📖 مانهوا / مانغا", "📖 Manhwa / Manga"],
     ["🍿 فيلم / مسلسل", "🍿 Movie / Series"],
+    ["معرض صور وخلفيات ECLIPSE EC (للجوال والـ PC)", "ECLIPSE EC HD Wallpapers & Visual Gallery"],
+    ["خلفيات وتصاميم حصرية للسيرفر — اضغط على أي صورة للتكبير في المعرض أو احفظها مباشرة بجودة عالية!", "Exclusive HD artworks — tap any image to open fullscreen Lightbox or save in HD!"],
 
     // Extras: Warmup Checklist & Announcement Card
     ["من وين تقرا المانهوا وتشاهد الأنمي رسمياً؟", "Where to Read Manhwa & Watch Anime Officially"],

@@ -199,7 +199,7 @@
           const baseMs = Number(u.vc_total_base_ms || 0);
           return `<div class="dc-vc-user${isNew ? " is-new" : ""}${u.is_bot ? " is-bot" : ""}">
             <div class="dc-av-wrap">
-              <img src="${av}" alt="${nm}" loading="lazy" width="34" height="34" />
+              <img src="${av}" alt="${nm}" loading="lazy" width="34" height="34" onerror="this.onerror=null;this.src='assets/owner-emblem.webp'" />
               <span class="dc-st-dot ${statusClass(u.status)}"></span>
             </div>
             <div class="dc-user-info">
@@ -269,7 +269,7 @@
             : (baseMs > 0 ? `<span class="dc-hours-pill mono-num">⏳ ${fmtHoursCompact(baseMs)}</span>` : "");
           return `<div class="dc-bot-card${inVc ? " in-vc" : ""}${b.status === "offline" ? " is-off" : ""}">
             <div class="dc-av-wrap sm">
-              <img src="${av}" alt="${nm}" loading="lazy" width="30" height="30" />
+              <img src="${av}" alt="${nm}" loading="lazy" width="30" height="30" onerror="this.onerror=null;this.src='assets/eclipse-crest.webp'" />
               <span class="dc-st-dot ${statusClass(b.status)}"></span>
             </div>
             <div class="dc-bot-meta">
@@ -309,7 +309,7 @@
           : (u.is_bot ? "🤖 Bot" : (u.game?.name ? `🎮 ${esc(u.game.name)}` : ""));
         return `<div class="dc-online-chip${u.is_bot ? " is-bot" : ""}" title="${nm}">
           <div class="dc-av-wrap sm">
-            <img src="${av}" alt="${nm}" loading="lazy" width="28" height="28" />
+            <img src="${av}" alt="${nm}" loading="lazy" width="28" height="28" onerror="this.onerror=null;this.src='assets/owner-emblem.webp'" />
             <span class="dc-st-dot ${statusClass(u.status)}"></span>
           </div>
           <div class="dc-oc-txt">

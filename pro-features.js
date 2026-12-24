@@ -520,7 +520,7 @@
     btn.className = "cmdk-trigger";
     btn.title = "Quick Search (Ctrl+K)";
     btn.setAttribute("aria-label", "Quick Search");
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd>`;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd dir="ltr">Ctrl+K</kbd>`;
     btn.addEventListener("click", openPalette);
     const langBtn = document.getElementById("langBtn");
     if (langBtn) actions.insertBefore(btn, langBtn);

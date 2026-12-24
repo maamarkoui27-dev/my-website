@@ -16,7 +16,7 @@
   <link rel="preload" as="image" href="assets/hero-bg.webp" />
   <link rel="preconnect" href="https://cdn.discordapp.com" crossorigin />
   <link rel="dns-prefetch" href="https://kick.com" />
-  <link rel="icon" type="image/gif" href="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -29,7 +29,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <img src="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" alt="شعار إكليبس" class="brand-logo" />
+        <img src="assets/icon-192.png" alt="شعار إكليبس" class="brand-logo" width="36" height="36" />
         <div class="brand-text">
           <span class="brand-title">ECLIPSE EC</span>
           <span class="brand-sub" data-md-i18n="brandSub">الأنمي والمانهوا والمشاهدة</span>
@@ -190,6 +190,16 @@
 
         <div id="mediaGrid" class="media-picks-grid"></div>
 
+        <!-- ECLIPSE EC HD Wallpapers & Visual Showcase (Lightbox + Direct HD Save!) -->
+        <div class="wallpapers-section" id="wallpapersShowcase" style="margin-top:38px;">
+          <div class="section-head" style="margin-bottom:18px;">
+            <span class="section-tag">🖼️ ECLIPSE GALLERY • HD WALLPAPERS</span>
+            <h2>معرض صور وخلفيات ECLIPSE EC (للجوال والـ PC)</h2>
+            <p>خلفيات وتصاميم حصرية للسيرفر — اضغط على أي صورة للتكبير في المعرض أو احفظها مباشرة بجودة عالية!</p>
+          </div>
+          <div id="wallpapersGrid" class="wp-gallery-grid"></div>
+        </div>
+
         <!-- Official Legal Where-to-Read & Watch Directory -->
         <div class="readers-section" style="margin-top:34px;">
           <div class="section-head" style="margin-bottom:18px;">
@@ -241,15 +251,18 @@
         </div>
 
         <div class="page-switch-cards">
-          <a href="index.html" class="page-switch-card">
+          <a href="index.html" class="page-switch-card has-art">
+            <img src="assets/hero-poster.jpg" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">🏠</span>
             <div><strong data-md-i18n="goHomeTitle">العودة للرئيسية</strong><span data-md-i18n="goHomeSub">خريطة السيرفر، الرتب، وأدوات السكواد</span></div>
           </a>
-          <a href="downloads.html" class="page-switch-card accent">
+          <a href="downloads.html" class="page-switch-card has-art accent">
+            <img src="assets/banner-downloads.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">⬇️</span>
             <div><strong data-md-i18n="goDlTitle">صفحة تحميل الألعاب</strong><span data-md-i18n="goDlSub">روابط رسمية ومباشرة لكل الـ 100 لعبة وأداة</span></div>
           </a>
-          <a href="live.html" class="page-switch-card">
+          <a href="live.html" class="page-switch-card has-art">
+            <img src="assets/banner-live.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">🔴</span>
             <div><strong data-md-i18n="goLiveTitle">صفحة اللايفات</strong><span data-md-i18n="goLiveSub">مشغّل Kick وحسابات steex.b1</span></div>
           </a>

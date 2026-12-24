@@ -253,7 +253,8 @@
 
       card.innerHTML = `
         <div class="mp-poster-wrap">
-          <img src="assets/media/${item.id}.webp" alt="${item.title}" class="mp-poster-img" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" />
+          <img src="assets/media/${item.id}.webp" alt="${item.title}" class="mp-poster-img" loading="lazy" decoding="async" data-lightbox-src="assets/media/${item.id}.webp" data-lightbox-title="${item.title}" data-lightbox-group="media-posters" onerror="this.parentElement.style.display='none'" />
+          <span class="img-zoom-hint" aria-hidden="true">🔍</span>
         </div>
         <div class="mp-top">
           <span class="mp-type">${d.typeLabels[item.type] || item.type}</span>
@@ -312,6 +313,38 @@
     });
   }
 
+  const WALLPAPERS = [
+    { src: "assets/hero-bg.webp", titleAr: "خلفية بوابة القمر الخسوفي — الرئيسية", titleEn: "Cosmic Eclipse Moon Gate (PC/Mobile)" },
+    { src: "assets/neon-moon.webp", titleAr: "قمر النيون الأرجواني المتحرك", titleEn: "Neon Purple Moon Portal Loop" },
+    { src: "assets/banner-anime.webp", titleAr: "أوتاكو الليل والمانهوا — بانر الميديا", titleEn: "Otaku Neon Shrine Nightfall" },
+    { src: "assets/banner-setups.webp", titleAr: "غرفة الستريمر والـ PC الإحترافية", titleEn: "Flagship Esports Battlestation" },
+    { src: "assets/banner-tools.webp", titleAr: "ترسانة التقنية الفضائية", titleEn: "Cyber Tech Arsenal Hub" },
+    { src: "assets/banner-live.webp", titleAr: "استوديو البث الفضائي المباشر", titleEn: "Cosmic Kick Broadcast Studio" },
+    { src: "assets/tools/sec-ai.webp", titleAr: "مكتب الذكاء الاصطناعي والسايبر", titleEn: "Neural AI & Cyber Workspace" },
+    { src: "assets/tools/sec-learn.webp", titleAr: "مكتب المبرمج تحت المطر الليلي", titleEn: "Rainy Midnight Dev Sanctuary" },
+    { src: "assets/owner-emblem.webp", titleAr: "شعار الأونر • steex.b1", titleEn: "steex.b1 Cyberpunk Eclipse Emblem" },
+    { src: "assets/eclipse-crest.webp", titleAr: "وسام بطولة ECLIPSE EC الذهبي", titleEn: "ECLIPSE EC Championship Crest" },
+  ];
+
+  function renderWallpapers() {
+    const grid = document.getElementById("wallpapersGrid");
+    if (!grid) return;
+    grid.innerHTML = WALLPAPERS.map(w => {
+      const title = lang === "ar" ? w.titleAr : w.titleEn;
+      const fname = w.src.split("/").pop() || "eclipse.webp";
+      return `<article class="wp-card">
+        <div class="wp-img-wrap" data-lightbox-src="${w.src}" data-lightbox-title="${title}" data-lightbox-group="eclipse-wallpapers">
+          <img src="${w.src}" alt="${title}" loading="lazy" decoding="async" />
+          <span class="wp-zoom-pill">🔍 ${lang === "ar" ? "تكبير" : "Zoom"}</span>
+        </div>
+        <div class="wp-meta">
+          <strong>${title}</strong>
+          <a href="${w.src}" download="${fname}" class="wp-dl-btn">⬇️ HD</a>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
   function applyLang() {
     const d = I18N[lang];
     document.documentElement.lang = lang;
@@ -323,6 +356,7 @@
       const k = el.getAttribute("data-md-i18n");
       if (d[k]) el.textContent = d[k];
     });
+    renderWallpapers();
     render();
   }
 
