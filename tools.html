@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مكتبة المواقع والأدوات الإسطورية — ECLIPSE EC 🌑</title>
+  <meta name="description" content="دليل مرتب ومقسم لأقوى 15 موقع مجاني وإضافة كروم: فحص الملفات Tria.ge، فتح البورتات Portmap، الذكاء الاصطناعي، البرمجة، مؤثرات البثوث TikFinity و ElevenLabs، والبرامج." />
+  <meta name="theme-color" content="#8b5cf6" />
+  <link rel="canonical" href="https://eclipse-ec.netlify.app/tools.html" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eclipse-ec.netlify.app/tools.html" />
+  <meta property="og:title" content="مكتبة المواقع والأدوات الذكية — ECLIPSE EC 🌑" />
+  <meta property="og:description" content="15 موقع وإضافة Chrome مقسمة لـ 5 أقسام مع شرح خدمة كل موقع بالتفصيل!" />
+  <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/banner-tools.webp" />
+  <link rel="icon" type="image/gif" href="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/banner-tools.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=128" alt="ECLIPSE EC" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">ECLIPSE EC</span>
+          <span class="brand-sub" data-wt-i18n="brandSub">مكتبة المواقع والأدوات</span>
+        </div>
+      </a>
+
+      <nav class="nav-links page-tabs" aria-label="التنقل بين الصفحات">
+        <a href="index.html" class="page-tab" data-wt-i18n="navHome">🏠 الرئيسية</a>
+        <a href="downloads.html" class="page-tab" data-wt-i18n="navDl">⬇️ التحميلات</a>
+        <a href="media.html" class="page-tab" data-wt-i18n="navMedia">🎬 الميديا</a>
+        <a href="setups.html" class="page-tab" data-wt-i18n="navSetups">🖥️ التجميعات</a>
+        <a href="tools.html" class="page-tab active-link" aria-current="page" data-wt-i18n="navTools">🌐 المواقع</a>
+        <a href="live.html" class="page-tab" data-wt-i18n="navLive">🔴 اللايفات</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-switcher" aria-label="تغيير لون المظهر">
+          <button type="button" class="theme-dot dot-purple" data-theme-btn="purple" title="إكليبس البنفسجي" aria-label="Purple Theme"></button>
+          <button type="button" class="theme-dot dot-kick" data-theme-btn="kick" title="كيك الأخضر" aria-label="Kick Theme"></button>
+          <button type="button" class="theme-dot dot-cyan" data-theme-btn="cyan" title="سيان" aria-label="Cyan Theme"></button>
+          <button type="button" class="theme-dot dot-gold" data-theme-btn="gold" title="ذهبي" aria-label="Gold Theme"></button>
+        </div>
+        <div class="nav-social-icons" aria-label="حساباتي الشخصية">
+          <a id="topKickIcon" href="https://kick.com/steexff" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-kick" title="Kick • steexff" aria-label="Kick steexff">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M4 3h5v6.2L14.2 3H20l-6.3 7.5L20.5 21h-5.9L9.4 13.4 9 13.9V21H4V3z"/></svg>
+          </a>
+          <a id="topTiktokIcon" href="https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-tiktok" title="TikTok • @steexb1" aria-label="TikTok @steexb1">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.057.87.168V9.43a6.33 6.33 0 0 0-.87-.06A6.34 6.34 0 0 0 3.14 15.7 6.34 6.34 0 0 0 9.48 22a6.34 6.34 0 0 0 6.34-6.34V8.81a8.23 8.23 0 0 0 4.77 1.52V6.89c-.34 0-.67-.07-1-.2z"/></svg>
+          </a>
+          <a id="topInstagramIcon" href="https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-instagram" title="Instagram • @stee_x" aria-label="Instagram @stee_x">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="16" height="16" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+        <button id="langBtn" class="btn-lang" type="button">EN</button>
+        <a id="navDiscordBtn" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="btn-primary-sm" data-wt-i18n="navJoin">دخول الديسكورد</a>
+        <button id="menuToggleBtn" class="btn-menu" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <a href="index.html" data-wt-i18n="navHome">🏠 الرئيسية</a>
+      <a href="downloads.html" data-wt-i18n="navDl">⬇️ التحميلات</a>
+      <a href="media.html" data-wt-i18n="navMedia">🎬 الميديا</a>
+      <a href="setups.html" data-wt-i18n="navSetups">🖥️ التجميعات</a>
+      <a href="tools.html" data-wt-i18n="navTools">🌐 المواقع</a>
+      <a href="live.html" data-wt-i18n="navLive">🔴 اللايفات</a>
+      <div class="drawer-social-row">
+        <a id="drawerKick" href="https://kick.com/steexff" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-kick" aria-label="Kick">K</a>
+        <a id="drawerTiktok" href="https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-tiktok" aria-label="TikTok">TT</a>
+        <a id="drawerInstagram" href="https://www.instagram.com/stee_x?fqnt=N3BnNG56ZW54aWNn" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-instagram" aria-label="Instagram">IG</a>
+      </div>
+      <a id="drawerDiscordBtn" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="drawer-cta" data-wt-i18n="ctaJoin">انضم للسيرفر الآن</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="dl-hero">
+      <div class="hero-media">
+        <img src="assets/banner-tools.webp" alt="مكتبة المواقع والأدوات الذهبية — ECLIPSE EC" class="hero-gif" fetchpriority="high" decoding="async" />
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="container dl-hero-inner">
+        <span class="section-tag" data-wt-i18n="heroTag">🌐 5 أقسام مرتّبة • 15 موقع وإضافة ذهبية</span>
+        <h1 class="dl-title" data-wt-i18n="heroTitle">مكتبة المواقع والأدوات الإسطورية</h1>
+        <p class="dl-subtitle" data-wt-i18n="heroSub">
+          أقوى المواقع وإضافات المتصفح التي يحتاجها كل لاعب، مبرمج، وصانع محتوى — مقسّمة إلى 5 أقسام واضحة مع شرح خدمة كل أداة!
+        </p>
+        <div class="dl-stats-bar">
+          <span class="dl-stat-chip"><strong id="wtTotalStat">15</strong> <span data-wt-i18n="statSites">موقع وإضافة</span></span>
+          <span class="dl-stat-chip"><strong>5</strong> <span data-wt-i18n="statSecs">أقسام منظّمة</span></span>
+          <span class="dl-stat-chip safe-chip" data-wt-i18n="statSafe">🛡️ أدوات مفيدة • مشروحة بالكامل</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dl-section">
+      <div class="container">
+        <!-- Quick Section Jump Pills + Search + Favorites -->
+        <div class="dl-toolbar">
+          <div class="filter-pills" role="tablist">
+            <button type="button" class="pill-btn active" data-wt-cat="all" data-wt-i18n="fAll">الكل (15)</button>
+            <button type="button" class="pill-btn" data-wt-cat="security" data-wt-i18n="fSec">🛡️ الأمان والشبكات</button>
+            <button type="button" class="pill-btn" data-wt-cat="ai" data-wt-i18n="fAi">🤖 الذكاء والبرمجة</button>
+            <button type="button" class="pill-btn" data-wt-cat="learn" data-wt-i18n="fLearn">📚 التعلّم والمهارات</button>
+            <button type="button" class="pill-btn" data-wt-cat="stream" data-wt-i18n="fStream">🎥 البثوث والصوتيات</button>
+            <button type="button" class="pill-btn" data-wt-cat="files" data-wt-i18n="fFiles">📦 الملفات والإضافات</button>
+            <button type="button" class="pill-btn" data-wt-cat="fav" data-wt-i18n="fFav">⭐ مفضلتي</button>
+          </div>
+          <div class="dl-search-wrap">
+            <input id="toolsSearch" type="search" class="game-search" placeholder="ابحث عن موقع أو خدمة... (مثال: فحص، بورت، AI، صوت، إعلانات)" />
+            <span id="toolsCountTxt" class="dl-result-count"></span>
+          </div>
+        </div>
+
+        <!-- Divided Sections Container (5 Organized Sections!) -->
+        <div id="toolsSectionsHost" class="tools-sections-host"></div>
+
+        <!-- Page Switcher -->
+        <div class="page-switch-cards" style="margin-top:38px;">
+          <a href="index.html" class="page-switch-card">
+            <span class="ps-ico">🏠</span>
+            <div><strong data-wt-i18n="goHomeTitle">العودة للرئيسية</strong><span data-wt-i18n="goHomeSub">خريطة السيرفر، اللفلات ورادار الفويس</span></div>
+          </a>
+          <a href="downloads.html" class="page-switch-card accent">
+            <span class="ps-ico">⬇️</span>
+            <div><strong data-wt-i18n="goDlTitle">تحميل الألعاب والـ VPN</strong><span data-wt-i18n="goDlSub">100 لعبة رسمية ومباشرة للـ PC والموبايل</span></div>
+          </a>
+          <a href="setups.html" class="page-switch-card">
+            <span class="ps-ico">🖥️</span>
+            <div><strong data-wt-i18n="goSetupsTitle">التجميعات ونصائح FPS</strong><span data-wt-i18n="goSetupsSub">شارك تجميعتك واحسب التوافق وإعدادات OBS</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-with-dock">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span>🌑</span><strong>ECLIPSE EC</strong><span class="muted" data-wt-i18n="footerCopy">— مكتبة المواقع والأدوات الإسطورية</span></div>
+      <div class="footer-links">
+        <a href="index.html" data-wt-i18n="navHome">🏠 الرئيسية</a>
+        <a href="downloads.html" data-wt-i18n="navDl">⬇️ التحميلات</a>
+        <a href="media.html" data-wt-i18n="navMedia">🎬 الميديا</a>
+        <a href="setups.html" data-wt-i18n="navSetups">🖥️ التجميعات</a>
+        <a href="live.html" data-wt-i18n="navLive">🔴 اللايفات</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-dock dock-6" aria-label="التنقل السريع">
+    <a href="index.html" class="dock-item"><span class="dock-ico">🏠</span><span data-wt-i18n="dockHome">الرئيسية</span></a>
+    <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span data-wt-i18n="dockDl">الألعاب</span></a>
+    <a href="media.html" class="dock-item"><span class="dock-ico">🎬</span><span data-wt-i18n="dockMedia">الميديا</span></a>
+    <a href="setups.html" class="dock-item"><span class="dock-ico">🖥️</span><span data-wt-i18n="dockSetups">التجميعات</span></a>
+    <a href="tools.html" class="dock-item active"><span class="dock-ico">🌐</span><span data-wt-i18n="dockTools">المواقع</span></a>
+    <a href="live.html" class="dock-item"><span class="dock-ico">🔴</span><span data-wt-i18n="dockLive">اللايفات</span></a>
+  </nav>
+
+  <button id="backTop" class="back-top" type="button" aria-label="الأعلى">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="site-config.js" defer></script>
+  <script src="guild-data.js" defer></script>
+  <script src="ui-extras.js" defer></script>
+  <script src="pro-features.js" defer></script>
+  <script src="pro-toolbox.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="i18n-extra.js" defer></script>
+</body>
+</html>

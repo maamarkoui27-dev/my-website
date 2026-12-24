@@ -438,7 +438,7 @@
           <h3 style="margin-bottom:12px;">${isEn() ? "Keyboard Shortcuts" : "اختصارات لوحة المفاتيح"}</h3>
           <div class="kb-list">
             <div><kbd>Ctrl + K</kbd><span>${isEn() ? "Quick Search Palette" : "البحث السريع في الموقع"}</span></div>
-            <div><kbd>Alt + 1..4</kbd><span>${isEn() ? "Switch Pages" : "التنقل بين الصفحات الـ 4"}</span></div>
+            <div><kbd>Alt + 1..6</kbd><span>${isEn() ? "Switch Pages" : "التنقل بين الصفحات الـ 6"}</span></div>
             <div><kbd>/</kbd><span>${isEn() ? "Focus Game Search" : "التركيز على بحث الألعاب"}</span></div>
             <div><kbd>?</kbd><span>${isEn() ? "Toggle This Guide" : "إظهار/إخفاء هذه القائمة"}</span></div>
             <div><kbd>Esc</kbd><span>${isEn() ? "Close Popups" : "إغلاق أي نافذة"}</span></div>

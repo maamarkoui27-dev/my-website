@@ -17,10 +17,29 @@
     rockstar: { icon: "⭐", cls: "store-rockstar" }
   };
 
-  // Zero-Code Discord Auto-Join Gate for Exclusive Direct Downloads (Gofile links)
-  const UNLOCK_STORAGE_KEY = "eclipse_dl_joined_v2";
-  // Internal decode cipher (only used once visitor finishes Discord join flow or arrives from Discord)
+  // Real Discord Server Membership Gate (Discord OAuth2 + In-Server Bot /unlock link)
+  const OAUTH_STORAGE_KEY = "eclipse_dl_oauth_v3";
+  const OAUTH_STATE_KEY = "eclipse_dl_oauth_state_v1";
+  const OAUTH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  // Internal decode cipher (only used after verified server membership via Discord OAuth2 or Bot /unlock)
   const _k = [69,67,76,73,80,83,69,45,50,52,57,45,86,73,80].map(c => String.fromCharCode(c)).join("");
+
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fnv1a32(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  }
 
   function decryptDirectUrl(encToken) {
     try {
@@ -35,31 +54,87 @@
     }
   }
 
-  let hasJoinedServer = (() => {
+  let verifiedMember = (() => {
     try {
-      return localStorage.getItem(UNLOCK_STORAGE_KEY) === "1" || Boolean(localStorage.getItem("eclipse_dl_unlock_v1"));
-    } catch (_) {
-      return false;
-    }
+      const raw = JSON.parse(localStorage.getItem(OAUTH_STORAGE_KEY) || "null");
+      if (raw && raw.guildOk === true && (Date.now() - (raw.ts || 0)) < OAUTH_TTL_MS) {
+        return raw;
+      }
+      if (raw) localStorage.removeItem(OAUTH_STORAGE_KEY);
+    } catch (_) {}
+    return null;
   })();
 
   let unlockedFromUrl = false;
+  let pendingOAuthToken = "";
+  let oauthErrorPending = "";
+
   try {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("joined") === "1" || params.has("unlock")) {
-      hasJoinedServer = true;
-      localStorage.setItem(UNLOCK_STORAGE_KEY, "1");
-      unlockedFromUrl = true;
-      params.delete("joined");
-      params.delete("unlock");
-      const cleanQs = params.toString();
-      const cleanUrl = `${window.location.pathname}${cleanQs ? "?" + cleanQs : ""}${window.location.hash}`;
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+    let urlChanged = false;
+
+    const botCode = searchParams.get("unlock");
+    if (searchParams.has("unlock")) {
+      searchParams.delete("unlock");
+      urlChanged = true;
+      const cleanCode = String(botCode || "").trim().toUpperCase();
+      if (/^[\x20-\x7e]+$/.test(cleanCode) && fnv1a32(cleanCode) === "d4cdf068") {
+        verifiedMember = {
+          uid: "bot-dm",
+          username: "ECLIPSE Member (Bot)",
+          guildOk: true,
+          method: "bot",
+          ts: Date.now(),
+        };
+        try { localStorage.setItem(OAUTH_STORAGE_KEY, JSON.stringify(verifiedMember)); } catch (_) {}
+        unlockedFromUrl = true;
+      }
+    }
+
+    if (searchParams.has("joined")) {
+      searchParams.delete("joined");
+      urlChanged = true;
+    }
+
+    const oauthErr = hashParams.get("error") || searchParams.get("error");
+    if (oauthErr) {
+      oauthErrorPending = String(oauthErr);
+      searchParams.delete("error");
+      searchParams.delete("error_description");
+      hashParams.delete("error");
+      hashParams.delete("error_description");
+      hashParams.delete("state");
+      urlChanged = true;
+    }
+
+    const tok = hashParams.get("access_token");
+    if (tok) {
+      const returnedState = hashParams.get("state") || "";
+      let expectedState = "";
+      try {
+        expectedState = sessionStorage.getItem(OAUTH_STATE_KEY) || "";
+        sessionStorage.removeItem(OAUTH_STATE_KEY);
+      } catch (_) {}
+      ["access_token", "token_type", "expires_in", "scope", "state"].forEach(k => hashParams.delete(k));
+      urlChanged = true;
+      if (!returnedState || !expectedState || returnedState !== expectedState) {
+        oauthErrorPending = "state_mismatch";
+      } else {
+        pendingOAuthToken = tok;
+      }
+    }
+
+    if (urlChanged) {
+      const cleanQs = searchParams.toString();
+      const cleanHash = hashParams.toString();
+      const cleanUrl = `${window.location.pathname}${cleanQs ? "?" + cleanQs : ""}${cleanHash ? "#" + cleanHash : ""}`;
       window.history.replaceState(null, "", cleanUrl);
     }
   } catch (_) {}
 
   const isDirectType = (t) => t === "direct_game" || t === "direct_launcher";
-  const isDirectUnlocked = () => Boolean(hasJoinedServer);
+  const isDirectUnlocked = () => Boolean(verifiedMember && verifiedMember.guildOk === true);
 
   function resolveLinkUrl(linkObj) {
     if (!linkObj) return "";
@@ -78,17 +153,19 @@
       navDownloads: "⬇️ التحميلات",
       navMedia: "🎬 الميديا",
       navSetups: "🖥️ التجميعات",
+      navWebTools: "🌐 المواقع",
       navLive: "🔴 اللايفات",
       goHomeTitle: "العودة للرئيسية",
-      goHomeSub: "المميزات، الرتب، الألعاب وأدوات السكواد",
+      goHomeSub: "خريطة السيرفر، الرتب، الألعاب وأدوات السكواد",
       goMediaTitle: "الأنمي والمانهوا والمشاهدة",
       goMediaSub: "ترشيحات + مفضلتك + Watch Party",
       goLiveTitle: "صفحة اللايفات والحسابات",
       goLiveSub: "مشغّل Kick المباشر وحسابات steex.b1",
       dockHome: "الرئيسية",
-      dockDl: "التحميلات",
+      dockDl: "الألعاب",
       dockMedia: "الميديا",
       dockSetups: "التجميعات",
+      dockTools: "المواقع",
       dockLive: "اللايفات",
       trackerTitle: "🎮 متتبّع ألعابك المثبّتة",
       filterFav: "⭐ المفضلة",
@@ -102,7 +179,7 @@
       ctaJoin: "انضم للسيرفر الآن",
       heroTag: "⬇️ روابط رسمية وآمنة 100%",
       heroTitle: "من وين تحمّل كل لعبة؟",
-      heroSubtitle: "جمعنا لك 64 لعبة مع روابط التحميل الرسمية لكل متجر + قسم تحميل مباشر (ملف اللعبة + المشغّل) بكل وضوح.",
+      heroSubtitle: "جمعنا لك 100 لعبة وأداة VPN (مجانية ومدفوعة لـ PC والموبايل) مع روابط المتاجر الرسمية + قسم التحميل المباشر بكل وضوح.",
       statGames: "لعبة",
       statFree: "مجانية",
       statPaid: "مدفوعة",
@@ -133,16 +210,28 @@
       copiedGame: "✅ تم نسخ رابط تحميل: ",
       emptyMsg: "🔍 لا توجد لعبة مطابقة للبحث أو المتجر المختار.",
       resultTxt: (n) => `عرض ${n} لعبة`,
-      ulBadge: "🔒 ECLIPSE EC MEMBERS ONLY",
-      ulTitle: "ادخل السيرفر لفتح التحميل تلقائياً",
-      ulDesc: "المتاجر الرسمية مفتوحة للجميع مجاناً. أما التحميلات المباشرة الحصرية (Downhill و Among Us PC وغيرها) فتُفتح تلقائياً بدون أي كود بمجرد دخولك لسيرفر ECLIPSE EC!",
-      ulStep1: "اضغط زر «دخول سيرفر ECLIPSE EC» بالأسفل وانضم للسيرفر",
-      ulStep2: "بمجرد عودتك لهذه الصفحة سيُفتح التحميل المباشر تلقائياً بدون أي كود!",
-      ulJoinBtn: "💬 دخول سيرفر ECLIPSE EC لفتح التحميل ↗",
-      ulChecking: "⏳ تم فتح دعوة السيرفر — جاري الفتح التلقائي للتحميلات...",
-      ulSuccess: "🔓 أهلاً بك في ECLIPSE EC! تم فتح جميع التحميلات المباشرة تلقائياً.",
-      ulLockBtn: "🔒 ادخل السيرفر لفتح التحميل تلقائياً",
-      ulNeedCopy: "🔒 هذا الرابط يفتح تلقائياً بعد دخول السيرفر!",
+      ulBadge: "🛡️ ECLIPSE EC MEMBERS ONLY",
+      ulTitle: "تحقق من عضويتك لفتح التحميل المباشر",
+      ulDesc: "المتاجر الرسمية مفتوحة للجميع مجاناً. أما التحميلات المباشرة الحصرية (Downhill و R.E.P.O. و VPN و Among Us PC) فتفتح فقط لأعضاء سيرفر ECLIPSE EC بعد التحقق الفعلي عبر Discord!",
+      ulStep1: "إذا لم تنضم بعد، ادخل سيرفر ECLIPSE EC من الزر الأول.",
+      ulStep2: "اضغط «تحقق عبر Discord» للسماح بفحص عضويتك وفتح الروابط فوراً!",
+      ulJoinBtn: "🚀 1. دخول سيرفر ECLIPSE EC ↗",
+      ulThen: "ثم للتحقق الفعلي",
+      ulVerifyBtn: "🛡️ 2. تحقق عبر Discord OAuth2 وافتح التحميل",
+      ulChecking: "⏳ جاري التحقق عبر Discord API من عضويتك في السيرفر...",
+      ulBotTip: "💡 أو اكتب <code>/downloads</code> داخل سيرفر الديسكورد للحصول على رابط دخول مباشر لحسابك.",
+      ulSuccess: "🔓 تم التحقق من عضويتك في ECLIPSE EC! جميع التحميلات المباشرة مفتوحة الآن.",
+      ulLockBtn: "🔒 تحقق من عضوية السيرفر لفتح التحميل",
+      ulNeedCopy: "🔒 يجب التحقق من عضويتك في سيرفر ECLIPSE EC لفتح هذا الرابط!",
+      ulAuthCancelled: "❌ تم إلغاء التحقق عبر Discord. اضغط زر التحقق مجدداً عند الجاهزية.",
+      ulStateMismatch: "❌ انتهت صلاحية جلسة التحقق أو حدث عدم تطابق أمني. أعد المحاولة الآن.",
+      ulHttpOnly: "⚠️ التحقق التلقائي عبر Discord OAuth2 يعمل عند فتح الموقع على Netlify أو http://127.0.0.1:8080 (وليس file://). ويمكنك أيضاً كتابة /downloads داخل سيرفر الديسكورد!",
+      ulFileProtoHint: "⚠️ أنت فاتح الملف مباشرة من الجهاز (file://). افتح الموقع عبر أحد الرابطين بالأسفل ليشتغل Discord OAuth2:",
+      ulOpenNetlify: "🌐 فتح على Netlify ↗",
+      ulOpenLocal: "🖥️ السيرفر المحلي (8080) ↗",
+      ulApiErr: "⚠️ تعذّر الاتصال بـ Discord API للتحقق الآن. تأكد من الإنترنت أو جرّب /downloads داخل الديسكورد.",
+      ulNotInServer: (u) => `❌ الحساب @${u} غير موجود في سيرفر ECLIPSE EC! ادخل السيرفر من الخطوة 1 ثم أعد التحقق.`,
+      ulVerifiedUser: (u) => `✅ تم توثيق العضو: @${u}`,
     },
     en: {
       pageTitle: "Official Game Downloads — ECLIPSE EC 🌑",
@@ -151,6 +240,7 @@
       navDownloads: "⬇️ Downloads",
       navMedia: "🎬 Media",
       navSetups: "🖥️ Setups",
+      navWebTools: "🌐 Websites",
       navLive: "🔴 Live",
       goHomeTitle: "Back to Home",
       goHomeSub: "Features, ranks, arenas & squad tools",
@@ -159,9 +249,10 @@
       goLiveTitle: "Live & Socials Page",
       goLiveSub: "Embedded Kick player & steex.b1 links",
       dockHome: "Home",
-      dockDl: "Downloads",
+      dockDl: "Games",
       dockMedia: "Media",
       dockSetups: "Setups",
+      dockTools: "Websites",
       dockLive: "Live",
       trackerTitle: "🎮 My Installed Games Tracker",
       filterFav: "⭐ Favorites",
@@ -175,7 +266,7 @@
       ctaJoin: "Join Discord Server",
       heroTag: "⬇️ 100% Official & Safe Links",
       heroTitle: "Where to Download Every Game",
-      heroSubtitle: "64 curated games with direct official store links plus dedicated Server Direct Downloads (Game + Launcher).",
+      heroSubtitle: "100 curated free & paid PC and mobile games + Gaming VPN with official store links and exclusive Server Direct Downloads.",
       statGames: "Games",
       statFree: "Free",
       statPaid: "Paid",
@@ -206,16 +297,28 @@
       copiedGame: "✅ Copied download link for: ",
       emptyMsg: "🔍 No matching game found for your filters.",
       resultTxt: (n) => `Showing ${n} game${n === 1 ? "" : "s"}`,
-      ulBadge: "🔒 ECLIPSE EC MEMBERS ONLY",
-      ulTitle: "Join Discord to Unlock Direct Downloads",
-      ulDesc: "Official stores stay open to everyone. Direct server files (Downhill, Among Us PC, etc.) unlock automatically with zero codes once you join ECLIPSE EC!",
-      ulStep1: "Click 'Join ECLIPSE EC Discord' below and join the server",
-      ulStep2: "As soon as you return here, all direct downloads unlock automatically!",
-      ulJoinBtn: "💬 Join ECLIPSE EC Discord to Unlock ↗",
-      ulChecking: "⏳ Discord invite opened — unlocking direct downloads automatically...",
-      ulSuccess: "🔓 Welcome to ECLIPSE EC! All direct downloads are now unlocked.",
-      ulLockBtn: "🔒 Join Server to Auto-Unlock",
-      ulNeedCopy: "🔒 Auto-unlocks right after joining the Discord server!",
+      ulBadge: "🛡️ ECLIPSE EC MEMBERS ONLY",
+      ulTitle: "Verify Server Membership to Unlock",
+      ulDesc: "Official stores stay open for everyone. Exclusive server direct downloads (Downhill, R.E.P.O., VPN & Among Us PC) unlock only after real Discord membership verification!",
+      ulStep1: "Not in the server yet? Join ECLIPSE EC using button 1 first.",
+      ulStep2: "Click 'Verify with Discord OAuth2' to check your guild list and unlock instantly!",
+      ulJoinBtn: "🚀 1. Join ECLIPSE EC Server ↗",
+      ulThen: "Then verify membership",
+      ulVerifyBtn: "🛡️ 2. Verify with Discord OAuth2 & Unlock",
+      ulChecking: "⏳ Checking your Discord server membership via API...",
+      ulBotTip: "💡 Or run <code>/downloads</code> inside the Discord server to get your personal unlock link.",
+      ulSuccess: "🔓 Membership verified! All direct server downloads are now unlocked.",
+      ulLockBtn: "🔒 Verify Discord Membership to Unlock",
+      ulNeedCopy: "🔒 Verify your ECLIPSE EC membership via Discord to unlock this link!",
+      ulAuthCancelled: "❌ Discord authorization was cancelled. Click Verify again when ready.",
+      ulStateMismatch: "❌ Verification state mismatch or expired session. Please click Verify again.",
+      ulHttpOnly: "⚠️ Discord OAuth2 works on HTTPS (Netlify) or http://127.0.0.1:8080 (not raw file://). Or run /downloads in Discord!",
+      ulFileProtoHint: "⚠️ You opened the local file directly (file://). Open one of these links so Discord OAuth2 works:",
+      ulOpenNetlify: "🌐 Open on Netlify ↗",
+      ulOpenLocal: "🖥️ Local Server (8080) ↗",
+      ulApiErr: "⚠️ Could not reach Discord API to verify membership. Try again or use /downloads inside Discord.",
+      ulNotInServer: (u) => `❌ Account @${u} is NOT a member of ECLIPSE EC! Join the server in Step 1 then click Verify again.`,
+      ulVerifiedUser: (u) => `✅ Verified member: @${u}`,
     }
   };
 
@@ -241,25 +344,53 @@
   let activePack = null;
 
   const STARTER_PACKS = [
-    { id: "mobile_squad", lblAr: "📱 سكواد الموبايل", lblEn: "📱 Mobile Squad", slugs: ["free_fire", "pubg_mobile", "cod_mobile", "blood_strike", "mobile_legends"] },
-    { id: "free_comp", lblAr: "🏆 مجانية تنافسية", lblEn: "🏆 Free Competitive", slugs: ["valorant", "cs2", "league_of_legends", "dota2", "apex_legends", "overwatch2", "rocket_league"] },
-    { id: "horror", lblAr: "👻 سهرة رعب وضحك", lblEn: "👻 Horror & Chaos", slugs: ["phasmophobia", "repo", "l4d2", "among_us"] },
-    { id: "chill", lblAr: "✨ لعب هادئ / مفتوح", lblEn: "✨ Chill & Sandbox", slugs: ["minecraft", "roblox", "gta_v", "forza_horizon", "stumble_guys"] },
+    { id: "mobile_squad", lblAr: "📱 سكواد الموبايل", lblEn: "📱 Mobile Squad", slugs: ["free_fire", "pubg_mobile", "cod_mobile", "blood_strike", "mobile_legends", "delta_force", "carx_street", "wuthering_waves"] },
+    { id: "free_comp", lblAr: "🏆 مجانية تنافسية", lblEn: "🏆 Free Competitive", slugs: ["valorant", "cs2", "league_of_legends", "dota2", "apex_legends", "overwatch2", "rocket_league", "delta_force", "pubg_pc", "the_finals"] },
+    { id: "horror", lblAr: "👻 سهرة رعب وضحك", lblEn: "👻 Horror & Chaos", slugs: ["phasmophobia", "repo", "l4d2", "among_us", "liars_bar", "lockdown_protocol", "content_warning", "devour", "escape_the_backrooms", "buckshot_roulette", "goose_goose_duck", "pummel_party"] },
+    { id: "chill", lblAr: "✨ لعب هادئ / مفتوح", lblEn: "✨ Chill & Sandbox", slugs: ["minecraft", "roblox", "gta_v", "gta_sa", "forza_horizon", "stumble_guys", "schedule_i", "the_forest", "raft", "human_fall_flat", "it_takes_two", "assetto_corsa"] },
   ];
 
-  let autoJoinTimer = 0;
-  let autoJoinFillTimer = 0;
-  let joinStartedAt = 0;
+  let lastModalErr = null;
 
-  function openUnlockModal(autoStarted = false) {
+  function renderUnlockModalState({ checking = false, errSpec = null } = {}) {
+    const dict = I18N[lang];
+    const spinEl = document.getElementById("dlUnlockSpinner");
+    const errEl = document.getElementById("dlUnlockError");
+    const fileBox = document.getElementById("dlFileProtoBox");
+    const userEl = document.getElementById("dlUnlockUserBox");
+    const verifyBtn = document.getElementById("dlOauthVerifyBtn");
+    if (spinEl) spinEl.hidden = !checking;
+    if (verifyBtn) verifyBtn.disabled = checking;
+    if (fileBox) fileBox.hidden = location.protocol !== "file:";
+
+    if (errSpec !== undefined) lastModalErr = errSpec;
+    if (errEl) {
+      if (lastModalErr) {
+        const msg = typeof dict[lastModalErr.key] === "function"
+          ? dict[lastModalErr.key](lastModalErr.arg || "")
+          : (dict[lastModalErr.key] || lastModalErr.raw || "");
+        errEl.textContent = msg;
+        errEl.hidden = !msg;
+      } else {
+        errEl.textContent = "";
+        errEl.hidden = true;
+      }
+    }
+    if (userEl) {
+      if (isDirectUnlocked() && verifiedMember?.username) {
+        userEl.textContent = dict.ulVerifiedUser(verifiedMember.username);
+        userEl.hidden = false;
+      } else {
+        userEl.textContent = "";
+        userEl.hidden = true;
+      }
+    }
+  }
+
+  function openUnlockModal(errSpec = null) {
     const modal = document.getElementById("dlUnlockModal");
     if (!modal) return;
-    const prog = document.getElementById("dlGateProgress");
-    const fill = document.getElementById("dlGateBarFill");
-    if (prog && !autoStarted) {
-      prog.hidden = true;
-      if (fill) fill.style.width = "0%";
-    }
+    renderUnlockModalState({ checking: false, errSpec });
     modal.hidden = false;
     document.body.classList.add("cmdk-open");
   }
@@ -271,38 +402,91 @@
     document.body.classList.remove("cmdk-open");
   }
 
-  function completeJoinUnlock() {
-    clearTimeout(autoJoinTimer);
-    clearInterval(autoJoinFillTimer);
-    joinStartedAt = 0;
-    hasJoinedServer = true;
-    try { localStorage.setItem(UNLOCK_STORAGE_KEY, "1"); } catch (_) {}
-    closeUnlockModal();
+  function lockDirectSession() {
+    verifiedMember = null;
+    try { localStorage.removeItem(OAUTH_STORAGE_KEY); } catch (_) {}
     renderDownloads();
-    showToast(I18N[lang].ulSuccess);
+    showToast(lang === "ar" ? "🔒 تم قفل التحميلات المباشرة." : "🔒 Direct downloads locked.");
   }
 
-  function startAutoJoinVerification() {
-    if (isDirectUnlocked()) return;
-    openUnlockModal(true);
-    const prog = document.getElementById("dlGateProgress");
-    const fill = document.getElementById("dlGateBarFill");
-    if (prog) prog.hidden = false;
-    joinStartedAt = Date.now();
-    clearTimeout(autoJoinTimer);
-    clearInterval(autoJoinFillTimer);
+  function startDiscordOAuth() {
+    if (!location.protocol.startsWith("http")) {
+      openUnlockModal({ key: "ulHttpOnly" });
+      showToast(I18N[lang].ulHttpOnly);
+      return;
+    }
+    const clientId = String(cfg.clientId || "1504946038656467014").trim();
+    const redirectUri = `${window.location.origin}${window.location.pathname}`;
+    const state = `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+    try { sessionStorage.setItem(OAUTH_STATE_KEY, state); } catch (_) {}
+    openUnlockModal(null);
+    renderUnlockModalState({ checking: true, errSpec: null });
 
-    const totalMs = 3600;
-    autoJoinFillTimer = setInterval(() => {
-      if (!joinStartedAt) return;
-      const pct = Math.min(100, Math.round(((Date.now() - joinStartedAt) / totalMs) * 100));
-      if (fill) fill.style.width = `${pct}%`;
-    }, 80);
+    const authUrl = "https://discord.com/oauth2/authorize"
+      + `?client_id=${encodeURIComponent(clientId)}`
+      + "&response_type=token"
+      + `&scope=${encodeURIComponent("identify guilds")}`
+      + `&redirect_uri=${encodeURIComponent(redirectUri)}`
+      + `&state=${encodeURIComponent(state)}`;
+    window.location.assign(authUrl);
+  }
 
-    autoJoinTimer = setTimeout(() => {
-      if (fill) fill.style.width = "100%";
-      completeJoinUnlock();
-    }, totalMs);
+  async function verifyDiscordOAuthToken(accessToken) {
+    openUnlockModal(null);
+    renderUnlockModalState({ checking: true, errSpec: null });
+    const targetGuildId = String(cfg.guildId || "1348700932367454249").trim();
+    const hdrs = { Authorization: `Bearer ${accessToken}` };
+
+    const fetchWithAbort = async (url) => {
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), 10000);
+      try {
+        return await fetch(url, { headers: hdrs, cache: "no-store", signal: ctrl.signal });
+      } finally {
+        clearTimeout(tm);
+      }
+    };
+
+    try {
+      const [uRes, gRes] = await Promise.all([
+        fetchWithAbort("https://discord.com/api/v10/users/@me"),
+        fetchWithAbort("https://discord.com/api/v10/users/@me/guilds"),
+      ]);
+      if (!uRes.ok || !gRes.ok) {
+        throw new Error(`HTTP_${uRes.status}_${gRes.status}`);
+      }
+      const [user, guilds] = await Promise.all([uRes.json(), gRes.json()]);
+      const uname = String(user?.username || user?.global_name || "Discord User");
+      const inGuild = Array.isArray(guilds) && guilds.some(g => String(g.id) === targetGuildId);
+
+      if (!inGuild) {
+        verifiedMember = null;
+        try { localStorage.removeItem(OAUTH_STORAGE_KEY); } catch (_) {}
+        renderDownloads();
+        renderUnlockModalState({ checking: false, errSpec: { key: "ulNotInServer", arg: uname } });
+        return;
+      }
+
+      verifiedMember = {
+        uid: String(user?.id || ""),
+        username: uname,
+        displayName: String(user?.global_name || uname),
+        guildOk: true,
+        method: "oauth2",
+        ts: Date.now(),
+      };
+      try { localStorage.setItem(OAUTH_STORAGE_KEY, JSON.stringify(verifiedMember)); } catch (_) {}
+      renderUnlockModalState({ checking: false, errSpec: null });
+      closeUnlockModal();
+      renderDownloads();
+      showToast(I18N[lang].ulSuccess);
+      document.getElementById("directSpotlightBar")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (_) {
+      verifiedMember = null;
+      try { localStorage.removeItem(OAUTH_STORAGE_KEY); } catch (_) {}
+      renderDownloads();
+      renderUnlockModalState({ checking: false, errSpec: { key: "ulApiErr" } });
+    }
   }
 
   function renderDirectButtonsHtml(links) {
@@ -350,28 +534,36 @@
         ? "جميع روابط Gofile مفعّلة! الزر البنفسجي للعبة، الزر الأخضر للمشغّل، وأزرار الهاتف مجاناً للجميع."
         : "Unlocked! Purple = game file, green/cyan = launcher, plus official mobile stores.")
       : (lang === "ar"
-        ? "المتاجر الرسمية مفتوحة للجميع. أما روابط Gofile المباشرة فتتفتح تلقائياً فور دخولك لسيرفر ECLIPSE EC بدون أي كود!"
-        : "Official stores stay open for everyone. Join ECLIPSE EC on Discord and direct Gofile links unlock automatically!");
+        ? "المتاجر الرسمية مفتوحة للجميع. أما روابط Gofile المباشرة فتفتح فقط بعد التحقق الفعلي من عضويتك في ECLIPSE EC عبر Discord OAuth2!"
+        : "Official stores stay open for everyone. Verify your ECLIPSE EC membership via Discord OAuth2 to unlock direct Gofile links!");
+
+    const verifiedLabel = verifiedMember?.username
+      ? `✅ @${escHtml(verifiedMember.username)}`
+      : (lang === "ar" ? "✅ عضو ECLIPSE EC" : "✅ ECLIPSE Member");
 
     const gateActions = unlocked
       ? `<div class="dds-gate-actions">
-          <span class="dds-verified-pill">${lang === "ar" ? "✅ عضو ECLIPSE EC" : "✅ Server Joined"}</span>
+          <span class="dds-verified-pill">${verifiedLabel}</span>
           <button type="button" class="dds-lock-session" data-lock-direct>${lang === "ar" ? "🔒 إقفال" : "🔒 Lock"}</button>
           <button type="button" class="dds-filter-jump" data-jump-direct>${lang === "ar" ? "عرض في القائمة ↓" : "Filter List ↓"}</button>
         </div>`
       : `<div class="dds-gate-actions">
-          <a href="${dcUrl}" target="_blank" rel="noopener noreferrer" class="btn-kick-primary btn-sm-pill" data-auto-join-link>${lang === "ar" ? "💬 دخول السيرفر لفتح التحميل ↗" : "💬 Join Discord to Unlock ↗"}</a>
+          <button type="button" class="btn-kick-primary btn-sm-pill" data-open-unlock="1">${lang === "ar" ? "🔓 تحقق لفتح التحميل" : "🔓 Verify to Unlock"}</button>
+          <button type="button" class="dds-verify-inline" data-start-oauth="1">${lang === "ar" ? "🛡️ Discord OAuth2" : "🛡️ Discord OAuth2"}</button>
           <button type="button" class="dds-filter-jump" data-jump-direct>${lang === "ar" ? "عرض ↓" : "Filter ↓"}</button>
         </div>`;
 
     const cards = directs.map(g => {
       const note = lang === "ar" ? (g.guideAr || g.noteAr) : (g.guideEn || g.noteEn);
       const hasLauncher = (g.links || []).some(l => l.type === "direct_launcher");
+      const hasMobile = (g.links || []).some(l => l.type === "google_play" || l.type === "app_store");
       const badgeTxt = !unlocked
         ? (lang === "ar" ? "🔒 حصري للسيرفر" : "🔒 Members Only")
         : hasLauncher
           ? (lang === "ar" ? "⚡ لعبة + مشغّل" : "⚡ Game + Launcher")
-          : (lang === "ar" ? "⚡ مباشر PC + موبايل" : "⚡ PC Direct + Mobile");
+          : hasMobile
+            ? (lang === "ar" ? "⚡ مباشر PC + موبايل" : "⚡ PC Direct + Mobile")
+            : (lang === "ar" ? "⚡ مباشر PC (Gofile)" : "⚡ Direct PC (Gofile)");
       const btns = renderDirectButtonsHtml(g.links);
       return `<div class="dds-item${unlocked ? "" : " is-locked"}">
         <img src="assets/games/${g.slug}.webp" alt="${g.name}" class="dds-thumb" loading="lazy" decoding="async" />
@@ -396,17 +588,9 @@
       renderDownloads();
       document.getElementById("downloadsGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    host.querySelector("[data-lock-direct]")?.addEventListener("click", () => {
-      hasJoinedServer = false;
-      try {
-        localStorage.removeItem(UNLOCK_STORAGE_KEY);
-        localStorage.removeItem("eclipse_dl_unlock_v1");
-      } catch (_) {}
-      renderDownloads();
-      showToast(lang === "ar" ? "🔒 تم قفل التحميلات المباشرة." : "🔒 Direct downloads locked.");
-    });
-    host.querySelectorAll("[data-open-unlock]").forEach(b => b.addEventListener("click", () => openUnlockModal()));
-    host.querySelectorAll("[data-auto-join-link]").forEach(a => a.addEventListener("click", startAutoJoinVerification));
+    host.querySelector("[data-lock-direct]")?.addEventListener("click", lockDirectSession);
+    host.querySelectorAll("[data-open-unlock]").forEach(b => b.addEventListener("click", () => openUnlockModal(null)));
+    host.querySelectorAll("[data-start-oauth]").forEach(b => b.addEventListener("click", startDiscordOAuth));
   }
 
   function renderTrackerAndStores() {
@@ -508,16 +692,34 @@
     if (paidEl) paidEl.textContent = String(paidCount);
   }
 
-  const LIGHT_SLUGS = new Set(["downhill","free_fire","blood_strike","pubg_mobile","cod_mobile","brawl_stars","stumble_guys","efootball","mobile_legends","arena_breakout","car_parking","valorant","minecraft","roblox","rocket_league","league_of_legends","among_us","terraria","stardew_valley","hollow_knight","hades","lethal_company","geometry_dash","clash_royale","clash_of_clans","wild_rift","trackmania","fall_guys","brawlhalla","unturned","garrys_mod","deep_rock_galactic"]);
-  const HEAVY_SLUGS = new Set(["cyberpunk_2077","rdr2","baldurs_gate_3","warzone","elden_ring","forza_horizon","gta_v","destiny_2","rust"]);
+  const LIGHT_SLUGS = new Set([
+    "downhill","gaming_vpn","free_fire","blood_strike","pubg_mobile","cod_mobile","brawl_stars","stumble_guys","efootball","mobile_legends","arena_breakout","car_parking",
+    "valorant","minecraft","roblox","rocket_league","league_of_legends","among_us","repo","terraria","stardew_valley","hollow_knight","hades","lethal_company",
+    "geometry_dash","clash_royale","clash_of_clans","wild_rift","trackmania","fall_guys","brawlhalla","unturned","garrys_mod","deep_rock_galactic",
+    "goose_goose_duck","liars_bar","lockdown_protocol","content_warning","devour","escape_the_backrooms","buckshot_roulette","pummel_party","human_fall_flat",
+    "gta_sa","dead_cells","the_forest","raft","supermarket_sim","project_zomboid","portal_2","payday_2"
+  ]);
+  const HEAVY_SLUGS = new Set([
+    "cyberpunk_2077","rdr2","baldurs_gate_3","warzone","elden_ring","forza_horizon","gta_v","destiny_2","rust",
+    "delta_force","wuthering_waves","sons_of_the_forest","it_takes_two","witcher_3","god_of_war","re4_remake","ark_survival"
+  ]);
   const SPEC_EST = {
-    downhill: "2.56 GB", brawlhalla: "2 GB", unturned: "4 GB", garrys_mod: "5 GB",
+    downhill: "2.56 GB", repo: "1 GB (PC)", brawlhalla: "2 GB", unturned: "4 GB", garrys_mod: "5 GB",
     chained_together: "6 GB", deep_rock_galactic: "3 GB", euro_truck_sim_2: "25 GB", beamng_drive: "45 GB",
     cyberpunk_2077: "70 GB", rdr2: "120 GB", baldurs_gate_3: "130 GB", warzone: "95 GB",
     elden_ring: "60 GB", forza_horizon: "110 GB", gta_v: "115 GB", destiny_2: "105 GB",
     genshin_impact: "75 GB", rainbow_six: "60 GB", valorant: "32 GB", cs2: "35 GB",
     fortnite: "45 GB", apex_legends: "65 GB", overwatch2: "50 GB", minecraft: "2 GB",
     roblox: "1 GB", among_us: "618 MB (PC)", terraria: "600 MB", stardew_valley: "1 GB", hollow_knight: "9 GB",
+    delta_force: "55 GB", wuthering_waves: "30 GB", goose_goose_duck: "1 GB", carx_street: "4 GB",
+    pubg_pc: "40 GB", the_finals: "35 GB", schedule_i: "8 GB", liars_bar: "4 GB",
+    lockdown_protocol: "4 GB", content_warning: "4 GB", devour: "5 GB", escape_the_backrooms: "12 GB",
+    buckshot_roulette: "500 MB", pummel_party: "2 GB", human_fall_flat: "1.5 GB", gta_sa: "18 GB",
+    subnautica: "20 GB", dead_cells: "1 GB", the_forest: "5 GB", sons_of_the_forest: "20 GB",
+    raft: "10 GB", ranch_simulator: "15 GB", supermarket_sim: "5 GB", project_zomboid: "5 GB",
+    it_takes_two: "50 GB", a_way_out: "25 GB", assetto_corsa: "30 GB", nfs_heat: "50 GB",
+    portal_2: "8 GB", dying_light: "40 GB", payday_2: "45 GB", ark_survival: "60 GB",
+    witcher_3: "50 GB", god_of_war: "70 GB", re4_remake: "67 GB",
   };
 
   function renderDownloads() {
@@ -545,6 +747,8 @@
       const textOk = !query
         || g.name.toLowerCase().includes(query)
         || (g.ar && g.ar.toLowerCase().includes(query))
+        || (g.noteAr && g.noteAr.toLowerCase().includes(query))
+        || (g.noteEn && g.noteEn.toLowerCase().includes(query))
         || g.links.some(l => l.type.includes(query) || l.labelEn.toLowerCase().includes(query));
       return catOk && storeOk && packOk && textOk;
     });
@@ -588,11 +792,13 @@
         ? `<div class="dl-banner-fallback" style="--game-col:${g.col || "#8b5cf6"}"><span>${g.emoji}</span><strong>${g.name}</strong></div>`
         : `<img src="assets/games/${g.slug}.webp" alt="${g.name}" class="game-banner-img" loading="lazy" decoding="async" />`;
 
-      const guideTxt = g.direct ? (lang === "ar" ? g.guideAr : g.guideEn) : "";
+      const guideTxt = (g.direct || g.guideAr || g.guideEn) ? (lang === "ar" ? g.guideAr : g.guideEn) : "";
       const directBadgeTxt = g.direct
         ? ((g.links || []).some(l => l.type === "direct_launcher")
           ? (lang === "ar" ? "⚡ مباشر (لعبة + مشغّل)" : "⚡ Direct + Launcher")
-          : (lang === "ar" ? "⚡ مباشر PC + موبايل" : "⚡ PC Direct + Mobile"))
+          : (g.links || []).some(l => l.type === "google_play" || l.type === "app_store")
+            ? (lang === "ar" ? "⚡ مباشر PC + موبايل" : "⚡ PC Direct + Mobile")
+            : (lang === "ar" ? "⚡ مباشر PC (Gofile)" : "⚡ Direct PC (Gofile)"))
         : "";
 
       card.innerHTML = `
@@ -685,10 +891,12 @@
       else if (k === "filterDirect") el.textContent = `${dict[k]} (${directCount})`;
       else if (k === "filterMobile") el.textContent = `${dict[k]} (${mobileCount})`;
       else if (k === "filterPc") el.textContent = `${dict[k]} (${pcCount})`;
+      else if (k === "ulBotTip") el.innerHTML = dict[k];
       else el.textContent = dict[k];
     });
     const ulJoin = document.getElementById("dlUnlockJoinBtn");
     if (ulJoin) ulJoin.href = cfg.socials?.discord?.url || "https://discord.gg/Xsfa9tuRNf";
+    if (lastModalErr) renderUnlockModalState({ checking: false, errSpec: lastModalErr });
     renderDownloads();
   }
 
@@ -718,17 +926,20 @@
     const ulModal = document.getElementById("dlUnlockModal");
     document.getElementById("dlUnlockClose")?.addEventListener("click", closeUnlockModal);
     ulModal?.addEventListener("click", (e) => { if (e.target === ulModal) closeUnlockModal(); });
-    document.getElementById("dlUnlockJoinBtn")?.addEventListener("click", startAutoJoinVerification);
-    const onReturnFromDiscord = () => {
-      if (joinStartedAt && !document.hidden && (Date.now() - joinStartedAt) >= 1200) {
-        completeJoinUnlock();
-      }
-    };
-    window.addEventListener("focus", onReturnFromDiscord);
-    document.addEventListener("visibilitychange", onReturnFromDiscord);
+    document.getElementById("dlOauthVerifyBtn")?.addEventListener("click", startDiscordOAuth);
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && ulModal && !ulModal.hidden) closeUnlockModal();
     });
+
+    if (pendingOAuthToken) {
+      const tok = pendingOAuthToken;
+      pendingOAuthToken = "";
+      verifyDiscordOAuthToken(tok);
+    } else if (oauthErrorPending) {
+      const key = oauthErrorPending === "state_mismatch" ? "ulStateMismatch" : "ulAuthCancelled";
+      oauthErrorPending = "";
+      openUnlockModal({ key });
+    }
 
     document.getElementById("langBtn").addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";

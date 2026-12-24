@@ -218,11 +218,53 @@
     { lv: 50, nameAr: "🏆 النخبة (ELITE)", nameEn: "🏆 ELITE" },
   ];
 
-  function totalXpForLevel(lv) {
-    // Matches cogs/leveling.py exactly: required_xp = level * 100
+  const LURKR_DEFAULT_CURVE = [150, -100, 50]; // Lurkr default: 50n² - 100n + 150
+
+  function getLurkrConfig() {
+    const lc = window.ECLIPSE_GUILD_DATA?.lurkrConfig || {};
+    const curve = Array.isArray(lc.xpCurve) && lc.xpCurve.length >= 2 ? lc.xpCurve : LURKR_DEFAULT_CURVE;
+    const xpMin = Number(lc.xpPerMessageMin) > 0 ? Number(lc.xpPerMessageMin) : 15;
+    const xpMax = Number(lc.xpPerMessageMax) >= xpMin ? Number(lc.xpPerMessageMax) : 40;
+    const mult = Number(lc.xpGlobalMultiplier) > 0 ? Number(lc.xpGlobalMultiplier) : 1;
+    const intervalSec = Math.max(10, Math.round((Number(lc.xpGainInterval) || 60000) / 1000));
+    return {
+      source: lc.source || "lurkr-formula",
+      curve,
+      xpMin,
+      xpMax,
+      mult,
+      avgXpPerMsg: ((xpMin + xpMax) / 2) * mult,
+      intervalSec,
+    };
+  }
+
+  function lurkrStepXp(levelN, curve) {
+    // Official Lurkr curve formula: sum(coefficient_i * n^i), rounded and clamped to 0..2147483647
+    const n = Math.max(1, Math.floor(levelN));
     let sum = 0;
-    for (let i = 1; i < lv; i++) sum += i * 100;
+    for (let i = 0; i < curve.length; i++) {
+      sum += Number(curve[i] || 0) * Math.pow(n, i);
+    }
+    return Math.max(1, Math.min(2147483647, Math.round(sum)));
+  }
+
+  function totalLurkrXpForLevel(lv, curve) {
+    let sum = 0;
+    for (let n = 1; n <= lv; n++) sum += lurkrStepXp(n, curve);
     return sum;
+  }
+
+  function formatCurveExpr(curve) {
+    const terms = [];
+    for (let i = curve.length - 1; i >= 0; i--) {
+      const c = Number(curve[i] || 0);
+      if (!c) continue;
+      const absC = Math.abs(c);
+      const sign = terms.length === 0 ? (c < 0 ? "−" : "") : (c < 0 ? " − " : " + ");
+      const vPart = i === 0 ? String(absC) : i === 1 ? `${absC === 1 ? "" : absC}n` : `${absC === 1 ? "" : absC}n${i === 2 ? "²" : `^${i}`}`;
+      terms.push(`${sign}${vPart}`);
+    }
+    return terms.join("") || "50n² − 100n + 150";
   }
 
   function initXpCalc() {
@@ -235,26 +277,39 @@
     const outDays = document.getElementById("xpDaysVal");
     const bar = document.getElementById("xpCalcBar");
     const badge = document.getElementById("xpTargetBadge");
+    const hintEl = document.getElementById("xpFormulaHint");
 
     function recalc() {
-      let c = Math.max(1, Math.min(49, Number(cur.value) || 1));
-      let t = Math.max(c + 1, Math.min(50, Number(tgt.value) || 30));
+      const lc = getLurkrConfig();
+      const c = Math.max(0, Math.min(49, Number(cur.value) || 0));
+      const t = Math.max(c + 1, Math.min(50, Number(tgt.value) || 30));
       const perDay = Math.max(5, Math.min(500, Number(msg.value) || 40));
-      const needXp = Math.max(0, totalXpForLevel(t) - totalXpForLevel(c));
-      // Avg 10 XP per message (random 5..15 XP, 60s cooldown)
-      const needMsgs = Math.ceil(needXp / 10);
+      const curTot = totalLurkrXpForLevel(c, lc.curve);
+      const tgtTot = totalLurkrXpForLevel(t, lc.curve);
+      const needXp = Math.max(0, tgtTot - curTot);
+      const needMsgs = Math.ceil(needXp / Math.max(1, lc.avgXpPerMsg));
       const days = Math.max(1, Math.ceil(needMsgs / perDay));
+
       if (outXp) outXp.textContent = needXp.toLocaleString();
       if (outMsgs) outMsgs.textContent = `~${needMsgs.toLocaleString()}`;
       if (outDays) outDays.textContent = isEn() ? `~${days}d` : `~${days} يوم`;
-      const pct = Math.min(100, Math.round((c / t) * 100));
+      const pct = tgtTot > 0 ? Math.min(100, Math.round((curTot / tgtTot) * 100)) : 0;
       if (bar) bar.style.width = `${pct}%`;
       if (badge) {
         const hit = [...RANK_MILESTONES].reverse().find(m => t >= m.lv);
         badge.textContent = hit ? (isEn() ? hit.nameEn : hit.nameAr) : `Lv.${t}`;
       }
+      if (hintEl) {
+        const expr = formatCurveExpr(lc.curve);
+        const avgStr = Number.isInteger(lc.avgXpPerMsg) ? String(lc.avgXpPerMsg) : lc.avgXpPerMsg.toFixed(1);
+        const srcTag = lc.source === "lurkr-api" ? (isEn() ? "Lurkr Live" : "Lurkr مباشر") : "Lurkr";
+        hintEl.textContent = isEn()
+          ? `📐 ${srcTag}: ${expr} • ~${avgStr} XP/msg (${lc.xpMin}–${lc.xpMax}, ${lc.intervalSec}s cd)`
+          : `📐 معادلة ${srcTag}: ${expr} • ~${avgStr} XP/رسالة (${lc.xpMin}–${lc.xpMax}، كل ${lc.intervalSec}ث)`;
+      }
     }
     [cur, tgt, msg].forEach(el => el.addEventListener("input", recalc));
+    window.addEventListener("eclipse:guildmeta", recalc);
     recalc();
     window.__syncXpCalc = recalc;
   }

@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ECLIPSE EC 🌑 — مجتمع الألعاب والسهرات</title>
-  <meta name="description" content="الموقع الرسمي لمجتمع ECLIPSE EC — ديسكورد، 28 ساحة لعب و 64 لعبة في مركز التحميل، رتب تفاعل مجانية، سجل Steam، بطولات، ورادار فويس لحظي." />
+  <meta name="description" content="الموقع الرسمي لمجتمع ECLIPSE EC — ديسكورد، 28 ساحة لعب و 100 لعبة وأداة في مركز التحميل، رتب تفاعل مجانية، سجل Steam، بطولات، ورادار فويس لحظي." />
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="canonical" href="https://eclipse-ec.netlify.app/" />
   <link rel="manifest" href="manifest.json" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eclipse-ec.netlify.app/" />
   <meta property="og:title" content="ECLIPSE EC 🌑 — مجتمع الألعاب والسهرات" />
-  <meta property="og:description" content="الموقع الرسمي لمجتمع ECLIPSE EC — لايفات Kick و TikTok (steex.b1)، 64 لعبة، رتب تفاعل مجانية، سجل اللاعبين وتلاوات قرآنية هادئة." />
+  <meta property="og:description" content="الموقع الرسمي لمجتمع ECLIPSE EC — لايفات Kick و TikTok (steex.b1)، 100 لعبة وأداة، رتب تفاعل مجانية، سجل اللاعبين وتلاوات قرآنية هادئة." />
   <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/hero-poster.jpg" />
   <link rel="preload" as="image" href="assets/hero-bg.webp" />
   <link rel="preload" as="image" href="assets/neon-moon.webp" />
@@ -31,6 +31,7 @@
       <div class="ribbon-links">
         <a href="downloads.html" data-i18n="ribbonDl">⬇️ التحميلات</a>
         <a href="media.html" data-i18n="ribbonMedia">🎬 الميديا</a>
+        <a href="tools.html" data-i18n="ribbonTools">🌐 المواقع</a>
         <a href="live.html" data-i18n="ribbonLive">🔴 اللايفات</a>
         <button id="closeRibbonBtn" type="button" class="ribbon-close" aria-label="إغلاق الشريط">×</button>
       </div>
@@ -55,6 +56,7 @@
         <a href="downloads.html" class="page-tab" data-i18n="navDownloadsTab">⬇️ التحميلات</a>
         <a href="media.html" class="page-tab" data-i18n="navMediaTab">🎬 الميديا</a>
         <a href="setups.html" class="page-tab" data-i18n="navSetupsTab">🖥️ التجميعات</a>
+        <a href="tools.html" class="page-tab" data-i18n="navWebToolsTab">🌐 المواقع</a>
         <a href="live.html" class="page-tab" data-i18n="navLiveTab">🔴 اللايفات</a>
       </nav>
 
@@ -103,8 +105,9 @@
       <a href="index.html" data-i18n="navHomeTab">🏠 الرئيسية</a>
       <a href="downloads.html" data-i18n="navDownloadsTab">⬇️ التحميلات</a>
       <a href="media.html" data-i18n="navMediaTab">🎬 الميديا</a>
+      <a href="setups.html" data-i18n="navSetupsTab">🖥️ التجميعات</a>
+      <a href="tools.html" data-i18n="navWebToolsTab">🌐 المواقع والأدوات</a>
       <a href="live.html" data-i18n="navLiveTab">🔴 اللايفات</a>
-      <a href="setups.html">🖥️ التجميعات والنصائح</a>
       <a href="#features" data-i18n="navFeatures">المميزات</a>
       <a href="#levels" data-i18n="navLevels">الرتب</a>
       <a href="#games" data-i18n="navGames">الألعاب</a>
@@ -184,7 +187,7 @@
 
           <div class="hero-quick-stats">
             <div class="qstat">
-              <strong id="statGamesTotalVal">64</strong>
+              <strong id="statGamesTotalVal">100</strong>
               <span data-i18n="statGames">لعبة في التحميلات</span>
             </div>
             <div class="qstat">
@@ -266,7 +269,7 @@
         <span>👥 <strong data-live-members>356 Members</strong></span>
         <span>🟢 <strong>Kick Live • steexff</strong></span>
         <span>🔴 <strong>TikTok Live • @steexb1</strong></span>
-        <span>🎮 <strong>64 Official &amp; Direct Games</strong></span>
+        <span>🎮 <strong>100 Official &amp; Direct Games</strong></span>
         <span>🎬 <strong>Anime &amp; Manhwa Hub</strong></span>
         <span>🍿 <strong>Watch Party 96kbps</strong></span>
         <span>🏆 <strong>Tournaments &amp; Brackets</strong></span>
@@ -276,7 +279,7 @@
         <span>👥 <strong data-live-members>356 Members</strong></span>
         <span>🟢 <strong>Kick Live • steexff</strong></span>
         <span>🔴 <strong>TikTok Live • @steexb1</strong></span>
-        <span>🎮 <strong>64 Official &amp; Direct Games</strong></span>
+        <span>🎮 <strong>100 Official &amp; Direct Games</strong></span>
         <span>🎬 <strong>Anime &amp; Manhwa Hub</strong></span>
         <span>🍿 <strong>Watch Party 96kbps</strong></span>
         <span>🏆 <strong>Tournaments &amp; Brackets</strong></span>
@@ -445,7 +448,6 @@
               id="kickPlayerFrame"
               title="Kick Live Stream - steexff"
               allow="autoplay; fullscreen; picture-in-picture"
-              allowfullscreen
               loading="lazy"
             ></iframe>
           </div>
@@ -855,15 +857,16 @@
             <div id="teamSplitResult" class="ts-grid" hidden></div>
           </div>
 
-          <!-- 4. Server XP & Rank Calculator -->
+          <!-- 4. Server XP & Rank Calculator (Lurkr Bot Formula) -->
           <div class="tool-box lab-card">
-            <div class="lab-badge">🏆 leveling.py</div>
-            <h3>📊 حاسبة الرتب والـ XP (Lv 1 → 50)</h3>
+            <div class="lab-badge">🏆 Lurkr Bot</div>
+            <h3>📊 حاسبة الرتب والـ XP — Lurkr (Lv 0 → 50)</h3>
             <div class="xp-inputs-row">
-              <label><span>لفلك الحالي</span><input id="xpCurLv" type="number" class="form-control" min="1" max="49" value="5" /></label>
+              <label><span>لفلك الحالي</span><input id="xpCurLv" type="number" class="form-control" min="0" max="49" value="5" /></label>
               <label><span>الهدف</span><input id="xpTgtLv" type="number" class="form-control" min="1" max="50" value="30" /></label>
               <label><span>رسائل / يوم</span><input id="xpMsgsDay" type="number" class="form-control" min="5" max="500" value="40" /></label>
             </div>
+            <div id="xpFormulaHint" class="xp-formula-hint">📐 معادلة Lurkr: 50n² − 100n + 150 • ~27.5 XP/رسالة (كل 60ث)</div>
             <div class="xp-bar-wrap">
               <div class="xp-bar-head"><span>التقدم نحو الهدف</span><strong id="xpTargetBadge">🌑 إكليبس</strong></div>
               <div class="dlp-bar-bg"><div id="xpCalcBar" class="dlp-bar-fill" style="width:16%"></div></div>
@@ -1066,7 +1069,7 @@
             <span class="ps-ico">⬇️</span>
             <div>
               <strong data-i18n="switchDlTitle">صفحة تحميل الألعاب</strong>
-              <span data-i18n="switchDlSub">روابط رسمية ومباشرة لكل الـ 64 لعبة ومن وين تحمّلها</span>
+              <span data-i18n="switchDlSub">روابط رسمية ومباشرة لكل الـ 100 لعبة وأداة ومن وين تحمّلها</span>
             </div>
           </a>
           <a href="media.html" class="page-switch-card has-art">
@@ -1081,8 +1084,16 @@
             <img src="assets/banner-setups.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">🖥️</span>
             <div>
-              <strong>التجميعات ونصائح المحترفين</strong>
-              <span>شارك سيت أب جهازك + تجميعات لكل ميزانية</span>
+              <strong data-i18n="switchSetupsTitle">التجميعات ونصائح المحترفين</strong>
+              <span data-i18n="switchSetupsSub">شارك جهازك + توازن القطع وإعدادات البث</span>
+            </div>
+          </a>
+          <a href="tools.html" class="page-switch-card has-art accent">
+            <img src="assets/banner-tools.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
+            <span class="ps-ico">🌐</span>
+            <div>
+              <strong data-i18n="switchToolsTitle">مكتبة المواقع والأدوات (15)</strong>
+              <span data-i18n="switchToolsSub">5 أقسام: أمان Sandbox، بورتات، AI، بثوث وإضافات كروم</span>
             </div>
           </a>
           <a href="live.html" class="page-switch-card has-art">
@@ -1119,11 +1130,12 @@
   </footer>
 
   <!-- Mobile Bottom Navigation Dock -->
-  <nav class="mobile-bottom-dock dock-5" aria-label="التنقل السريع">
+  <nav class="mobile-bottom-dock dock-6" aria-label="التنقل السريع">
     <a href="index.html" class="dock-item active"><span class="dock-ico">🏠</span><span data-i18n="dockHome">الرئيسية</span></a>
-    <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span data-i18n="dockDl">التحميلات</span></a>
+    <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span data-i18n="dockDl">الألعاب</span></a>
     <a href="media.html" class="dock-item"><span class="dock-ico">🎬</span><span data-i18n="dockMedia">الميديا</span></a>
     <a href="setups.html" class="dock-item"><span class="dock-ico">🖥️</span><span data-i18n="dockSetups">التجميعات</span></a>
+    <a href="tools.html" class="dock-item"><span class="dock-ico">🌐</span><span data-i18n="dockTools">المواقع</span></a>
     <a href="live.html" class="dock-item"><span class="dock-ico">🔴</span><span data-i18n="dockLive">اللايفات</span></a>
   </nav>
 

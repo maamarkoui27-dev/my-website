@@ -24,6 +24,26 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
       { type: "direct_launcher", labelAr: "🚀 تحميل المشغّل (PC & APK)", labelEn: "🚀 Download Launcher (PC & APK)", enc: "CggwISQnNV4IGxZKOS85KSZiID98IQIHA1RiMA4fCg==" }
     ]
   },
+  {
+    slug: "gaming_vpn",
+    name: "Gaming VPN (Roblox & Games)",
+    ar: "VPN للألعاب وروبلوكس",
+    emoji: "🛡️",
+    cat: "pc",
+    price: "free",
+    direct: true,
+    ch: "#🧱・roblox-chat",
+    col: "#10B981",
+    noteAr: "ضروري لتشغيل Roblox والألعاب المحجوبة — تحميل مباشر لـ PC + متاح عادي من Google Play للهاتف",
+    noteEn: "Essential for Roblox & region-locked games — Direct PC build (Gofile) + regular Google Play app for Mobile",
+    guideAr: "💻 للكمبيوتر (PC): نزّل الـ VPN المباشر من Gofile وفكّ التثبيت. 📱 للهاتف: نزّل أي VPN مجاني عادي من Google Play (مثل Proton VPN) وشغّله قبل فتح Roblox!",
+    guideEn: "💻 PC Direct: Download the server PC VPN build from Gofile. 📱 Mobile: Install a free VPN normally from Google Play (e.g. Proton VPN) before launching Roblox!",
+    links: [
+      { type: "direct_game", labelAr: "💻 تحميل VPN مباشر PC (Gofile)", labelEn: "💻 Direct PC VPN (Gofile)", enc: "CggwISQnNV4IGxZKOS85KSZiID98IQJeA19HFA0BAg==" },
+      { type: "google_play", labelAr: "📱 Google Play (Proton VPN)", labelEn: "📱 Google Play (Proton VPN)", url: "https://play.google.com/store/apps/details?id=ch.protonvpn.android" },
+      { type: "google_play", labelAr: "📱 Google Play (تطبيقات VPN)", labelEn: "📱 Google Play (VPN Apps)", url: "https://play.google.com/store/search?q=VPN&c=apps" }
+    ]
+  },
 
   // ==================== MOBILE ARENA (10) ====================
   {
@@ -272,8 +292,10 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     price: "free",
     ch: "#🧱・roblox-chat",
     col: "#EF4444",
-    noteAr: "مجانية وتشتغل على PC والموبايل والكونسول",
-    noteEn: "Free on PC, Mobile & Consoles",
+    noteAr: "مجانية وتشتغل على PC والموبايل والكونسول (تحتاج VPN أحياناً — متوفر بالأعلى 🛡️)",
+    noteEn: "Free on PC, Mobile & Consoles (grab 🛡️ Gaming VPN at the top if needed)",
+    guideAr: "🛡️ إذا احتجت VPN لتشغيل Roblox: استخدم بطاقة Gaming VPN بالأعلى (تحميل مباشر PC أو عادي من Google Play للهاتف).",
+    guideEn: "🛡️ Need a VPN to connect? Grab the Gaming VPN card at the top (Direct PC Gofile or Google Play for phone).",
     links: [
       { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.roblox.com/download" },
       { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.roblox.client" },
@@ -396,12 +418,16 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     emoji: "🤖",
     cat: "pc",
     price: "paid",
+    direct: true,
     ch: "#🤖・repo-chat",
     col: "#22D3EE",
-    noteAr: "رعب وكوميديا جماعية أونلاين على Steam",
-    noteEn: "Co-op online horror comedy on Steam",
+    noteAr: "رعب وكوميديا جماعية أونلاين — تحميل مباشر PC (Gofile) لأعضاء السيرفر + متوفرة على Steam",
+    noteEn: "Co-op online horror comedy — Direct PC download (Gofile) for server members + official Steam store",
+    guideAr: "💻 للكمبيوتر (PC): نزّل نسخة ريبو المباشرة من Gofile وفكّ الضغط والعب مع السكواد، أو اشترِها رسمياً من Steam.",
+    guideEn: "💻 PC Direct: Download R.E.P.O. directly from Gofile & extract to play, or buy officially on Steam.",
     links: [
-      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/3241660/REPO/" }
+      { type: "direct_game", labelAr: "💻 تحميل ريبو مباشر PC (Gofile)", labelEn: "💻 Direct PC (Gofile)", enc: "CggwISQnNV4IGxZKOS85KSZiID98IQJ0BVsVGxooPQ==" },
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/3241660/REPO/" }
     ]
   },
   {
@@ -764,6 +790,274 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     noteAr: "ملايين المودات (Prop Hunt • TTT • RP) لسهرات الضحك", noteEn: "Classic sandbox for Prop Hunt, TTT & endless mods",
     links: [
       { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/4000/Garrys_Mod/" }
+    ]
+  },
+
+  // ==================== TRENDING CO-OP, CROSSPLAY & POPULAR PC/MOBILE (+35 = 100 TOTAL) ====================
+  {
+    slug: "delta_force", name: "Delta Force", ar: "دلتا فورس", emoji: "🪖", cat: "pc", price: "free", ch: "#🎮・games", col: "#10B981",
+    noteAr: "تصويب تكتيكي مجاني وحروب 48 لاعب على PC والموبايل", noteEn: "Free large-scale tactical warfare & extraction FPS on PC & Mobile",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/2507950/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.proxima.dfm" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/id6451399876" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.playdeltaforce.com/" }
+    ]
+  },
+  {
+    slug: "wuthering_waves", name: "Wuthering Waves", ar: "وذرينغ ويفز", emoji: "🌊", cat: "pc", price: "free", ch: "#🎮・games", col: "#38BDF8",
+    noteAr: "أكشن RPG عالم مفتوح مجانية وسلسة على PC والموبايل", noteEn: "Free fast-paced open-world action RPG on PC & Mobile",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/3513350/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.kurogame.wutheringwaves.global" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/id6475033368" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://wutheringwaves.kurogames.com/" }
+    ]
+  },
+  {
+    slug: "goose_goose_duck", name: "Goose Goose Duck", ar: "غوس غوس داك", emoji: "🦆", cat: "pc", price: "free", ch: "#🎮・games", col: "#FBBF24",
+    noteAr: "تحقيق وضحك مثل Among Us بأدوار مجنونة ومجانية PC وموبايل", noteEn: "Free social deduction chaos with proximity voice on PC & Mobile",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1568590/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.Gaggle.fun.GooseGooseDuck" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/id1558248707" }
+    ]
+  },
+  {
+    slug: "carx_street", name: "CarX Street", ar: "كار إكس ستريت", emoji: "🚘", cat: "mobile", price: "free", ch: "#🎮・games", col: "#F97316",
+    noteAr: "درفت وعالم مفتوح للسيارات — مجانية على الهاتف ومدفوعة على PC", noteEn: "Open-world street racing & drift — free on Mobile, PC edition on Steam",
+    links: [
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.carxtech.sr" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/id1458863319" },
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1114150/" }
+    ]
+  },
+  {
+    slug: "pubg_pc", name: "PUBG: BATTLEGROUNDS", ar: "ببجي ستيم (PC)", emoji: "🪖", cat: "pc", price: "free", ch: "#🪂・pubg-mobile-chat", col: "#F59E0B",
+    noteAr: "باتل رويال ببجي الأصلية مجانية للكمبيوتر على Steam", noteEn: "Free-to-play PC Battle Royale original on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/578080/" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://pubg.com/" }
+    ]
+  },
+  {
+    slug: "the_finals", name: "THE FINALS", ar: "ذا فاينلز", emoji: "💥", cat: "pc", price: "free", ch: "#🎮・games", col: "#EF4444",
+    noteAr: "أكشن وتدمير خرائط بالكامل أونلاين مجاناً على PC", noteEn: "Free destructible-arena team shooter on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/2073850/" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.reachthefinals.com/" }
+    ]
+  },
+  {
+    slug: "schedule_i", name: "Schedule I", ar: "سكيجول 1", emoji: "💼", cat: "pc", price: "paid", ch: "#🎮・games", col: "#22C55E",
+    noteAr: "أشهر لعبة Co-op محاكاة وبناء إمبراطورية مع الأصدقاء على PC", noteEn: "Hit co-op open-world empire builder on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/3164500/" }
+    ]
+  },
+  {
+    slug: "liars_bar", name: "Liar's Bar", ar: "حانة الكذابين", emoji: "🎲", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EAB308",
+    noteAr: "خداع وروليت روسي بالفويس — مشهورة جداً على PC (ومتاحة مجاناً للموبايل)", noteEn: "Viral multiplayer bluffing & Russian roulette — PC Steam & mobile card version",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/3097560/" },
+      { type: "google_play", labelAr: "Google Play (بحث)", labelEn: "Google Play (Search)", url: "https://play.google.com/store/search?q=Liars+Bar+Curve+Animation&c=apps" }
+    ]
+  },
+  {
+    slug: "lockdown_protocol", name: "LOCKDOWN Protocol", ar: "لوكداون بروتوكول", emoji: "🚨", cat: "pc", price: "paid", ch: "#🎮・games", col: "#FB7185",
+    noteAr: "لعبة خيانة ومهام منظور أول بالفويس مع السكواد (نسخة 3D من Among Us)", noteEn: "First-person 3D social deduction & squad tasks on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/2780980/" }
+    ]
+  },
+  {
+    slug: "content_warning", name: "Content Warning", ar: "كونتنت وورنينغ", emoji: "📹", cat: "pc", price: "paid", ch: "#🎮・games", col: "#FDE047",
+    noteAr: "صوّر أصدقاءك مع الوحوش وانشر المقطع لجمع المشاهدات!", noteEn: "Co-op horror filming chaos with your squad on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/2881650/" }
+    ]
+  },
+  {
+    slug: "devour", name: "DEVOUR", ar: "ديفور", emoji: "🕯️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#DC2626",
+    noteAr: "رعب تعاوني 1-4 لاعبين خفيف جداً وسهرات صراخ مضمونة", noteEn: "Lightweight 1–4 player co-op survival horror on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1274570/" }
+    ]
+  },
+  {
+    slug: "escape_the_backrooms", name: "Escape the Backrooms", ar: "الهروب من الباكرومز", emoji: "🚪", cat: "pc", price: "paid", ch: "#🎮・games", col: "#FACC15",
+    noteAr: "استكشاف متاهات الباكرومز وهروب أونلاين مع السكواد", noteEn: "Co-op Backrooms horror exploration across 20+ levels",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1943950/" }
+    ]
+  },
+  {
+    slug: "buckshot_roulette", name: "Buckshot Roulette", ar: "باكشوت روليت", emoji: "🔫", cat: "pc", price: "paid", ch: "#🎮・games", col: "#A3E635",
+    noteAr: "تحدي روليت بالبندقية وتشتغل على أي جهاز أونلاين", noteEn: "Tabletop shotgun roulette horror — runs on any PC",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/2835570/" }
+    ]
+  },
+  {
+    slug: "pummel_party", name: "Pummel Party", ar: "بامل بارتي", emoji: "🏆", cat: "pc", price: "paid", ch: "#🎮・games", col: "#8B5CF6",
+    noteAr: "ميني غيمز تنافسية وتكسير صداقات لـ 4-8 لاعبين أونلاين", noteEn: "Classic 4–8 player online & local party board minigames",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/880940/" }
+    ]
+  },
+  {
+    slug: "human_fall_flat", name: "Human Fall Flat", ar: "هيومان فول فلات", emoji: "🤸", cat: "pc", price: "paid", ch: "#🎮・games", col: "#60A5FA",
+    noteAr: "ألغاز مضحكة بفيزياء غريبة — متوفرة للـ PC والموبايل", noteEn: "Hilarious physics co-op puzzle platformer on PC & Mobile",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/477160/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.and.games505.humanfallflat" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/id1438091392" }
+    ]
+  },
+  {
+    slug: "gta_sa", name: "GTA: San Andreas", ar: "قراند سان أندرياس", emoji: "🌴", cat: "pc", price: "paid", ch: "#🌴・gta-v-chat", col: "#22C55E",
+    noteAr: "الأسطورة الكلاسيكية للأونلاين وطور القصة — متوفرة للـ PC والموبايل", noteEn: "Iconic open-world classic on PC Steam, Android & iOS",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1547000/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.rockstargames.gtasa" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/id763692274" }
+    ]
+  },
+  {
+    slug: "subnautica", name: "Subnautica", ar: "سابنوتيكا", emoji: "🌊", cat: "pc", price: "paid", ch: "#🎮・games", col: "#06B6D4",
+    noteAr: "بقاء واستكشاف أعماق المحيط — متوفرة على Steam والهاتف", noteEn: "Underwater survival adventure — PC Steam, Android & iOS",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/264710/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.unknownworlds.subnautica" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/id6478639011" }
+    ]
+  },
+  {
+    slug: "dead_cells", name: "Dead Cells", ar: "ديد سيلز", emoji: "⚔️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F43F5E",
+    noteAr: "أكشن روغلايك سريعة وخفيفة جداً — تشتغل على أي PC أو موبايل", noteEn: "Critically acclaimed lightweight roguelite on PC & Mobile",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/588650/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.playdigious.deadcells.mobile" },
+      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/id1389752090" }
+    ]
+  },
+  {
+    slug: "the_forest", name: "The Forest", ar: "ذا فورست", emoji: "🌲", cat: "pc", price: "paid", ch: "#🎮・games", col: "#16A34A",
+    noteAr: "بقاء وبناء في الغابة وكهوف الرعب Co-op لـ 8 لاعبين (خفيفة)", noteEn: "Classic 8-player co-op forest & cave survival on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/242760/" }
+    ]
+  },
+  {
+    slug: "sons_of_the_forest", name: "Sons Of The Forest", ar: "أبناء الغابة", emoji: "🪓", cat: "pc", price: "paid", ch: "#🎮・games", col: "#4ADE80",
+    noteAr: "الجزء الثاني المطور بجرافيك واقعي وبقاء تعاوني ضخم", noteEn: "Next-gen co-op open-world survival horror sequel on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1326470/" }
+    ]
+  },
+  {
+    slug: "raft", name: "Raft", ar: "رافت", emoji: "🛟", cat: "pc", price: "paid", ch: "#🎮・games", col: "#0EA5E9",
+    noteAr: "ابنِ قاربك مع السكواد ونجُ في وسط المحيط على Steam", noteEn: "Relaxing yet thrilling co-op ocean raft survival on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/648800/" }
+    ]
+  },
+  {
+    slug: "ranch_simulator", name: "Ranch Simulator", ar: "محاكي المزرعة", emoji: "🚜", cat: "pc", price: "paid", ch: "#🎮・games", col: "#CA8A04",
+    noteAr: "محاكي بناء المزرعة والصيد والعمل الجماعي أونلاين", noteEn: "Co-op farming, building & hunting simulator on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1119730/" }
+    ]
+  },
+  {
+    slug: "supermarket_sim", name: "Supermarket Simulator", ar: "محاكي السوبرماركت", emoji: "🛒", cat: "pc", price: "paid", ch: "#🎮・games", col: "#34D399",
+    noteAr: "أدر متجرك بالكامل من الصفر — خفيفة ومحبوبة للبثوث", noteEn: "Addictive first-person retail shop simulator on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/2670630/" }
+    ]
+  },
+  {
+    slug: "project_zomboid", name: "Project Zomboid", ar: "بروجكت زومبويد", emoji: "🧠", cat: "pc", price: "paid", ch: "#🎮・games", col: "#65A30D",
+    noteAr: "أعمق لعبة بقاء زومبي أونلاين ومودات وتعمل على أي جهاز", noteEn: "Ultra-deep co-op zombie survival sandbox on any PC",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/108600/" }
+    ]
+  },
+  {
+    slug: "it_takes_two", name: "It Takes Two", ar: "إت تيكس تو", emoji: "💞", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F472B6",
+    noteAr: "أفضل لعبة Co-op لشخصين (تشمل Friend's Pass مجاناً للثاني)", noteEn: "GOTY 2-player co-op adventure (Friend's Pass included on Steam)",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1426210/" }
+    ]
+  },
+  {
+    slug: "a_way_out", name: "A Way Out", ar: "أ واي أوت", emoji: "🚔", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F97316",
+    noteAr: "الهروب من السجن لشخصين بقصة سينمائية وتعاوني كامل", noteEn: "2-player co-op prison break cinematic thriller on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1222700/" }
+    ]
+  },
+  {
+    slug: "assetto_corsa", name: "Assetto Corsa", ar: "أسيتو كورسا", emoji: "🏁", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EF4444",
+    noteAr: "ملك سيرفرات الـ No Hesi والدرفت والمودات الواقعية للـ PC", noteEn: "The king of No Hesi traffic servers, drifting & mods on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/244210/" }
+    ]
+  },
+  {
+    slug: "nfs_heat", name: "Need for Speed Heat", ar: "نيد فور سبيد هيت", emoji: "🔥", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EC4899",
+    noteAr: "سباقات ليلية ومطاردات شرطة وتعديل سيارات خرافي", noteEn: "High-speed street racing & police chases on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1222680/" }
+    ]
+  },
+  {
+    slug: "portal_2", name: "Portal 2", ar: "بورتال 2", emoji: "🌀", cat: "pc", price: "paid", ch: "#🎮・games", col: "#38BDF8",
+    noteAr: "أسطورة الألغاز الفردية والتعاونية لشخصين — خفيفة على كل الأجهزة", noteEn: "Masterpiece co-op & solo sci-fi puzzle game on any PC",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/620/" }
+    ]
+  },
+  {
+    slug: "dying_light", name: "Dying Light", ar: "داينغ لايت", emoji: "🔦", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F59E0B",
+    noteAr: "باركور وبقاء زومبي Co-op مع 4 أصدقاء في مدينة مفتوحة", noteEn: "4-player co-op parkour zombie survival classic on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/239140/" }
+    ]
+  },
+  {
+    slug: "payday_2", name: "PAYDAY 2", ar: "باي داي 2", emoji: "🎭", cat: "pc", price: "paid", ch: "#🎮・games", col: "#2563EB",
+    noteAr: "سرقة بنوك ومهمات خطط وتنفيذ Co-op مع 4 لاعبين", noteEn: "Classic 4-player co-op bank heist FPS on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/218620/" }
+    ]
+  },
+  {
+    slug: "ark_survival", name: "ARK: Survival Evolved", ar: "آرك سرفايفل", emoji: "🦖", cat: "pc", price: "paid", ch: "#🎮・games", col: "#14B8A6",
+    noteAr: "ترويض الديناصورات وبناء القبائل أونلاين مع السيرفر", noteEn: "Dinosaur taming & tribe multiplayer survival on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/346110/" }
+    ]
+  },
+  {
+    slug: "witcher_3", name: "The Witcher 3: Wild Hunt", ar: "ذا ويتشر 3", emoji: "🐺", cat: "pc", price: "paid", ch: "#🎮・games", col: "#DC2626",
+    noteAr: "أحد أعظم ألعاب القصة وعالم مفتوح RPG عبر التاريخ", noteEn: "Award-winning open-world dark fantasy RPG on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/292030/" }
+    ]
+  },
+  {
+    slug: "god_of_war", name: "God of War", ar: "غود أوف وور", emoji: "🪓", cat: "pc", price: "paid", ch: "#🎮・games", col: "#60A5FA",
+    noteAr: "ملحمة كريتوس الأسطورية بنسخة PC احترافية على Steam", noteEn: "Acclaimed action-adventure epic on PC via Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/1593500/" }
+    ]
+  },
+  {
+    slug: "re4_remake", name: "Resident Evil 4", ar: "ريزدنت إيفل 4 ريميك", emoji: "🧟", cat: "pc", price: "paid", ch: "#🎮・games", col: "#991B1B",
+    noteAr: "ريميك أسطورة الرعب والأكشن بجرافيك جبار على Steam", noteEn: "Modern survival horror action remake on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/2050650/" }
     ]
   }
 ];

@@ -27,9 +27,11 @@
     return true;
   }
 
-  // ---- 0. Shared Zero-429 Live Voice Provider (local live-state.json + safe Discord widget + embedded fallback) ----
+  // ---- 0. Shared Zero-429 Live Voice Provider (local live-state.json + optional GitHub Gist Cloud + Discord widget+invite fallback) ----
   const WD_CACHE_KEY = "eclipse_widget_cache_v2";
   const WD_BACKOFF_KEY = "eclipse_widget_backoff_until";
+  const GIST_CACHE_KEY = "eclipse_gist_live_v1";
+  const INV_CACHE_KEY = "eclipse_invite_cache_v1";
   let _inflightVoice = null;
 
   function _readJsonLS(k) {
@@ -39,20 +41,39 @@
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
   }
 
+  async function _fetchTimeout(url, opts = {}, ms = 5000) {
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), ms);
+    try {
+      return await fetch(url, { ...opts, signal: ctrl.signal });
+    } finally {
+      clearTimeout(tm);
+    }
+  }
+
+  function _applyCloudGuildMeta(meta) {
+    if (!meta || typeof meta !== "object") return;
+    const prev = window.ECLIPSE_GUILD_DATA || {};
+    window.ECLIPSE_GUILD_DATA = {
+      ...prev,
+      ...meta,
+      voiceSnapshot: prev.voiceSnapshot,
+    };
+    window.dispatchEvent(new CustomEvent("eclipse:guildmeta", { detail: window.ECLIPSE_GUILD_DATA }));
+  }
+
   window.__eclipseGetLiveVoice = async function (forceWidget = false) {
     if (_inflightVoice) return _inflightVoice;
     _inflightVoice = (async () => {
       const fallback = window.ECLIPSE_GUILD_DATA?.voiceSnapshot || null;
+      const isLocalOrigin = location.hostname === "127.0.0.1" || location.hostname === "localhost";
       let botSnap = null;
 
       // 1. Try same-origin live-state.json (written within ~150ms on event & every 2s by cogs/web_sync.py)
       if (location.protocol.startsWith("http")) {
         try {
           const t0 = performance.now();
-          const ctrl = new AbortController();
-          const tm = setTimeout(() => ctrl.abort(), 3000);
-          const r = await fetch(`./live-state.json?t=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
-          clearTimeout(tm);
+          const r = await _fetchTimeout(`./live-state.json?t=${Date.now()}`, { cache: "no-store" }, 3000);
           if (r.ok) {
             const j = await r.json();
             if (j && Array.isArray(j.channels)) {
@@ -65,52 +86,153 @@
 
       const effectiveBot = (botSnap && (!fallback || (botSnap.generatedAt || 0) >= (fallback.generatedAt || 0))) ? botSnap : fallback;
       const botAgeMs = effectiveBot?.generatedAt ? (Date.now() - effectiveBot.generatedAt) : Infinity;
+      const gistId = String(cfg.cloudGistId || "").trim();
 
-      // If bot snapshot is fresh (within 3 min), it has 100% of VCs, Bots, Timers & Hours!
+      // Use local bot snapshot directly when running locally & fresh (< 3 min), or when fresh without Cloud Gist configured
+      if (effectiveBot && botAgeMs < 180000 && (isLocalOrigin || !gistId)) {
+        return { ...effectiveBot, _fetchMs: botSnap?._fetchMs ?? 1, _mode: "bot-live" };
+      }
+
+      // 2. Optional Free Real-Time Cloud Sync via GitHub Gist API (ETag 304 = 0 rate limit cost, syncs Invisible VC + Bots live on Netlify!)
+      if (gistId) {
+        const gCached = _readJsonLS(GIST_CACHE_KEY);
+        const gistWait = forceWidget ? 2500 : 8000;
+        const gistBackoff = Number(gCached?.id === gistId ? (gCached?.backoffUntil || 0) : 0);
+        const canPollGist = Date.now() > gistBackoff && (!gCached || gCached.id !== gistId || (Date.now() - (gCached.ts || 0)) > gistWait);
+        let cloudSnap = gCached?.id === gistId ? gCached.data : null;
+        if (gCached?.id === gistId && gCached.guildMeta) {
+          _applyCloudGuildMeta(gCached.guildMeta);
+        }
+
+        if (canPollGist) {
+          try {
+            const t0 = performance.now();
+            const hdrs = gCached?.id === gistId && gCached.etag ? { "If-None-Match": gCached.etag } : {};
+            const r = await _fetchTimeout(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, { headers: hdrs, cache: "no-store" }, 4500);
+            if (r.status === 304 && cloudSnap) {
+              _writeJsonLS(GIST_CACHE_KEY, { ...gCached, ts: Date.now(), backoffUntil: 0 });
+              cloudSnap._fetchMs = Math.max(1, Math.round(performance.now() - t0));
+            } else if (r.status === 403 || r.status === 429) {
+              const resetSec = Number(r.headers.get("X-RateLimit-Reset") || 0);
+              const until = resetSec > 1e9 ? Math.min(Date.now() + 900000, resetSec * 1000) : (Date.now() + 180000);
+              _writeJsonLS(GIST_CACHE_KEY, { ...(gCached || {}), id: gistId, ts: Date.now(), backoffUntil: until });
+            } else if (r.ok) {
+              const gj = await r.json();
+              const nextEtag = r.headers.get("ETag") || gCached?.etag || "";
+              const rawMeta = gj?.files?.["guild-meta.json"]?.content;
+              let nextMeta = gCached?.guildMeta || null;
+              if (rawMeta) {
+                try {
+                  nextMeta = JSON.parse(rawMeta);
+                  _applyCloudGuildMeta(nextMeta);
+                } catch (_) {}
+              }
+              const rawLive = gj?.files?.["live-state.json"]?.content;
+              if (rawLive) {
+                const parsed = JSON.parse(rawLive);
+                if (parsed && Array.isArray(parsed.channels)) {
+                  parsed._fetchMs = Math.max(1, Math.round(performance.now() - t0));
+                  cloudSnap = parsed;
+                }
+              }
+              if (cloudSnap) {
+                _writeJsonLS(GIST_CACHE_KEY, { id: gistId, ts: Date.now(), etag: nextEtag, data: cloudSnap, guildMeta: nextMeta, backoffUntil: 0 });
+              }
+            }
+          } catch (_) {}
+        }
+
+        const cloudAgeMs = cloudSnap?.generatedAt ? (Date.now() - cloudSnap.generatedAt) : Infinity;
+        if (cloudSnap && cloudAgeMs < 300000) {
+          return { ...cloudSnap, _mode: "cloud-gist-live" };
+        }
+      }
+
       if (effectiveBot && botAgeMs < 180000) {
         return { ...effectiveBot, _fetchMs: botSnap?._fetchMs ?? 1, _mode: "bot-live" };
       }
 
-      // 2. Safely check Discord widget.json WITHOUT cache-buster ?cb= (avoids 429 bans!)
+      // 3. Smart Hybrid Discord API Fallback on Netlify (widget.json + invites/?with_counts=true merged every 15s, keeping Bot roster intact)
+      const invCode = String(cfg.inviteCode || "Xsfa9tuRNf").trim();
       const cached = _readJsonLS(WD_CACHE_KEY);
+      const invCached = _readJsonLS(INV_CACHE_KEY);
       const backoffUntil = Number(localStorage.getItem(WD_BACKOFF_KEY) || 0);
-      const canFetchDiscord = Date.now() > backoffUntil && (!cached || (Date.now() - cached.ts) > (forceWidget ? 90000 : 180000));
+      const canFetchDiscord = Date.now() > backoffUntil && (!cached || (Date.now() - cached.ts) > (forceWidget ? 5000 : 15000));
+      const canFetchInvite = !invCached || (Date.now() - invCached.ts) > (forceWidget ? 5000 : 20000);
 
       let widget = cached?.data || null;
-      if (canFetchDiscord) {
-        try {
-          const ctrl = new AbortController();
-          const tm = setTimeout(() => ctrl.abort(), 6000);
-          const r = await fetch(`https://discord.com/api/guilds/${guildId}/widget.json`, { signal: ctrl.signal });
-          clearTimeout(tm);
-          if (r.status === 429) {
-            const raSec = Number(r.headers.get("Retry-After") || 900);
-            const waitMs = Math.min(3600000, Math.max(120000, raSec * 1000));
-            try { localStorage.setItem(WD_BACKOFF_KEY, String(Date.now() + waitMs)); } catch (_) {}
-          } else if (r.ok) {
-            widget = await r.json();
-            _writeJsonLS(WD_CACHE_KEY, { ts: Date.now(), data: widget });
-          }
-        } catch (_) {}
-      }
+      let invData = invCached?.data || null;
+
+      await Promise.all([
+        (async () => {
+          if (!canFetchDiscord) return;
+          try {
+            const r = await _fetchTimeout(`https://discord.com/api/guilds/${guildId}/widget.json`, {}, 5500);
+            if (r.status === 429) {
+              const raSec = Number(r.headers.get("Retry-After") || 600);
+              const waitMs = Math.min(3600000, Math.max(60000, raSec * 1000));
+              _writeJsonLS(WD_BACKOFF_KEY, Date.now() + waitMs);
+            } else if (r.ok) {
+              widget = await r.json();
+              _writeJsonLS(WD_CACHE_KEY, { ts: Date.now(), data: widget });
+            }
+          } catch (_) {}
+        })(),
+        (async () => {
+          if (!canFetchInvite || !invCode) return;
+          try {
+            const r = await _fetchTimeout(`https://discord.com/api/v10/invites/${encodeURIComponent(invCode)}?with_counts=true`, {}, 5000);
+            if (r.ok) {
+              const j = await r.json();
+              if (j && (j.approximate_member_count || j.approximate_presence_count)) {
+                invData = j;
+                _writeJsonLS(INV_CACHE_KEY, { ts: Date.now(), data: j });
+              }
+            }
+          } catch (_) {}
+        })(),
+      ]);
+
+      const realPresence = Math.max(
+        Number(widget?.presence_count || 0),
+        Number(invData?.approximate_presence_count || 0),
+      );
+      const realMembersTotal = Number(invData?.approximate_member_count || 0)
+        || effectiveBot?.members_total
+        || window.ECLIPSE_GUILD_DATA?.membersTotal
+        || 0;
 
       if (widget && Array.isArray(widget.channels)) {
-        // Always enrich Discord widget with bot snapshot metadata (bots, private rooms & cumulative hours)
         if (effectiveBot) {
           const chMap = new Map(widget.channels.map(c => [c.id, c]));
           const wInVc = new Set((widget.members || []).filter(m => m.channel_id).map(m => m.username));
-          const extraMembers = (effectiveBot.members || []).filter(m => (m.is_bot || m.channel_id) && !wInVc.has(m.username));
-          const extraChs = (effectiveBot.channels || []).filter(c => !chMap.has(c.id) && extraMembers.some(m => m.channel_id === c.id));
+          const extraMembers = (effectiveBot.members || []).filter(m => m.channel_id && !wInVc.has(m.username));
+          const mergedMembers = botAgeMs < 300000 ? [...(widget.members || []), ...extraMembers] : (widget.members || []);
+          const extraChs = (effectiveBot.channels || []).filter(c => !chMap.has(c.id) && mergedMembers.some(m => m.channel_id === c.id));
+          const baseBots = (effectiveBot.bots && effectiveBot.bots.length)
+            ? effectiveBot.bots
+            : (botSnap?.bots && botSnap.bots.length)
+              ? botSnap.bots
+              : (effectiveBot.members || []).filter(m => m.is_bot);
           return {
             ...effectiveBot,
             ...widget,
+            presence_count: realPresence || widget.presence_count || 0,
+            members_total: realMembersTotal || effectiveBot.members_total,
             channels: [...widget.channels, ...extraChs],
-            members: botAgeMs < 600000 ? [...(widget.members || []), ...extraMembers] : (widget.members || []),
-            bots: effectiveBot.bots || [],
+            members: mergedMembers,
+            voice_count: mergedMembers.filter(m => m.channel_id).length,
+            bots: baseBots,
+            bots_total_count: effectiveBot.bots_total_count || botSnap?.bots_total_count || baseBots.length,
             _mode: "hybrid-live",
           };
         }
-        return { ...widget, _mode: "discord-widget" };
+        return {
+          ...widget,
+          presence_count: realPresence || widget.presence_count || 0,
+          members_total: realMembersTotal || undefined,
+          _mode: "discord-widget",
+        };
       }
 
       // 3. Clean graceful fallback to bot snapshot (never leave radar blank/error!)
@@ -201,7 +323,7 @@
 
   // ---- 2. Global Command Palette (Ctrl+K / ⌘K) ----
   const GAMES_QUICK = [
-    ["Downhill Domination", "داون هيل", "downhill", "🚵"], ["Chained Together", "تشيند توغيذر", "chained_together", "⛓️"],
+    ["Downhill Domination", "داون هيل", "downhill", "🚵"], ["Gaming VPN (Roblox)", "VPN للألعاب وروبلوكس", "gaming_vpn", "🛡️"], ["Chained Together", "تشيند توغيذر", "chained_together", "⛓️"],
     ["BeamNG.drive", "بيم إن جي", "beamng_drive", "🚙"], ["Euro Truck Simulator 2", "محاكي الشاحنات 2", "euro_truck_sim_2", "🚛"],
     ["Brawlhalla", "براولهالا", "brawlhalla", "🥊"], ["Deep Rock Galactic", "ديب روك", "deep_rock_galactic", "⛏️"],
     ["Unturned", "أنتيرند", "unturned", "🧟"], ["Garry's Mod", "غاريز مود", "garrys_mod", "🔧"],
@@ -219,16 +341,53 @@
     ["R.E.P.O.", "ريبو", "repo", "🤖"], ["Elden Ring", "إلدن رينغ", "elden_ring", "💍"],
     ["Left 4 Dead 2", "ليفت فور ديد", "l4d2", "🧟"], ["Forza Horizon", "فورزا", "forza_horizon", "🏎️"],
     ["EA FC / FIFA", "فيفا", "fifa", "⚽"], ["Among Us", "أمونغ أس", "among_us", "🔪"],
+    ["Delta Force", "دلتا فورس", "delta_force", "🪖"], ["Wuthering Waves", "وذرينغ ويفز", "wuthering_waves", "🌊"],
+    ["Goose Goose Duck", "غوس غوس داك", "goose_goose_duck", "🦆"], ["CarX Street", "كار إكس ستريت", "carx_street", "🚘"],
+    ["PUBG: BATTLEGROUNDS", "ببجي ستيم", "pubg_pc", "🪖"], ["THE FINALS", "ذا فاينلز", "the_finals", "💥"],
+    ["Schedule I", "سكيجول 1", "schedule_i", "💼"], ["Liar's Bar", "حانة الكذابين", "liars_bar", "🎲"],
+    ["LOCKDOWN Protocol", "لوكداون بروتوكول", "lockdown_protocol", "🚨"], ["Content Warning", "كونتنت وورنينغ", "content_warning", "📹"],
+    ["DEVOUR", "ديفور", "devour", "🕯️"], ["Escape the Backrooms", "الباكرومز", "escape_the_backrooms", "🚪"],
+    ["Buckshot Roulette", "باكشوت روليت", "buckshot_roulette", "🔫"], ["Pummel Party", "بامل بارتي", "pummel_party", "🏆"],
+    ["Human Fall Flat", "هيومان فول فلات", "human_fall_flat", "🤸"], ["GTA: San Andreas", "قراند سان أندرياس", "gta_sa", "🌴"],
+    ["Subnautica", "سابنوتيكا", "subnautica", "🌊"], ["Dead Cells", "ديد سيلز", "dead_cells", "⚔️"],
+    ["The Forest", "ذا فورست", "the_forest", "🌲"], ["Sons Of The Forest", "أبناء الغابة", "sons_of_the_forest", "🪓"],
+    ["Raft", "رافت", "raft", "🛟"], ["Ranch Simulator", "محاكي المزرعة", "ranch_simulator", "🚜"],
+    ["Supermarket Simulator", "محاكي السوبرماركت", "supermarket_sim", "🛒"], ["Project Zomboid", "بروجكت زومبويد", "project_zomboid", "🧠"],
+    ["It Takes Two", "إت تيكس تو", "it_takes_two", "💞"], ["A Way Out", "أ واي أوت", "a_way_out", "🚔"],
+    ["Assetto Corsa", "أسيتو كورسا", "assetto_corsa", "🏁"], ["Need for Speed Heat", "نيد فور سبيد هيت", "nfs_heat", "🔥"],
+    ["Portal 2", "بورتال 2", "portal_2", "🌀"], ["Dying Light", "داينغ لايت", "dying_light", "🔦"],
+    ["PAYDAY 2", "باي داي 2", "payday_2", "🎭"], ["ARK: Survival Evolved", "آرك سرفايفل", "ark_survival", "🦖"],
+    ["The Witcher 3", "ذا ويتشر 3", "witcher_3", "🐺"], ["God of War", "غود أوف وور", "god_of_war", "🪓"],
+    ["Resident Evil 4", "ريزدنت إيفل 4", "re4_remake", "🧟"],
+  ];
+
+  const WEB_TOOLS_QUICK = [
+    ["Hatch Triage (tria.ge)", "فحص الملفات والروابط بالذكاء والـ Sandbox", "https://tria.ge/", "🧪"],
+    ["Portmap.io", "فتح البورتات للسيرفرات عبر VPN مجاناً", "https://portmap.io/register", "🔌"],
+    ["HackerAI", "مساعد ذكاء اصطناعي للأمن السيبراني وPentesting", "https://hackerai.co/", "🕵️"],
+    ["Google Antigravity IDE", "بيئة التطوير بالوكلاء الأذكياء من Google", "https://antigravity.google/product/antigravity-ide/", "🚀"],
+    ["Qoder Docs", "توثيق منصة Qoder البرمجية الذكية", "https://qoder.mintlify.app/", "📘"],
+    ["roadmap.sh", "خرائط تعلّم البرمجة والسايبر والـ AI", "https://roadmap.sh/", "🗺️"],
+    ["DroosOnline Touch Typing", "تعلّم الكتابة السريعة دون النظر للكيبورد", "https://droosonline.com/%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9-%D8%AF%D9%88%D9%86-%D8%A7%D9%84%D9%86%D8%B8%D8%B1-%D9%84%D9%84%D9%83%D9%8A%D8%A8%D9%88%D8%B1%D8%AF-%D9%88%D8%A3/", "⌨️"],
+    ["TikFinity Overlays", "مؤثرات وإضافات بثوث TikTok Live على OBS", "https://tikfinity.com/app/overlays", "🎥"],
+    ["MyInstants DZ", "أصوات وميمز جزائرية فورية للبثوث والديسكورد", "https://www.myinstants.com/en/index/dz/", "🔊"],
+    ["ElevenLabs", "توليد واستنساخ الأصوات بالذكاء الاصطناعي", "https://elevenlabs.io/app/sign-in", "🎙️"],
+    ["Gofile", "رفع ومشاركة الملفات الكبيرة مجاناً", "https://gofile.io/", "☁️"],
+    ["noTube", "تحميل وتحويل فيديوهات MP3 و MP4", "https://notube.net/ar/youtube-app-486", "🎬"],
+    ["FileCR", "مكتبة البرامج والتطبيقات الكاملة مجاناً", "https://filecr.com/home/", "💽"],
+    ["uBlock Origin Lite", "إضافة Chrome لحظر الإعلانات والتتبع", "https://chromewebstore.google.com/detail/ddkjiahejlhfcafbddmgiahcphecmpfh?utm_source=item-share-cb", "🛑"],
+    ["Volume Master", "إضافة Chrome لرفع صوت التبويب حتى 600%", "https://chromewebstore.google.com/detail/jghecgabfgfdldnmbfkhmffcabddioke?utm_source=item-share-cb", "📣"],
   ];
 
   function buildItems() {
     const items = [
       // Pages
       { ico: "🏠", g: "Pages", t: isEn() ? "Home Page" : "الصفحة الرئيسية", s: "index.html • Alt+1", href: "index.html" },
-      { ico: "⬇️", g: "Pages", t: isEn() ? "Game Downloads (64)" : "تحميل الألعاب (64 لعبة)", s: "downloads.html • Alt+2", href: "downloads.html" },
+      { ico: "⬇️", g: "Pages", t: isEn() ? "Game Downloads (100)" : "تحميل الألعاب (100 لعبة وأداة)", s: "downloads.html • Alt+2", href: "downloads.html" },
       { ico: "🎬", g: "Pages", t: isEn() ? "Anime, Manhwa & Watch Party" : "الأنمي والمانهوا والمشاهدة", s: "media.html • Alt+3", href: "media.html" },
-      { ico: "🔴", g: "Pages", t: isEn() ? "Live Streams & Socials" : "اللايفات والحسابات", s: "live.html • Alt+4", href: "live.html" },
-      { ico: "🖥️", g: "Pages", t: isEn() ? "PC Builds, Setups & Pro Tips" : "التجميعات، السيت أب والنصائح", s: "setups.html • Alt+5", href: "setups.html" },
+      { ico: "🖥️", g: "Pages", t: isEn() ? "PC Builds, Setups & Pro Tips" : "التجميعات، السيت أب والنصائح", s: "setups.html • Alt+4", href: "setups.html" },
+      { ico: "🌐", g: "Pages", t: isEn() ? "Pro Websites & Tools (15)" : "مكتبة المواقع والأدوات (15)", s: "tools.html • Alt+5", href: "tools.html" },
+      { ico: "🔴", g: "Pages", t: isEn() ? "Live Streams & Socials" : "اللايفات والحسابات", s: "live.html • Alt+6", href: "live.html" },
       // Owner Personal Links FIRST
       { ico: "🟢", g: "Owner", t: "Kick — steexff (Live)", s: "kick.com/steexff", href: kickUrl, ext: true },
       { ico: "🔴", g: "Owner", t: "TikTok — @steexb1 (Live)", s: "Personal live account", href: ttUrl, ext: true },
@@ -257,6 +416,9 @@
     for (const [en, ar, slug, ico] of GAMES_QUICK) {
       items.push({ ico, g: "Games", t: `${en} — ${ar}`, s: isEn() ? "Official download" : "رابط التحميل الرسمي", href: `downloads.html#${slug}` });
     }
+    for (const [nm, desc, url, ico] of WEB_TOOLS_QUICK) {
+      items.push({ ico, g: "WebTools", t: nm, s: desc, href: url, ext: true });
+    }
     return items;
   }
 
@@ -279,7 +441,7 @@
         <div class="cmdk-foot">
           <span>↑↓ ${isEn() ? "Navigate" : "تنقل"}</span>
           <span>↵ ${isEn() ? "Open" : "فتح"}</span>
-          <span>Alt+1..4 ${isEn() ? "Pages" : "الصفحات"}</span>
+          <span>Alt+1..6 ${isEn() ? "Pages" : "الصفحات"}</span>
         </div>
       </div>
     `;
@@ -334,7 +496,7 @@
 
   function openPalette() {
     ensureModal();
-    input.placeholder = isEn() ? "Search pages, 64 games, rooms, themes..." : "ابحث في الصفحات، الـ 64 لعبة، الرومات، الثيمات...";
+    input.placeholder = isEn() ? "Search pages, 100 games & VPN, rooms, themes..." : "ابحث في الصفحات، الـ 100 لعبة، الرومات، الثيمات...";
     input.value = "";
     activeIdx = 0;
     modal.hidden = false;
@@ -378,7 +540,7 @@
       return;
     }
     if (e.altKey && !e.ctrlKey && !e.metaKey) {
-      const map = { "1": "index.html", "2": "downloads.html", "3": "media.html", "4": "live.html", "5": "setups.html" };
+      const map = { "1": "index.html", "2": "downloads.html", "3": "media.html", "4": "setups.html", "5": "tools.html", "6": "live.html" };
       if (map[e.key]) {
         e.preventDefault();
         window.location.href = map[e.key];

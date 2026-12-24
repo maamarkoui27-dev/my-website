@@ -1,7 +1,7 @@
 // ECLIPSE EC — Live Discord Server Radar (All VCs, Bots, Millisecond Live Timers, Cumulative Voice Hours & Hall of Fame)
 (function () {
   const cfg = window.ECLIPSE_CONFIG || {};
-  const gData = window.ECLIPSE_GUILD_DATA || { staff: [], topXp: [], allLevels: [] };
+  let gData = window.ECLIPSE_GUILD_DATA || { staff: [], topXp: [], allLevels: [] };
   const guildId = cfg.guildId || "1348700932367454249";
   const inviteUrl = cfg.socials?.discord?.url || "https://discord.gg/Xsfa9tuRNf";
 
@@ -372,7 +372,19 @@
   }
 
   // Full Members Levels + Cumulative Voice Hours Leaderboard
+  function lurkrNextXp(currentLevel) {
+    const lc = gData?.lurkrConfig || {};
+    const curve = Array.isArray(lc.xpCurve) && lc.xpCurve.length >= 2 ? lc.xpCurve : [150, -100, 50];
+    const n = Math.max(1, Number(currentLevel || 0) + 1);
+    let total = 0;
+    for (let i = 0; i < curve.length; i++) {
+      total += Number(curve[i] || 0) * Math.pow(n, i);
+    }
+    return Math.max(100, Math.round(total));
+  }
+
   function renderHallOfFame(filterQuery = "") {
+    gData = window.ECLIPSE_GUILD_DATA || gData;
     const podium = document.getElementById("hofPodium");
     const list = document.getElementById("hofList");
     const metaEl = document.getElementById("hofMeta");
@@ -393,7 +405,7 @@
     podium.innerHTML = order.map((m, idx) => {
       const rk = ranks[idx];
       const crown = rk === 1 ? "👑" : rk === 2 ? "🥈" : "🥉";
-      const nextXp = m.nextXp || Math.max(100, m.level * 100);
+      const nextXp = m.nextXp || lurkrNextXp(m.level);
       const pct = typeof m.pct === "number" ? m.pct : Math.min(100, Math.round((m.xp / nextXp) * 100));
       const vHrs = m.voiceHours ? ` • ⏳ ${m.voiceHours}h` : "";
       return `<div class="hof-spot place-${rk}">
@@ -407,9 +419,13 @@
     }).join("");
 
     if (metaEl) {
+      const isLurkrLive = gData?.lurkrConfig?.source === "lurkr-api" || sortedLevels.some(x => x.source === "lurkr");
+      const modeTag = isLurkrLive
+        ? (isEn() ? "🏆 Lurkr Live Sync" : "🏆 مزامنة Lurkr مباشرة")
+        : (isEn() ? "📐 Lurkr XP Curve" : "📐 حساب Lurkr");
       metaEl.textContent = isEn()
-        ? `${sortedLevels.length} Ranked Members • Updated ${gData.updatedAt || "recently"}`
-        : `${sortedLevels.length} عضو مصنّف • آخر تحديث: ${gData.updatedAt || "حديثاً"}`;
+        ? `${sortedLevels.length} Ranked Members • ${modeTag} • ${gData.updatedAt || "recently"}`
+        : `${sortedLevels.length} عضو مصنّف • ${modeTag} • ${gData.updatedAt || "حديثاً"}`;
     }
 
     if (list) {
@@ -422,10 +438,11 @@
         return;
       }
       list.innerHTML = rows.map(({ m, rank }) => {
-        const nextXp = m.nextXp || Math.max(100, m.level * 100);
+        const nextXp = m.nextXp || lurkrNextXp(m.level);
         const pct = typeof m.pct === "number" ? m.pct : Math.min(100, Math.round((m.xp / nextXp) * 100));
         const badge = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
         const vhTxt = fmtHoursCompact((m.voiceSeconds || 0) * 1000);
+        const msgPill = m.messageCount ? `<span class="hof-msg-pill mono-num" title="Lurkr Messages">💬 ${Number(m.messageCount).toLocaleString()}</span>` : "";
         return `<div class="hof-row${rank <= 3 ? " is-top3" : ""}">
           <span class="hof-num">${badge}</span>
           <img src="${esc(m.avatar)}" alt="${esc(m.name)}" loading="lazy" width="38" height="38" />
@@ -433,6 +450,7 @@
             <div class="hof-user-line">
               <strong>${esc(m.name)}</strong>
               ${m.role ? `<span class="hof-role sm" style="--rc:${esc(m.roleCol || "#a78bfa")}">${esc(m.role)}</span>` : ""}
+              ${msgPill}
               <span class="hof-vh-pill mono-num" title="${isEn() ? "Total Voice Hours" : "ساعات التواجد بالفويس"}">⏳ ${vhTxt}</span>
             </div>
             <div class="hof-xp-track sm"><div class="hof-xp-fill" style="width:${pct}%"></div></div>
@@ -465,9 +483,13 @@
       if (lastWidget) renderWidget(lastWidget);
       renderHallOfFame(document.getElementById("hofSearch")?.value || "");
     };
+    window.addEventListener("eclipse:guildmeta", () => {
+      renderHallOfFame(document.getElementById("hofSearch")?.value || "");
+    });
 
-    // Instant 1s polling on HTTP (reads local atomic live-state.json written every ~150ms–2s by bot) + 50ms ms-timer ticker!
-    const pollMs = location.protocol.startsWith("http") ? 1000 : 15000;
+    // Instant 1s polling on local bot server, 8s polling on Cloud Gist / Netlify CDN + 50ms ms-timer ticker!
+    const isLocalHost = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+    const pollMs = isLocalHost ? 1000 : 8000;
     refreshTimer = setInterval(() => {
       if (!document.hidden) fetchLiveWidget(false);
     }, pollMs);

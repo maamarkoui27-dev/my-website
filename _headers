@@ -21,3 +21,9 @@
 
 /guild-data.js
   Cache-Control: no-cache, no-store, must-revalidate
+
+/site-config.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/downloads-data.js
+  Cache-Control: no-cache, no-store, must-revalidate

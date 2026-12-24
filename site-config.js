@@ -5,7 +5,10 @@ window.ECLIPSE_CONFIG = {
   serverName: "𝑬𝑪𝑳𝑰𝑷𝑺𝑬 𝑬𝑪 🌑",
   siteUrl: "https://eclipse-ec.netlify.app/",
   guildId: "1348700932367454249",
+  clientId: "1504946038656467014",
   inviteCode: "Xsfa9tuRNf",
+  // اختياري: ضع ID الـ Gist هنا بعد إعداده في .env لكي يظهر Netlify 100% من الأعضاء والبوتات لحظياً
+  cloudGistId: "",
   guildIconUrl: "https://cdn.discordapp.com/icons/1348700932367454249/a_236eb44ec5dc51ab7a40125be93cfc60.gif?size=1024",
   fallbackMembers: 356,
   fallbackOnline: 60,
@@ -14,7 +17,7 @@ window.ECLIPSE_CONFIG = {
   channelCount: 129,
   categoryCount: 26,
   roleCount: 73,
-  totalGamesCount: 64,
+  totalGamesCount: 100,
   guildChannels: {
     photos: "1584232644319641702",
     anime: "1584232646584701051",

@@ -120,21 +120,28 @@
       navDownloadsTab: "⬇️ التحميلات",
       navMediaTab: "🎬 الميديا",
       navSetupsTab: "🖥️ التجميعات",
+      navWebToolsTab: "🌐 المواقع",
       navLiveTab: "🔴 اللايفات",
       ribbonText: "🚀 وصلنا LV.3 (24 بوست) و 356 عضو! شاهد لايفات steex.b1 على Kick & TikTok",
       ribbonDl: "⬇️ التحميلات",
       ribbonMedia: "🎬 الميديا",
+      ribbonTools: "🌐 المواقع",
       ribbonLive: "🔴 اللايفات",
       switchDlTitle: "صفحة تحميل الألعاب",
-      switchDlSub: "روابط رسمية ومباشرة لكل الـ 64 لعبة ومن وين تحمّلها",
+      switchDlSub: "روابط رسمية ومباشرة لكل الـ 100 لعبة وأداة ومن وين تحمّلها",
       switchMediaTitle: "الأنمي والمانهوا والمشاهدة",
       switchMediaSub: "ترشيحات + مفضلتك + غرف Watch Party",
+      switchSetupsTitle: "التجميعات ونصائح المحترفين",
+      switchSetupsSub: "شارك جهازك + توازن القطع وإعدادات البث",
+      switchToolsTitle: "مكتبة المواقع والأدوات (15)",
+      switchToolsSub: "5 أقسام: أمان Sandbox، بورتات، AI، بثوث وإضافات كروم",
       switchLiveTitle: "صفحة اللايفات والحسابات",
       switchLiveSub: "مشغّل Kick المباشر وحسابات steex.b1",
       dockHome: "الرئيسية",
-      dockDl: "التحميلات",
+      dockDl: "الألعاب",
       dockMedia: "الميديا",
       dockSetups: "التجميعات",
+      dockTools: "المواقع",
       dockLive: "اللايفات",
       statChannels: "قناة وغرفة صوتية",
       statBoosts: "24 بوست للسيرفر",
@@ -297,21 +304,28 @@
       navDownloadsTab: "⬇️ Downloads",
       navMediaTab: "🎬 Media",
       navSetupsTab: "🖥️ Setups",
+      navWebToolsTab: "🌐 Websites",
       navLiveTab: "🔴 Live",
       ribbonText: "🚀 Now LV.3 (24 Boosts) & 356 Members! Catch steex.b1 Live on Kick & TikTok",
       ribbonDl: "⬇️ Downloads",
       ribbonMedia: "🎬 Media",
+      ribbonTools: "🌐 Websites",
       ribbonLive: "🔴 Live",
       switchDlTitle: "Game Downloads Page",
-      switchDlSub: "Official & direct links for all 64 games",
+      switchDlSub: "Official & direct links for all 100 games & VPN tools",
       switchMediaTitle: "Anime, Manhwa & Watch Party",
       switchMediaSub: "Curated picks, Watchlist & Watch Party rooms",
+      switchSetupsTitle: "PC Builds & Pro Tips",
+      switchSetupsSub: "Share your PC/Mobile setup & OBS stream calculator",
+      switchToolsTitle: "Pro Websites & Tools Hub (15)",
+      switchToolsSub: "5 sections: Malware Sandbox, Portmap, AI, Stream & Chrome Exts",
       switchLiveTitle: "Live & Socials Page",
       switchLiveSub: "Embedded Kick player & steex.b1 links",
       dockHome: "Home",
-      dockDl: "Downloads",
+      dockDl: "Games",
       dockMedia: "Media",
       dockSetups: "Setups",
+      dockTools: "Websites",
       dockLive: "Live",
       statChannels: "Channels & VCs",
       statBoosts: "24 Server Boosts",
@@ -789,7 +803,7 @@
     const rEl = document.getElementById("statRolesVal");
     if (rEl) rEl.textContent = String(roleTotal);
     const gEl = document.getElementById("statGamesTotalVal");
-    if (gEl) gEl.textContent = String(window.ECLIPSE_GAMES_DOWNLOADS?.length || cfg.totalGamesCount || 64);
+    if (gEl) gEl.textContent = String(window.ECLIPSE_GAMES_DOWNLOADS?.length || cfg.totalGamesCount || 100);
 
     const hBoost = document.getElementById("hlpBoosts");
     if (hBoost) hBoost.textContent = `LV.${tier}`;
@@ -879,7 +893,7 @@
       const raw = sessionStorage.getItem(cacheKey);
       if (raw) {
         const c = JSON.parse(raw);
-        if (c && Date.now() - c.ts < 300000 && c.total) {
+        if (c && Date.now() - c.ts < 20000 && c.total) {
           updateLiveStats(c.total, c.online || liveOnline);
           return;
         }

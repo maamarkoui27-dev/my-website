@@ -47,6 +47,7 @@
     ["🔀 مقسّم الفرق العشوائي (2v2 / 3v3 / 5v5)", "🔀 Random Team Splitter (2v2 / 3v3 / 5v5)"],
     ["🎲 قسّم الفريقين", "🎲 Split Teams"],
     ["📋 نسخ التشكيلة", "📋 Copy Lineup"],
+    ["📊 حاسبة الرتب والـ XP — Lurkr (Lv 0 → 50)", "📊 Rank & XP Calculator — Lurkr (Lv 0 → 50)"],
     ["📊 حاسبة الرتب والـ XP (Lv 1 → 50)", "📊 Rank & XP Calculator (Lv 1 → 50)"],
     ["📊 حاسبة الرتب والـ XP (Lv 0 → 50)", "📊 Rank & XP Calculator (Lv 0 → 50)"],
     ["لفلك الحالي", "Current Lv"],

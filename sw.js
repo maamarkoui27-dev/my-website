@@ -1,5 +1,5 @@
 // ECLIPSE EC — Lightweight Service Worker (instant repeat loads + offline fallback)
-const CACHE_NAME = "eclipse-ec-v23";
+const CACHE_NAME = "eclipse-ec-v32";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const SHELL_ASSETS = [
   "./media.html",
   "./live.html",
   "./setups.html",
+  "./tools.html",
   "./404.html",
   "./styles.css",
   "./manifest.json",
@@ -25,6 +26,7 @@ const SHELL_ASSETS = [
   "./downloads.js",
   "./media.js",
   "./setups.js",
+  "./tools.js",
   "./assets/hero-poster.jpg",
   "./assets/neon-moon.webp",
   "./assets/neon-moon-poster.jpg",
@@ -32,6 +34,7 @@ const SHELL_ASSETS = [
   "./assets/banner-anime.webp",
   "./assets/banner-downloads.webp",
   "./assets/banner-setups.webp",
+  "./assets/banner-tools.webp",
   "./assets/banner-live.webp",
 ];
 
@@ -60,8 +63,14 @@ self.addEventListener("fetch", (event) => {
   // Never cache real-time bot voice/presence feeds or audio byte ranges
   if (url.pathname.endsWith("live-state.json") || url.pathname.endsWith("guild-data.js") || url.pathname.endsWith(".mp3")) return;
 
-  // HTML pages: Network-first so site updates appear immediately
-  if (req.headers.get("accept")?.includes("text/html") || url.pathname.endsWith(".html") || url.pathname === "/") {
+  // HTML pages, site config & game catalog: Network-first so updates appear immediately
+  if (
+    req.headers.get("accept")?.includes("text/html")
+    || url.pathname.endsWith(".html")
+    || url.pathname.endsWith("site-config.js")
+    || url.pathname.endsWith("downloads-data.js")
+    || url.pathname === "/"
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {

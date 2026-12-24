@@ -51,9 +51,11 @@
   const I18N = {
     ar: {
       pageTitle: "التجميعات، السيت أب ونصائح المحترفين — ECLIPSE EC 🌑",
-      navHome: "🏠 الرئيسية", navDl: "⬇️ التحميلات", navMedia: "🎬 الميديا", navLive: "🔴 اللايفات", navSetups: "🖥️ التجميعات", navJoin: "دخول الديسكورد",
+      navHome: "🏠 الرئيسية", navDl: "⬇️ التحميلات", navMedia: "🎬 الميديا", navLive: "🔴 اللايفات", navSetups: "🖥️ التجميعات", navTools: "🌐 المواقع", navJoin: "دخول الديسكورد",
+      navToolsPage: "🌐 مكتبة المواقع والأدوات (15)", navToolsSub: "5 أقسام: أمان، AI، تعلّم، بثوث وإضافات كروم",
+      dockHome: "الرئيسية", dockDl: "الألعاب", dockMedia: "الميديا", dockSetups: "التجميعات", dockTools: "المواقع", dockLive: "اللايفات",
       heroTag: "🖥️ PC Builds • Mobile Setups • Pro Tips", heroTitle: "ركن التجميعات ونصائح المحترفين",
-      heroSub: "شارك مواصفات جهازك أو سيت أب الموبايل مع السكواد، انسخ بطاقتك الجاهزة لديسكورد، وتعرّف على أفضل التجميعات ونصائح رفع الـ FPS!",
+      heroSub: "شارك مواصفات جهازك أو سيت أب الموبايل مع السكواد، انسخ بطاقتك الجاهزة لديسكورد، واحسب التوافق وإعدادات OBS ورفع الـ FPS!",
       shareBadge: "➕ شارك تجميعتك", shareTitle: "حط مواصفات جهازك أو هاتفك هنا",
       shareSub: "تتحفظ تجميعتك في معرضك المحلي وتقدر تنسخها كبطاقة جاهزة ومرتّبة ترسلها في ديسكورد!",
       submitBtn: "🚀 أضف التجميعة للمعرض", fAll: "الكل",
@@ -65,7 +67,9 @@
     },
     en: {
       pageTitle: "PC Builds, Setups & Pro Tips — ECLIPSE EC 🌑",
-      navHome: "🏠 Home", navDl: "⬇️ Downloads", navMedia: "🎬 Media", navLive: "🔴 Live", navSetups: "🖥️ Setups", navJoin: "Join Discord",
+      navHome: "🏠 Home", navDl: "⬇️ Downloads", navMedia: "🎬 Media", navLive: "🔴 Live", navSetups: "🖥️ Setups", navTools: "🌐 Websites", navJoin: "Join Discord",
+      navToolsPage: "🌐 Pro Websites & Tools (15)", navToolsSub: "5 sections: Security, AI, Learning, Streaming & Exts",
+      dockHome: "Home", dockDl: "Games", dockMedia: "Media", dockSetups: "Setups", dockTools: "Websites", dockLive: "Live",
       heroTag: "🖥️ PC Builds • Mobile Setups • Pro Tips", heroTitle: "Builds, Setups & Pro Tips Hub",
       heroSub: "Share your PC or mobile setup, copy a clean formatted card for Discord, check CPU/GPU balance & boost your FPS!",
       shareBadge: "➕ Share Your Setup", shareTitle: "Post Your PC or Phone Specs",
