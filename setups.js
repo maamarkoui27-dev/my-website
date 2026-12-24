@@ -6,28 +6,28 @@
       owner: "💡 تجميعة اقتصادية (~600$)", ownerEn: "💡 Budget Esports Build (~$600)",
       cpu: "Ryzen 5 5500 / i3-12100F", gpu: "RX 6600 8GB • 16GB DDR4",
       monitor: "1080p 144Hz-165Hz • NVMe 512GB", monitorEn: "1080p 144Hz-165Hz • 512GB NVMe",
-      note: "Valorant 240+ FPS • CS2 180+ FPS • Fortnite 160+ FPS", noteEn: "Valorant 240+ FPS • CS2 180+ FPS • Fortnite 160+ FPS", likes: 42
+      note: "Valorant 240+ FPS • CS2 180+ FPS • Fortnite 160+ FPS", noteEn: "Valorant 240+ FPS • CS2 180+ FPS • Fortnite 160+ FPS", likes: 0
     },
     {
       id: "ref_mid", ref: true, plat: "pc", img: "assets/setups/mid.webp",
       owner: "🔥 تجميعة متوسطة ممتازة (~1,100$)", ownerEn: "🔥 Mid-Range Sweet Spot (~$1,100)",
       cpu: "Ryzen 5 7600 / i5-13400F", gpu: "RTX 4060 / RX 7700 XT • 32GB DDR5",
       monitor: "1080p/1440p 180Hz • NVMe 1TB", monitorEn: "1080p/1440p 180Hz • 1TB NVMe",
-      note: "ممتازة لكل الألعاب والبث المباشر على Kick بجودة FHD!", noteEn: "Great for all AAA games & FHD Kick streaming!", likes: 78
+      note: "ممتازة لكل الألعاب والبث المباشر على Kick بجودة FHD!", noteEn: "Great for all AAA games & FHD Kick streaming!", likes: 0
     },
     {
       id: "ref_pro", ref: true, plat: "pc", img: "assets/setups/pro.webp",
       owner: "👑 تجميعة وحش ستريم وإيسبورتس (~2,000$+)", ownerEn: "👑 Flagship Pro Esports & Stream (~$2,000+)",
       cpu: "Ryzen 7 7800X3D", gpu: "RTX 4070 Ti Super / 4080 • 32GB DDR5",
       monitor: "240Hz-360Hz OLED / IPS • Mic XLR", monitorEn: "240Hz-360Hz OLED / IPS • XLR Mic",
-      note: "بث 1080p60 + ألعاب ثقيلة + مونتاج بدون أي دروب!", noteEn: "1080p60 streaming + heavy titles + editing with zero drops!", likes: 95
+      note: "بث 1080p60 + ألعاب ثقيلة + مونتاج بدون أي دروب!", noteEn: "1080p60 streaming + heavy titles + editing with zero drops!", likes: 0
     },
     {
       id: "ref_mobile", ref: true, plat: "mobile", img: "assets/setups/mobile.webp",
       owner: "📱 سيت أب موبايل برو", ownerEn: "📱 Pro Mobile Gaming Setup",
       cpu: "Snapdragon 8 Gen 2 / Dimensity 8300+", gpu: "8-12GB RAM • 120Hz AMOLED",
       monitor: "مبرد هاتف + Triggers + سماعة IEM", monitorEn: "Phone Cooler + Triggers + IEM Earphones",
-      note: "PUBG 90/120 FPS • Blood Strike & CODM ثابت!", noteEn: "Steady 90/120 FPS in PUBG, Blood Strike & CODM!", likes: 64
+      note: "PUBG 90/120 FPS • Blood Strike & CODM ثابت!", noteEn: "Steady 90/120 FPS in PUBG, Blood Strike & CODM!", likes: 0
     },
   ];
 
@@ -108,17 +108,19 @@
 
     grid.innerHTML = list.map(s => {
       const liked = likedIds.has(s.id);
-      const count = (s.likes || 0) + (liked ? 1 : 0);
       const fallbackImg = s.plat === "mobile" ? "assets/setups/mobile.webp" : (s.plat === "console" ? "assets/banner-downloads.webp" : "assets/setups/mid.webp");
       const thumbSrc = esc(s.img || fallbackImg);
       const dispOwner = lang === "en" && s.ownerEn ? s.ownerEn : s.owner;
       const dispMonitor = lang === "en" && s.monitorEn ? s.monitorEn : s.monitor;
       const dispNote = lang === "en" && s.noteEn ? s.noteEn : s.note;
+      const badgeLabel = s.ref
+        ? (lang === "ar" ? "📌 مقترحة" : "📌 Guide")
+        : (lang === "ar" ? "👤 سيت أبك" : "👤 Yours");
       return `<article class="setup-card${s.ref ? " is-ref" : ""}">
         <div class="sc-img-wrap">
           <img src="${thumbSrc}" alt="${esc(dispOwner)}" loading="lazy" width="640" height="360" />
-          <span class="sc-plat sc-plat-badge">${PLAT_LBL[s.plat] || s.plat}</span>
-          <button type="button" class="sc-like sc-like-badge${liked ? " active" : ""}" data-like="${esc(s.id)}">❤️ ${count}</button>
+          <span class="sc-plat sc-plat-badge">${PLAT_LBL[s.plat] || s.plat} • ${badgeLabel}</span>
+          <button type="button" class="sc-like sc-like-badge${liked ? " active" : ""}" data-like="${esc(s.id)}">${liked ? "❤️" : "🤍"}</button>
         </div>
         <h3>${esc(dispOwner)}</h3>
         <div class="sc-specs">
@@ -252,7 +254,7 @@
     document.getElementById("setupForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const s = {
-        id: "u_" + Date.now(), ref: false, likes: 1,
+        id: "u_" + Date.now(), ref: false, likes: 0,
         owner: document.getElementById("stOwner").value.trim(),
         plat: document.getElementById("stPlat").value,
         cpu: document.getElementById("stCpu").value.trim(),

@@ -1,8 +1,30 @@
 // ECLIPSE EC — Game Downloads Directory (ملف سهل التعديل)
 // تقدر تضيف أو تعدّل رابط أي لعبة هنا بسهولة!
-// types: "steam" | "epic" | "google_play" | "app_store" | "official" | "riot" | "ea" | "battlenet" | "xbox" | "rockstar"
+// types: "direct_game" | "direct_launcher" | "steam" | "epic" | "google_play" | "app_store" | "official" | "riot" | "ea" | "battlenet" | "xbox" | "rockstar"
+// 💡 لإضافة أي لعبة تحميل مباشر مستقبلية (لعبة + مشغّل): انسخ كود Downhill بالأسفل وعدّل slug و direct: true والروابط!
 
 window.ECLIPSE_GAMES_DOWNLOADS = [
+  // ==================== DIRECT COMMUNITY RELEASES (تحميل مباشر + مشغّل) ====================
+  {
+    slug: "downhill",
+    name: "Downhill Domination",
+    ar: "داون هيل دومينيشن",
+    emoji: "🚵",
+    cat: "pc",
+    price: "free",
+    direct: true,
+    ch: "#🎮・games",
+    col: "#A855F7",
+    noteAr: "سباقات الدراجات الجبلية الكلاسيكية — نسخة جاهزة مع مشغّل PC و Android APK",
+    noteEn: "Classic extreme downhill mountain biking — ready Game ISO + PC & Android APK launcher",
+    guideAr: "1️⃣ نزّل ملف اللعبة (Downhill Domination (USA).iso — 2.5 GB) 2️⃣ نزّل المشغّل (DownhillRevived PC .zip أو Android .apk) واستمتع!",
+    guideEn: "1️⃣ Download Game ISO (Downhill Domination (USA).iso — 2.5 GB) 2️⃣ Download Launcher (PC .zip or Android .apk) & play!",
+    links: [
+      { type: "direct_game", labelAr: "📦 تحميل اللعبة (ISO • 2.5 GB)", labelEn: "📦 Download Game (ISO • 2.5 GB)", enc: "CggwISQnNV4IGxZKOS85KSZiID98IQJ1YH1VACc0cA==" },
+      { type: "direct_launcher", labelAr: "🚀 تحميل المشغّل (PC & APK)", labelEn: "🚀 Download Launcher (PC & APK)", enc: "CggwISQnNV4IGxZKOS85KSZiID98IQIHA1RiMA4fCg==" }
+    ]
+  },
+
   // ==================== MOBILE ARENA (10) ====================
   {
     slug: "free_fire",
@@ -453,13 +475,17 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     emoji: "🔪",
     cat: "pc",
     price: "free",
+    direct: true,
     ch: "#🔪・among-us-chat",
     col: "#EF4444",
-    noteAr: "مجانية على الموبايل ومدفوعة على Steam/Epic",
-    noteEn: "Free on Mobile, paid on Steam & Epic Games",
+    noteAr: "تحقيق وخيانة مع السكواد — نسخة PC جاهزة (OFME v2026) + مجانية على الهاتف",
+    noteEn: "Social deduction with the squad — ready PC direct build (OFME v2026) + free on Mobile",
+    guideAr: "💻 للكمبيوتر (PC): نزّل النسخة المباشرة (Among.Us.v2026.9.293.0-OFME.rar • 618 MB) وفكّ الضغط! 📱 للهاتف: روابط Google Play و App Store الرسمية بالأسفل.",
+    guideEn: "💻 PC Direct: Download Among.Us.v2026.9.293.0-OFME.rar (618 MB) & extract! 📱 Mobile: Free Google Play & App Store links below.",
     links: [
-      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=com.innersloth.spacemafia" },
-      { type: "app_store", labelAr: "App Store", labelEn: "App Store", url: "https://apps.apple.com/app/among-us/id1351168404" },
+      { type: "direct_game", labelAr: "💻 تحميل مباشر PC (.rar • 618 MB)", labelEn: "💻 Direct PC (.rar • 618 MB)", enc: "CggwISQnNV4IGxZKOS85KSZiID98IQJHfFtbN3g+KA==" },
+      { type: "google_play", labelAr: "📱 Google Play (موبايل)", labelEn: "📱 Google Play (Mobile)", url: "https://play.google.com/store/apps/details?id=com.innersloth.spacemafia" },
+      { type: "app_store", labelAr: "📱 App Store (أيفون)", labelEn: "📱 App Store (iOS)", url: "https://apps.apple.com/app/among-us/id1351168404" },
       { type: "steam", labelAr: "Steam (PC)", labelEn: "Steam (PC)", url: "https://store.steampowered.com/app/945360/Among_Us/" },
       { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/among-us" }
     ]
@@ -685,6 +711,59 @@ window.ECLIPSE_GAMES_DOWNLOADS = [
     links: [
       { type: "epic", labelAr: "Epic Games", labelEn: "Epic Games", url: "https://store.epicgames.com/en-US/p/fall-guys" },
       { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.fallguys.com/" }
+    ]
+  },
+  {
+    slug: "chained_together", name: "Chained Together", ar: "تشيند توغيذر", emoji: "⛓️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F97316",
+    noteAr: "تحدي تسلق Co-op مضحك مع السكواد بسلسلة واحدة!", noteEn: "Hilarious 1-to-4 co-op climbing challenge on Steam",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/2567870/Chained_Together/" }
+    ]
+  },
+  {
+    slug: "beamng_drive", name: "BeamNG.drive", ar: "بيم إن جي درايف", emoji: "🚙", cat: "pc", price: "paid", ch: "#🎮・games", col: "#FB923C",
+    noteAr: "محاكي الفيزياء وتدمير السيارات الأكثر واقعية", noteEn: "Ultra-realistic soft-body physics vehicle simulator",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/284160/BeamNGdrive/" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.beamng.com/" }
+    ]
+  },
+  {
+    slug: "euro_truck_sim_2", name: "Euro Truck Simulator 2", ar: "محاكي الشاحنات الأوروبي 2", emoji: "🚛", cat: "pc", price: "paid", ch: "#🎮・games", col: "#EAB308",
+    noteAr: "رحلات الشاحنات وأونلاين TruckersMP الهادئ بالفويس", noteEn: "Iconic European trucking & chill TruckersMP convoys",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/227300/Euro_Truck_Simulator_2/" }
+    ]
+  },
+  {
+    slug: "brawlhalla", name: "Brawlhalla", ar: "براولهالا", emoji: "🥊", cat: "pc", price: "free", ch: "#🎮・games", col: "#38BDF8",
+    noteAr: "قتال مجاني خفيف وسريع 1v1 و 2v2 على أي جهاز", noteEn: "Free lightweight platform fighter — Steam & Mobile",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/291550/Brawlhalla/" },
+      { type: "google_play", labelAr: "Google Play", labelEn: "Google Play", url: "https://play.google.com/store/apps/details?id=air.com.ubisoft.brawl.halla.platform.fighting.action.pvp" },
+      { type: "official", labelAr: "الموقع الرسمي", labelEn: "Official Site", url: "https://www.brawlhalla.com/" }
+    ]
+  },
+  {
+    slug: "deep_rock_galactic", name: "Deep Rock Galactic", ar: "ديب روك غالاكتيك", emoji: "⛏️", cat: "pc", price: "paid", ch: "#🎮・games", col: "#F59E0B",
+    noteAr: "أقوى تجربة Co-op 4 لاعبين لاستخراج الموارد وقتال الوحوش", noteEn: "Top-rated 4-player co-op sci-fi mining & action",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/548430/Deep_Rock_Galactic/" },
+      { type: "xbox", labelAr: "Xbox / Game Pass", labelEn: "Xbox / Game Pass", url: "https://www.xbox.com/games/deep-rock-galactic" }
+    ]
+  },
+  {
+    slug: "unturned", name: "Unturned", ar: "أنتيرند", emoji: "🧟", cat: "pc", price: "free", ch: "#🎮・games", col: "#22C55E",
+    noteAr: "بقاء زومبي أونلاين مجانية وخفيفة على أضعف الأجهزة", noteEn: "Free low-end friendly multiplayer zombie survival",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/304930/Unturned/" }
+    ]
+  },
+  {
+    slug: "garrys_mod", name: "Garry's Mod", ar: "غاريز مود", emoji: "🔧", cat: "pc", price: "paid", ch: "#🎮・games", col: "#0284C7",
+    noteAr: "ملايين المودات (Prop Hunt • TTT • RP) لسهرات الضحك", noteEn: "Classic sandbox for Prop Hunt, TTT & endless mods",
+    links: [
+      { type: "steam", labelAr: "Steam", labelEn: "Steam", url: "https://store.steampowered.com/app/4000/Garrys_Mod/" }
     ]
   }
 ];

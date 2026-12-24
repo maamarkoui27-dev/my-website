@@ -121,12 +121,12 @@
       navMediaTab: "🎬 الميديا",
       navSetupsTab: "🖥️ التجميعات",
       navLiveTab: "🔴 اللايفات",
-      ribbonText: "🚀 وصلنا LV.3 (24 بوست) و 344+ عضو! شاهد لايفات steex.b1 على Kick & TikTok",
+      ribbonText: "🚀 وصلنا LV.3 (24 بوست) و 356 عضو! شاهد لايفات steex.b1 على Kick & TikTok",
       ribbonDl: "⬇️ التحميلات",
       ribbonMedia: "🎬 الميديا",
       ribbonLive: "🔴 اللايفات",
       switchDlTitle: "صفحة تحميل الألعاب",
-      switchDlSub: "روابط رسمية لكل الـ 28 لعبة ومن وين تحمّلها",
+      switchDlSub: "روابط رسمية ومباشرة لكل الـ 64 لعبة ومن وين تحمّلها",
       switchMediaTitle: "الأنمي والمانهوا والمشاهدة",
       switchMediaSub: "ترشيحات + مفضلتك + غرف Watch Party",
       switchLiveTitle: "صفحة اللايفات والحسابات",
@@ -146,16 +146,16 @@
       spinWheelBtn: "🎲 تدوير العجلة الآن",
       scheduleTitle: "🗓️ أبرز فعاليات السيرفر الأسبوعية",
       sc1t: "بثوث Kick & TikTok المباشرة",
-      sc1d: "إشعار تلقائي في #server-news و #راني-لايف عند فتح البث",
+      sc1d: "إشعار اللايف في #server-news بضغطة زر من بانل الأونر",
       sc2t: "سهرات Watch Party (أنمي & أفلام)",
       sc2d: "تصويت مسبق بـ /poll ومشاهدة جماعية بجودة 96kbps",
       sc3t: "بطولات وكاستم السكوادات",
-      sc3d: "تجمّع داخل 📢・قاعة-الفعاليات مع تحكيم الإدارة",
+      sc3d: "تجمّع داخل 📢・Event-Hall | الفعاليات مع تحكيم الإدارة",
       sc4t: "جلسات الدراسة والمراجعة",
       sc4d: "غرف #study-chat و Study Voice الهادئة يومياً",
       smapTag: "خريطة السيرفر الحية",
       smapTitle: "استكشف أقسام ورومات السيرفر قبل الدخول",
-      smapDesc: "121+ قناة وغرفة صوتية موزعة على 26 قسماً منظّماً — اضغط على أي تبويب لتصفّح الغرف",
+      smapDesc: "129 قناة وغرفة صوتية (منها 40 فويس) موزعة على 26 قسماً منظّماً — اضغط على أي تبويب لتصفّح الغرف",
       bioTag: "🪪 أداة بطاقة اللاعب",
       bioTitle: "صمّم بطاقتك الشخصية قبل /setbio",
       bioDesc: "جرّب كيف ستظهر بطاقتك داخل ديسكورد وانسخ معلوماتك جاهزة في ثانية",
@@ -187,7 +187,7 @@
       heroSubtitle: "عالمك الليلي الهادئ للعب والسهرات وتكوين الفرق — 28 لعبة متخصصة، رتب تفاعل مجانية، سجل حسابات اللاعبين، وبطولات أسبوعية في مكان واحد.",
       ctaJoin: "انضم للسيرفر الآن",
       ctaCopy: "نسخ رابط الدعوة",
-      statGames: "لعبة متخصصة",
+      statGames: "لعبة في التحميلات",
       statProtect: "حماية ودعم فني",
       socialsTag: "حسابات الأونر والسيرفر",
       socialsTitle: "تواصل معنا في كل المنصات",
@@ -298,12 +298,12 @@
       navMediaTab: "🎬 Media",
       navSetupsTab: "🖥️ Setups",
       navLiveTab: "🔴 Live",
-      ribbonText: "🚀 Now LV.3 (24 Boosts) & 344+ Members! Catch steex.b1 Live on Kick & TikTok",
+      ribbonText: "🚀 Now LV.3 (24 Boosts) & 356 Members! Catch steex.b1 Live on Kick & TikTok",
       ribbonDl: "⬇️ Downloads",
       ribbonMedia: "🎬 Media",
       ribbonLive: "🔴 Live",
       switchDlTitle: "Game Downloads Page",
-      switchDlSub: "Official store links for all 28 games",
+      switchDlSub: "Official & direct links for all 64 games",
       switchMediaTitle: "Anime, Manhwa & Watch Party",
       switchMediaSub: "Curated picks, Watchlist & Watch Party rooms",
       switchLiveTitle: "Live & Socials Page",
@@ -323,16 +323,16 @@
       spinWheelBtn: "🎲 Spin the Wheel",
       scheduleTitle: "🗓️ Weekly Community Highlights",
       sc1t: "Kick & TikTok Live Streams",
-      sc1d: "Auto alerts in #server-news & #راني-لايف when live starts",
+      sc1d: "Broadcast in #server-news on-demand via the Owner Live Panel",
       sc2t: "Watch Party Nights (Anime & Movies)",
       sc2d: "Vote via /poll and watch together at 96kbps",
       sc3t: "Tournaments & Custom Lobbies",
-      sc3d: "Gather in 📢・قاعة-الفعاليات with staff hosting",
+      sc3d: "Gather in 📢・Event-Hall | الفعاليات with staff hosting",
       sc4t: "Daily Study & Focus Sessions",
       sc4d: "Quiet #study-chat & Study Voice lounge every day",
       smapTag: "LIVE SERVER MAP",
       smapTitle: "Explore Our Discord Rooms Before Joining",
-      smapDesc: "121+ channels across 26 organized categories — tap any tab to browse",
+      smapDesc: "129 channels & 40 voice rooms across 26 organized categories — tap any tab to browse",
       bioTag: "🪪 PLAYER CARD BUILDER",
       bioTitle: "Preview Your Card Before /setbio",
       bioDesc: "See how your embed looks in Discord and copy your info instantly",
@@ -364,7 +364,7 @@
       heroSubtitle: "Your late-night sanctuary for chill vibes, squads, and gaming — 28 dedicated arenas, free XP roles, Steam profiles, and weekly tournaments.",
       ctaJoin: "Join Discord Server",
       ctaCopy: "Copy Invite Link",
-      statGames: "Dedicated Games",
+      statGames: "Games in Hub",
       statProtect: "Security & Support",
       socialsTag: "OWNER & SERVER LINKS",
       socialsTitle: "Connect Across All Platforms",
@@ -758,17 +758,66 @@
     });
   }
 
-  let liveMembers = cfg.fallbackMembers || 344;
-  let liveOnline = cfg.fallbackOnline || 55;
+  let liveMembers = window.ECLIPSE_GUILD_DATA?.membersTotal || cfg.fallbackMembers || 356;
+  let liveOnline = window.ECLIPSE_GUILD_DATA?.voiceSnapshot?.presence_count || cfg.fallbackOnline || 55;
+
+  function syncGuildMetaUI(guildData, liveSnap) {
+    const mTotal = liveSnap?.members_total || guildData?.membersTotal || liveMembers;
+    const online = liveSnap?.presence_count || guildData?.voiceSnapshot?.presence_count || liveOnline;
+    const tier = liveSnap?.boost_tier ?? guildData?.boostTier ?? cfg.boostTier ?? 3;
+    const boosts = liveSnap?.boost_count ?? guildData?.boostCount ?? cfg.boostCount ?? 24;
+    const chTotal = liveSnap?.total_channels || guildData?.channelsTotal || cfg.channelCount || 129;
+    const roleTotal = liveSnap?.roles_count || guildData?.rolesTotal || cfg.roleCount || 73;
+    const vcTotal = liveSnap?.total_voice_channels || guildData?.voiceChannelsTotal || 40;
+    const catsTotal = liveSnap?.total_categories || guildData?.categoriesTotal || cfg.categoryCount || 26;
+
+    liveMembers = mTotal;
+    liveOnline = online;
+
+    const el = document.getElementById("liveStatsText");
+    if (el) {
+      el.textContent = lang === "ar"
+        ? `${online} متصل الآن • ${mTotal} عضو في السيرفر`
+        : `${online} Online Now • ${mTotal} Members`;
+    }
+    const chEl = document.getElementById("statChannelsVal");
+    if (chEl) chEl.textContent = String(chTotal);
+    const bEl = document.getElementById("statBoostsVal");
+    if (bEl) bEl.textContent = `LV.${tier}`;
+    const bLbl = document.getElementById("statBoostsLbl");
+    if (bLbl) bLbl.textContent = lang === "ar" ? `${boosts} بوست للسيرفر` : `${boosts} Server Boosts`;
+    const rEl = document.getElementById("statRolesVal");
+    if (rEl) rEl.textContent = String(roleTotal);
+    const gEl = document.getElementById("statGamesTotalVal");
+    if (gEl) gEl.textContent = String(window.ECLIPSE_GAMES_DOWNLOADS?.length || cfg.totalGamesCount || 64);
+
+    const hBoost = document.getElementById("hlpBoosts");
+    if (hBoost) hBoost.textContent = `LV.${tier}`;
+    const hBoostL = document.getElementById("hlpBoostsLbl");
+    if (hBoostL) hBoostL.textContent = lang === "ar" ? `🚀 ${boosts} بوست` : `🚀 ${boosts} Boosts`;
+
+    const ribbon = document.querySelector("[data-i18n='ribbonText']");
+    if (ribbon) {
+      ribbon.textContent = lang === "ar"
+        ? `🚀 وصلنا LV.${tier} (${boosts} بوست) و ${mTotal} عضو! شاهد لايفات steex.b1 على Kick & TikTok`
+        : `🚀 Now LV.${tier} (${boosts} Boosts) & ${mTotal} Members! Catch steex.b1 Live on Kick & TikTok`;
+    }
+    const smapDesc = document.querySelector("[data-i18n='smapDesc']");
+    if (smapDesc) {
+      smapDesc.textContent = lang === "ar"
+        ? `${chTotal} قناة وغرفة صوتية (منها ${vcTotal} فويس) موزعة على ${catsTotal} قسماً منظّماً — اضغط على أي تبويب لتصفّح الغرف`
+        : `${chTotal} channels & ${vcTotal} voice rooms across ${catsTotal} organized categories — tap any tab to browse`;
+    }
+    document.querySelectorAll("[data-live-members]").forEach(s => {
+      s.textContent = lang === "ar" ? `${mTotal} عضو` : `${mTotal} Members`;
+    });
+    document.querySelectorAll("[data-live-boosts]").forEach(s => {
+      s.textContent = `LV.${tier} • ${boosts} Boosts`;
+    });
+  }
 
   function updateLiveStats(members, online) {
-    liveMembers = members;
-    liveOnline = online;
-    const el = document.getElementById("liveStatsText");
-    if (!el) return;
-    el.textContent = lang === "ar"
-      ? `${online}+ متصل الآن • ${members}+ عضو في السيرفر`
-      : `${online}+ Online Now • ${members}+ Members`;
+    syncGuildMetaUI(window.ECLIPSE_GUILD_DATA, { members_total: members, presence_count: online });
   }
 
   function applyLang() {
@@ -985,6 +1034,9 @@
     initQuranPlayer();
     applyLang();
     fetchDiscordCounts();
+    window.addEventListener("eclipse:widget", (e) => {
+      if (e.detail) syncGuildMetaUI(window.ECLIPSE_GUILD_DATA, e.detail);
+    });
 
     document.getElementById("langBtn").addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";

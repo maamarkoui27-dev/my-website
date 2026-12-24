@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>تحميل الألعاب الرسمية — ECLIPSE EC 🌑</title>
-  <meta name="description" content="دليل تحميل جميع ألعاب مجتمع ECLIPSE EC من المصادر الرسمية والآمنة فقط: Steam، Epic Games، Riot Games، Google Play، وApp Store." />
+  <meta name="description" content="روابط التحميل الرسمية والآمنة والمباشرة لـ 64 لعبة في سيرفر ECLIPSE EC: Gofile المباشر، Steam، Epic Games، Riot Games، Google Play، وApp Store." />
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="canonical" href="https://eclipse-ec.netlify.app/downloads.html" />
   <link rel="manifest" href="manifest.json" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eclipse-ec.netlify.app/downloads.html" />
   <meta property="og:title" content="تحميل الألعاب الرسمية — ECLIPSE EC 🌑" />
-  <meta property="og:description" content="روابط التحميل الرسمية والآمنة لـ 28 لعبة في سيرفر ECLIPSE EC: Steam، Epic Games، Riot Games، Google Play، وApp Store." />
+  <meta property="og:description" content="روابط التحميل الرسمية والمباشرة لـ 64 لعبة في سيرفر ECLIPSE EC: Gofile، Steam، Epic Games، Riot، Google Play وApp Store." />
   <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/hero-poster.jpg" />
   <link rel="preload" as="image" href="assets/hero-bg.webp" />
   <link rel="preconnect" href="https://cdn.discordapp.com" crossorigin />
@@ -86,7 +86,6 @@
       <a href="media.html" data-dl-i18n="navMedia">🎬 الميديا</a>
       <a href="setups.html" data-dl-i18n="navSetups">🖥️ التجميعات</a>
       <a href="live.html" data-dl-i18n="navLive">🔴 اللايفات</a>
-      <a href="live.html" data-dl-i18n="navLive">🔴 اللايفات</a>
       <div class="drawer-social-row">
         <a id="drawerKick" href="https://kick.com/steexff" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-kick" aria-label="Kick">K</a>
         <a id="drawerTiktok" href="https://www.tiktok.com/@steexb1?_r=1&_t=ZS-9CNHwlargii" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-tiktok" aria-label="TikTok">TT</a>
@@ -108,14 +107,14 @@
         <span class="section-tag" data-dl-i18n="heroTag">⬇️ روابط رسمية وآمنة 100%</span>
         <h1 class="dl-title" data-dl-i18n="heroTitle">من وين تحمّل كل لعبة؟</h1>
         <p class="dl-subtitle" data-dl-i18n="heroSubtitle">
-          جمعنا لك جميع الـ 28 لعبة في سيرفر ECLIPSE EC مع روابط التحميل الرسمية لكل منصة (Steam • Epic Games • Riot • Google Play • App Store).
+          جمعنا لك جميع الـ 64 لعبة في سيرفر ECLIPSE EC مع المتاجر الرسمية + قسم تحمّيلات مباشرة (ملف اللعبة + المشغّل) بكل وضوح!
         </p>
 
         <div class="dl-stats-bar">
-          <span class="dl-stat-chip"><strong id="statTotal">28</strong> <span data-dl-i18n="statGames">لعبة</span></span>
-          <span class="dl-stat-chip"><strong id="statFree">20</strong> <span data-dl-i18n="statFree">مجانية</span></span>
-          <span class="dl-stat-chip"><strong id="statPaid">8</strong> <span data-dl-i18n="statPaid">مدفوعة</span></span>
-          <span class="dl-stat-chip safe-chip" data-dl-i18n="statSafe">🛡️ متاجر رسمية فقط</span>
+          <span class="dl-stat-chip"><strong id="statTotal">64</strong> <span data-dl-i18n="statGames">لعبة</span></span>
+          <span class="dl-stat-chip"><strong id="statFree">34</strong> <span data-dl-i18n="statFree">مجانية</span></span>
+          <span class="dl-stat-chip"><strong id="statPaid">30</strong> <span data-dl-i18n="statPaid">مدفوعة</span></span>
+          <span class="dl-stat-chip safe-chip" data-dl-i18n="statSafe">🛡️ متاجر رسمية + روابط Gofile موثوقة</span>
         </div>
       </div>
     </section>
@@ -123,11 +122,14 @@
     <!-- Filters & Downloads Grid -->
     <section class="section dl-section">
       <div class="container">
+        <!-- Direct Community Games Spotlight (Gofile Game + Launcher) -->
+        <div id="directSpotlightBar" class="dl-direct-spotlight"></div>
+
         <!-- Installed Games Progress Bar -->
         <div class="dl-progress-card">
           <div class="dlp-head">
             <strong data-dl-i18n="trackerTitle">🎮 متتبّع ألعابك المثبّتة</strong>
-            <span id="installedProgressText">0 / 28</span>
+            <span id="installedProgressText">0 / 64</span>
           </div>
           <div class="dlp-bar-bg"><div id="installedProgressBar" class="dlp-bar-fill" style="width:0%"></div></div>
           <div id="storeQuickBar" class="store-quick-bar"></div>
@@ -136,9 +138,10 @@
 
         <div class="dl-toolbar">
           <div class="filter-pills" role="tablist">
-            <button class="pill-btn active" data-dl-cat="all" data-dl-i18n="filterAll">الكل (28)</button>
-            <button class="pill-btn" data-dl-cat="mobile" data-dl-i18n="filterMobile">موبايل (10)</button>
-            <button class="pill-btn" data-dl-cat="pc" data-dl-i18n="filterPc">كمبيوتر / Crossplay (18)</button>
+            <button class="pill-btn active" data-dl-cat="all" data-dl-i18n="filterAll">الكل (64)</button>
+            <button class="pill-btn pill-direct" data-dl-cat="direct" data-dl-i18n="filterDirect">🚀 تحميل مباشر</button>
+            <button class="pill-btn" data-dl-cat="mobile" data-dl-i18n="filterMobile">موبايل (14)</button>
+            <button class="pill-btn" data-dl-cat="pc" data-dl-i18n="filterPc">كمبيوتر / Crossplay (50)</button>
             <button class="pill-btn" data-dl-cat="free" data-dl-i18n="filterFree">مجانية</button>
             <button class="pill-btn" data-dl-cat="paid" data-dl-i18n="filterPaid">مدفوعة</button>
             <button class="pill-btn" data-dl-cat="light" data-dl-i18n="filterLight">🟢 خفيفة</button>
@@ -149,6 +152,8 @@
           <div class="dl-search-wrap">
             <select id="storeFilter" class="form-control dl-store-select" aria-label="تصفية حسب المتجر">
               <option value="all" data-dl-i18n="storeAll">كل المتاجر</option>
+              <option value="direct_game">📦 Gofile • ملف اللعبة</option>
+              <option value="direct_launcher">🚀 Gofile • مشغّل / Launcher</option>
               <option value="steam">Steam</option>
               <option value="epic">Epic Games</option>
               <option value="google_play">Google Play</option>
@@ -239,6 +244,27 @@
 
   <button id="backTop" class="back-top" type="button" aria-label="العودة للأعلى">↑</button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Discord Server Auto-Join Gate (Zero-Code) for Exclusive Direct Downloads -->
+  <div id="dlUnlockModal" class="cmdk-backdrop" hidden>
+    <div class="qr-dialog dl-unlock-dialog" role="dialog" aria-modal="true" aria-labelledby="dlUnlockTitle">
+      <button type="button" id="dlUnlockClose" class="qr-close" aria-label="Close">×</button>
+      <div class="qr-badge" data-dl-i18n="ulBadge">🔒 ECLIPSE EC MEMBERS ONLY</div>
+      <h3 id="dlUnlockTitle" data-dl-i18n="ulTitle">ادخل السيرفر لفتح التحميل تلقائياً</h3>
+      <p class="dl-ul-desc" data-dl-i18n="ulDesc">
+        المتاجر الرسمية مفتوحة للجميع مجاناً. أما التحميلات المباشرة الحصرية (Downhill و Among Us PC وغيرها) فتُفتح تلقائياً بدون أي كود بمجرد دخولك لسيرفر ECLIPSE EC!
+      </p>
+      <div class="dl-ul-steps">
+        <div class="dl-ul-step"><span>1️⃣</span><span data-dl-i18n="ulStep1">اضغط زر «دخول سيرفر ECLIPSE EC» بالأسفل وانضم للسيرفر</span></div>
+        <div class="dl-ul-step"><span>2️⃣</span><span data-dl-i18n="ulStep2">بمجرد عودتك لهذه الصفحة سيُفتح التحميل المباشر تلقائياً بدون أي كود!</span></div>
+      </div>
+      <a id="dlUnlockJoinBtn" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="btn-kick-primary btn-full" data-dl-i18n="ulJoinBtn">💬 دخول سيرفر ECLIPSE EC لفتح التحميل ↗</a>
+      <div id="dlGateProgress" class="dl-gate-progress" hidden>
+        <div class="dl-gate-bar"><div id="dlGateBarFill" class="dl-gate-bar-fill"></div></div>
+        <span id="dlGateStatus" data-dl-i18n="ulChecking">⏳ جاري التحقق التلقائي من انضمامك للسيرفر...</span>
+      </div>
+    </div>
+  </div>
 
   <script src="site-config.js" defer></script>
   <script src="guild-data.js" defer></script>

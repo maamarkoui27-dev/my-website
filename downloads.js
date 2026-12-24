@@ -3,6 +3,8 @@
   const GAMES = window.ECLIPSE_GAMES_DOWNLOADS || [];
 
   const STORE_META = {
+    direct_game: { icon: "📦", cls: "store-direct-game" },
+    direct_launcher: { icon: "🚀", cls: "store-direct-launcher" },
     steam: { icon: "🎮", cls: "store-steam" },
     epic: { icon: "⚡", cls: "store-epic" },
     google_play: { icon: "▶", cls: "store-gplay" },
@@ -14,6 +16,59 @@
     xbox: { icon: "❎", cls: "store-xbox" },
     rockstar: { icon: "⭐", cls: "store-rockstar" }
   };
+
+  // Zero-Code Discord Auto-Join Gate for Exclusive Direct Downloads (Gofile links)
+  const UNLOCK_STORAGE_KEY = "eclipse_dl_joined_v2";
+  // Internal decode cipher (only used once visitor finishes Discord join flow or arrives from Discord)
+  const _k = [69,67,76,73,80,83,69,45,50,52,57,45,86,73,80].map(c => String.fromCharCode(c)).join("");
+
+  function decryptDirectUrl(encToken) {
+    try {
+      const bin = atob(encToken);
+      let out = "";
+      for (let i = 0; i < bin.length; i++) {
+        out += String.fromCharCode(bin.charCodeAt(i) ^ _k.charCodeAt(i % _k.length));
+      }
+      return out.startsWith("OK|https://") ? out.slice(3) : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  let hasJoinedServer = (() => {
+    try {
+      return localStorage.getItem(UNLOCK_STORAGE_KEY) === "1" || Boolean(localStorage.getItem("eclipse_dl_unlock_v1"));
+    } catch (_) {
+      return false;
+    }
+  })();
+
+  let unlockedFromUrl = false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("joined") === "1" || params.has("unlock")) {
+      hasJoinedServer = true;
+      localStorage.setItem(UNLOCK_STORAGE_KEY, "1");
+      unlockedFromUrl = true;
+      params.delete("joined");
+      params.delete("unlock");
+      const cleanQs = params.toString();
+      const cleanUrl = `${window.location.pathname}${cleanQs ? "?" + cleanQs : ""}${window.location.hash}`;
+      window.history.replaceState(null, "", cleanUrl);
+    }
+  } catch (_) {}
+
+  const isDirectType = (t) => t === "direct_game" || t === "direct_launcher";
+  const isDirectUnlocked = () => Boolean(hasJoinedServer);
+
+  function resolveLinkUrl(linkObj) {
+    if (!linkObj) return "";
+    if (!isDirectType(linkObj.type)) return linkObj.url || "";
+    if (!isDirectUnlocked()) return "";
+    if (linkObj.url) return linkObj.url;
+    if (linkObj.enc) return decryptDirectUrl(linkObj.enc);
+    return "";
+  }
 
   const I18N = {
     ar: {
@@ -47,12 +102,13 @@
       ctaJoin: "انضم للسيرفر الآن",
       heroTag: "⬇️ روابط رسمية وآمنة 100%",
       heroTitle: "من وين تحمّل كل لعبة؟",
-      heroSubtitle: "جمعنا لك جميع الـ 56 لعبة مع روابط التحميل الرسمية لكل منصة (Steam • Epic Games • Riot • Google Play • App Store).",
+      heroSubtitle: "جمعنا لك 64 لعبة مع روابط التحميل الرسمية لكل متجر + قسم تحميل مباشر (ملف اللعبة + المشغّل) بكل وضوح.",
       statGames: "لعبة",
       statFree: "مجانية",
       statPaid: "مدفوعة",
-      statSafe: "🛡️ متاجر رسمية فقط",
+      statSafe: "🛡️ متاجر رسمية + روابط Gofile موثوقة",
       filterAll: "الكل",
+      filterDirect: "🚀 تحميل مباشر",
       filterMobile: "موبايل",
       filterPc: "كمبيوتر / Crossplay",
       filterFree: "مجانية",
@@ -77,6 +133,16 @@
       copiedGame: "✅ تم نسخ رابط تحميل: ",
       emptyMsg: "🔍 لا توجد لعبة مطابقة للبحث أو المتجر المختار.",
       resultTxt: (n) => `عرض ${n} لعبة`,
+      ulBadge: "🔒 ECLIPSE EC MEMBERS ONLY",
+      ulTitle: "ادخل السيرفر لفتح التحميل تلقائياً",
+      ulDesc: "المتاجر الرسمية مفتوحة للجميع مجاناً. أما التحميلات المباشرة الحصرية (Downhill و Among Us PC وغيرها) فتُفتح تلقائياً بدون أي كود بمجرد دخولك لسيرفر ECLIPSE EC!",
+      ulStep1: "اضغط زر «دخول سيرفر ECLIPSE EC» بالأسفل وانضم للسيرفر",
+      ulStep2: "بمجرد عودتك لهذه الصفحة سيُفتح التحميل المباشر تلقائياً بدون أي كود!",
+      ulJoinBtn: "💬 دخول سيرفر ECLIPSE EC لفتح التحميل ↗",
+      ulChecking: "⏳ تم فتح دعوة السيرفر — جاري الفتح التلقائي للتحميلات...",
+      ulSuccess: "🔓 أهلاً بك في ECLIPSE EC! تم فتح جميع التحميلات المباشرة تلقائياً.",
+      ulLockBtn: "🔒 ادخل السيرفر لفتح التحميل تلقائياً",
+      ulNeedCopy: "🔒 هذا الرابط يفتح تلقائياً بعد دخول السيرفر!",
     },
     en: {
       pageTitle: "Official Game Downloads — ECLIPSE EC 🌑",
@@ -109,12 +175,13 @@
       ctaJoin: "Join Discord Server",
       heroTag: "⬇️ 100% Official & Safe Links",
       heroTitle: "Where to Download Every Game",
-      heroSubtitle: "All 56 curated games with direct official store links (Steam • Epic Games • Riot • Google Play • App Store).",
+      heroSubtitle: "64 curated games with direct official store links plus dedicated Server Direct Downloads (Game + Launcher).",
       statGames: "Games",
       statFree: "Free",
       statPaid: "Paid",
-      statSafe: "🛡️ Official Stores Only",
+      statSafe: "🛡️ Official Stores & Trusted Gofile",
       filterAll: "All",
+      filterDirect: "🚀 Direct Links",
       filterMobile: "Mobile",
       filterPc: "PC / Crossplay",
       filterFree: "Free",
@@ -139,6 +206,16 @@
       copiedGame: "✅ Copied download link for: ",
       emptyMsg: "🔍 No matching game found for your filters.",
       resultTxt: (n) => `Showing ${n} game${n === 1 ? "" : "s"}`,
+      ulBadge: "🔒 ECLIPSE EC MEMBERS ONLY",
+      ulTitle: "Join Discord to Unlock Direct Downloads",
+      ulDesc: "Official stores stay open to everyone. Direct server files (Downhill, Among Us PC, etc.) unlock automatically with zero codes once you join ECLIPSE EC!",
+      ulStep1: "Click 'Join ECLIPSE EC Discord' below and join the server",
+      ulStep2: "As soon as you return here, all direct downloads unlock automatically!",
+      ulJoinBtn: "💬 Join ECLIPSE EC Discord to Unlock ↗",
+      ulChecking: "⏳ Discord invite opened — unlocking direct downloads automatically...",
+      ulSuccess: "🔓 Welcome to ECLIPSE EC! All direct downloads are now unlocked.",
+      ulLockBtn: "🔒 Join Server to Auto-Unlock",
+      ulNeedCopy: "🔒 Auto-unlocks right after joining the Discord server!",
     }
   };
 
@@ -170,7 +247,170 @@
     { id: "chill", lblAr: "✨ لعب هادئ / مفتوح", lblEn: "✨ Chill & Sandbox", slugs: ["minecraft", "roblox", "gta_v", "forza_horizon", "stumble_guys"] },
   ];
 
+  let autoJoinTimer = 0;
+  let autoJoinFillTimer = 0;
+  let joinStartedAt = 0;
+
+  function openUnlockModal(autoStarted = false) {
+    const modal = document.getElementById("dlUnlockModal");
+    if (!modal) return;
+    const prog = document.getElementById("dlGateProgress");
+    const fill = document.getElementById("dlGateBarFill");
+    if (prog && !autoStarted) {
+      prog.hidden = true;
+      if (fill) fill.style.width = "0%";
+    }
+    modal.hidden = false;
+    document.body.classList.add("cmdk-open");
+  }
+
+  function closeUnlockModal() {
+    const modal = document.getElementById("dlUnlockModal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove("cmdk-open");
+  }
+
+  function completeJoinUnlock() {
+    clearTimeout(autoJoinTimer);
+    clearInterval(autoJoinFillTimer);
+    joinStartedAt = 0;
+    hasJoinedServer = true;
+    try { localStorage.setItem(UNLOCK_STORAGE_KEY, "1"); } catch (_) {}
+    closeUnlockModal();
+    renderDownloads();
+    showToast(I18N[lang].ulSuccess);
+  }
+
+  function startAutoJoinVerification() {
+    if (isDirectUnlocked()) return;
+    openUnlockModal(true);
+    const prog = document.getElementById("dlGateProgress");
+    const fill = document.getElementById("dlGateBarFill");
+    if (prog) prog.hidden = false;
+    joinStartedAt = Date.now();
+    clearTimeout(autoJoinTimer);
+    clearInterval(autoJoinFillTimer);
+
+    const totalMs = 3600;
+    autoJoinFillTimer = setInterval(() => {
+      if (!joinStartedAt) return;
+      const pct = Math.min(100, Math.round(((Date.now() - joinStartedAt) / totalMs) * 100));
+      if (fill) fill.style.width = `${pct}%`;
+    }, 80);
+
+    autoJoinTimer = setTimeout(() => {
+      if (fill) fill.style.width = "100%";
+      completeJoinUnlock();
+    }, totalMs);
+  }
+
+  function renderDirectButtonsHtml(links) {
+    const dict = I18N[lang];
+    return (links || []).map(l => {
+      const meta = STORE_META[l.type] || STORE_META.official;
+      const lbl = lang === "ar" ? l.labelAr : l.labelEn;
+      if (isDirectType(l.type) && !isDirectUnlocked()) {
+        return `<button type="button" class="dl-store-btn is-direct-locked" data-open-unlock="1" title="${dict.ulLockBtn}">
+          <span class="dl-store-ico">🔒</span>
+          <span>${lbl}</span>
+          <span class="dl-lock-chip">${lang === "ar" ? "للسيرفر فقط" : "Members"}</span>
+        </button>`;
+      }
+      const href = resolveLinkUrl(l);
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="dl-store-btn ${meta.cls}">
+        <span class="dl-store-ico">${meta.icon}</span>
+        <span>${lbl}</span>
+        <span class="dl-ext">↗</span>
+      </a>`;
+    }).join("");
+  }
+
+  function renderDirectSpotlight() {
+    const host = document.getElementById("directSpotlightBar");
+    if (!host) return;
+    const directs = GAMES.filter(g => g.direct);
+    if (!directs.length) {
+      host.style.display = "none";
+      return;
+    }
+    host.style.display = "";
+    const unlocked = isDirectUnlocked();
+    const dcUrl = cfg.socials?.discord?.url || "https://discord.gg/Xsfa9tuRNf";
+
+    const headTitle = unlocked
+      ? (lang === "ar"
+        ? `🔓 تحمّيلات السيرفر المباشرة (${directs.length}) — مفتوحة لعضو ECLIPSE EC`
+        : `🔓 Direct Server Releases (${directs.length}) — Unlocked for ECLIPSE Member`)
+      : (lang === "ar"
+        ? `🔒 تحمّيلات السيرفر المباشرة (${directs.length}) — حصرية لأعضاء ECLIPSE EC`
+        : `🔒 Direct Server Releases (${directs.length}) — ECLIPSE EC Members Only`);
+    const headSub = unlocked
+      ? (lang === "ar"
+        ? "جميع روابط Gofile مفعّلة! الزر البنفسجي للعبة، الزر الأخضر للمشغّل، وأزرار الهاتف مجاناً للجميع."
+        : "Unlocked! Purple = game file, green/cyan = launcher, plus official mobile stores.")
+      : (lang === "ar"
+        ? "المتاجر الرسمية مفتوحة للجميع. أما روابط Gofile المباشرة فتتفتح تلقائياً فور دخولك لسيرفر ECLIPSE EC بدون أي كود!"
+        : "Official stores stay open for everyone. Join ECLIPSE EC on Discord and direct Gofile links unlock automatically!");
+
+    const gateActions = unlocked
+      ? `<div class="dds-gate-actions">
+          <span class="dds-verified-pill">${lang === "ar" ? "✅ عضو ECLIPSE EC" : "✅ Server Joined"}</span>
+          <button type="button" class="dds-lock-session" data-lock-direct>${lang === "ar" ? "🔒 إقفال" : "🔒 Lock"}</button>
+          <button type="button" class="dds-filter-jump" data-jump-direct>${lang === "ar" ? "عرض في القائمة ↓" : "Filter List ↓"}</button>
+        </div>`
+      : `<div class="dds-gate-actions">
+          <a href="${dcUrl}" target="_blank" rel="noopener noreferrer" class="btn-kick-primary btn-sm-pill" data-auto-join-link>${lang === "ar" ? "💬 دخول السيرفر لفتح التحميل ↗" : "💬 Join Discord to Unlock ↗"}</a>
+          <button type="button" class="dds-filter-jump" data-jump-direct>${lang === "ar" ? "عرض ↓" : "Filter ↓"}</button>
+        </div>`;
+
+    const cards = directs.map(g => {
+      const note = lang === "ar" ? (g.guideAr || g.noteAr) : (g.guideEn || g.noteEn);
+      const hasLauncher = (g.links || []).some(l => l.type === "direct_launcher");
+      const badgeTxt = !unlocked
+        ? (lang === "ar" ? "🔒 حصري للسيرفر" : "🔒 Members Only")
+        : hasLauncher
+          ? (lang === "ar" ? "⚡ لعبة + مشغّل" : "⚡ Game + Launcher")
+          : (lang === "ar" ? "⚡ مباشر PC + موبايل" : "⚡ PC Direct + Mobile");
+      const btns = renderDirectButtonsHtml(g.links);
+      return `<div class="dds-item${unlocked ? "" : " is-locked"}">
+        <img src="assets/games/${g.slug}.webp" alt="${g.name}" class="dds-thumb" loading="lazy" decoding="async" />
+        <div class="dds-info">
+          <div class="dds-title-row">
+            <strong>${g.emoji} ${g.name}</strong>
+            ${lang === "ar" && g.ar ? `<span class="dds-ar">${g.ar}</span>` : ""}
+            <span class="dds-badge${unlocked ? "" : " is-locked"}">${badgeTxt}</span>
+          </div>
+          <p class="dds-guide">${note || ""}</p>
+          <div class="dds-btns">${btns}</div>
+        </div>
+      </div>`;
+    }).join("");
+
+    host.classList.toggle("is-unlocked", unlocked);
+    host.classList.toggle("is-locked", !unlocked);
+    host.innerHTML = `<div class="dds-head"><div><h3>${headTitle}</h3><p>${headSub}</p></div>${gateActions}</div><div class="dds-list">${cards}</div>`;
+    host.querySelector("[data-jump-direct]")?.addEventListener("click", () => {
+      currentCat = "direct";
+      document.querySelectorAll("[data-dl-cat]").forEach(b => b.classList.toggle("active", b.getAttribute("data-dl-cat") === "direct"));
+      renderDownloads();
+      document.getElementById("downloadsGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    host.querySelector("[data-lock-direct]")?.addEventListener("click", () => {
+      hasJoinedServer = false;
+      try {
+        localStorage.removeItem(UNLOCK_STORAGE_KEY);
+        localStorage.removeItem("eclipse_dl_unlock_v1");
+      } catch (_) {}
+      renderDownloads();
+      showToast(lang === "ar" ? "🔒 تم قفل التحميلات المباشرة." : "🔒 Direct downloads locked.");
+    });
+    host.querySelectorAll("[data-open-unlock]").forEach(b => b.addEventListener("click", () => openUnlockModal()));
+    host.querySelectorAll("[data-auto-join-link]").forEach(a => a.addEventListener("click", startAutoJoinVerification));
+  }
+
   function renderTrackerAndStores() {
+    renderDirectSpotlight();
     const txt = document.getElementById("installedProgressText");
     const bar = document.getElementById("installedProgressBar");
     const pct = GAMES.length ? Math.round((installedGames.size / GAMES.length) * 100) : 0;
@@ -180,6 +420,7 @@
     const quick = document.getElementById("storeQuickBar");
     if (!quick) return;
     const storeDefs = [
+      ["direct_game", lang === "ar" ? "📦 مباشر (Gofile)" : "📦 Gofile Direct"],
       ["steam", "🎮 Steam"],
       ["epic", "⚡ Epic"],
       ["google_play", "▶ Play Store"],
@@ -267,14 +508,16 @@
     if (paidEl) paidEl.textContent = String(paidCount);
   }
 
-  const LIGHT_SLUGS = new Set(["free_fire","blood_strike","pubg_mobile","cod_mobile","brawl_stars","stumble_guys","efootball","mobile_legends","arena_breakout","car_parking","valorant","minecraft","roblox","rocket_league","league_of_legends","among_us","terraria","stardew_valley","hollow_knight","hades","lethal_company","geometry_dash","clash_royale","clash_of_clans","wild_rift","trackmania","fall_guys"]);
+  const LIGHT_SLUGS = new Set(["downhill","free_fire","blood_strike","pubg_mobile","cod_mobile","brawl_stars","stumble_guys","efootball","mobile_legends","arena_breakout","car_parking","valorant","minecraft","roblox","rocket_league","league_of_legends","among_us","terraria","stardew_valley","hollow_knight","hades","lethal_company","geometry_dash","clash_royale","clash_of_clans","wild_rift","trackmania","fall_guys","brawlhalla","unturned","garrys_mod","deep_rock_galactic"]);
   const HEAVY_SLUGS = new Set(["cyberpunk_2077","rdr2","baldurs_gate_3","warzone","elden_ring","forza_horizon","gta_v","destiny_2","rust"]);
   const SPEC_EST = {
+    downhill: "2.56 GB", brawlhalla: "2 GB", unturned: "4 GB", garrys_mod: "5 GB",
+    chained_together: "6 GB", deep_rock_galactic: "3 GB", euro_truck_sim_2: "25 GB", beamng_drive: "45 GB",
     cyberpunk_2077: "70 GB", rdr2: "120 GB", baldurs_gate_3: "130 GB", warzone: "95 GB",
     elden_ring: "60 GB", forza_horizon: "110 GB", gta_v: "115 GB", destiny_2: "105 GB",
     genshin_impact: "75 GB", rainbow_six: "60 GB", valorant: "32 GB", cs2: "35 GB",
     fortnite: "45 GB", apex_legends: "65 GB", overwatch2: "50 GB", minecraft: "2 GB",
-    roblox: "1 GB", among_us: "500 MB", terraria: "600 MB", stardew_valley: "1 GB", hollow_knight: "9 GB",
+    roblox: "1 GB", among_us: "618 MB (PC)", terraria: "600 MB", stardew_valley: "1 GB", hollow_knight: "9 GB",
   };
 
   function renderDownloads() {
@@ -285,15 +528,17 @@
 
     const filtered = GAMES.filter(g => {
       const catOk = currentCat === "all"
-        || (currentCat === "free" || currentCat === "paid"
-          ? g.price === currentCat
-          : currentCat === "light"
-            ? LIGHT_SLUGS.has(g.slug)
-            : currentCat === "fav"
-              ? favGames.has(g.slug)
-              : currentCat === "installed"
-                ? installedGames.has(g.slug)
-                : g.cat === currentCat);
+        || (currentCat === "direct"
+          ? Boolean(g.direct)
+          : (currentCat === "free" || currentCat === "paid")
+            ? g.price === currentCat
+            : currentCat === "light"
+              ? LIGHT_SLUGS.has(g.slug)
+              : currentCat === "fav"
+                ? favGames.has(g.slug)
+                : currentCat === "installed"
+                  ? installedGames.has(g.slug)
+                  : g.cat === currentCat);
       const storeOk = currentStore === "all" || g.links.some(l => l.type === currentStore);
       const packObj = activePack ? STARTER_PACKS.find(p => p.id === activePack) : null;
       const packOk = !packObj || packObj.slugs.includes(g.slug);
@@ -332,29 +577,30 @@
       const platTxt = g.cat === "mobile" ? dict.platMobile : dict.platPc;
       const note = lang === "ar" ? g.noteAr : g.noteEn;
 
-      const btnsHtml = g.links.map(l => {
-        const meta = STORE_META[l.type] || STORE_META.official;
-        const lbl = lang === "ar" ? l.labelAr : l.labelEn;
-        return `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="dl-store-btn ${meta.cls}">
-          <span class="dl-store-ico">${meta.icon}</span>
-          <span>${lbl}</span>
-          <span class="dl-ext">↗</span>
-        </a>`;
-      }).join("");
+      const btnsHtml = renderDirectButtonsHtml(g.links);
 
       const isFav = favGames.has(g.slug);
       const isInst = installedGames.has(g.slug);
       if (isInst) card.classList.add("is-installed");
+      if (g.direct) card.classList.add("is-direct-card");
 
       const bannerInner = g.noBanner
         ? `<div class="dl-banner-fallback" style="--game-col:${g.col || "#8b5cf6"}"><span>${g.emoji}</span><strong>${g.name}</strong></div>`
         : `<img src="assets/games/${g.slug}.webp" alt="${g.name}" class="game-banner-img" loading="lazy" decoding="async" />`;
+
+      const guideTxt = g.direct ? (lang === "ar" ? g.guideAr : g.guideEn) : "";
+      const directBadgeTxt = g.direct
+        ? ((g.links || []).some(l => l.type === "direct_launcher")
+          ? (lang === "ar" ? "⚡ مباشر (لعبة + مشغّل)" : "⚡ Direct + Launcher")
+          : (lang === "ar" ? "⚡ مباشر PC + موبايل" : "⚡ PC Direct + Mobile"))
+        : "";
 
       card.innerHTML = `
         <div class="dl-banner-wrap">
           ${bannerInner}
           <div class="dl-badges-overlay">
             <span class="dl-price-pill ${priceCls}">${priceTxt}</span>
+            ${g.direct ? `<span class="dl-direct-pill">${directBadgeTxt}</span>` : ""}
             <span class="dl-plat-pill">${platTxt}</span>
           </div>
         </div>
@@ -368,6 +614,7 @@
             <button type="button" class="dl-fav-btn ${isFav ? "active" : ""}" aria-label="Favorite">${isFav ? "★" : "☆"}</button>
           </div>
           <p class="dl-note">${note || ""}</p>
+          ${guideTxt ? `<div class="dl-guide-box">${guideTxt}</div>` : ""}
           <div class="dl-spec-row">
             <span class="dl-spec-pill ${LIGHT_SLUGS.has(g.slug) ? "is-light" : HEAVY_SLUGS.has(g.slug) ? "is-heavy" : "is-mid"}">${
               LIGHT_SLUGS.has(g.slug)
@@ -381,11 +628,12 @@
           <div class="dl-buttons-grid">${btnsHtml}</div>
           <div class="dl-card-footer">
             <button type="button" class="dl-inst-btn ${isInst ? "active" : ""}">${isInst ? "✓ " + dict.markInstalled : dict.markTodo}</button>
-            <button type="button" class="dl-copy-btn" data-url="${g.links[0]?.url || ""}" data-name="${g.name}">${dict.copyBtn}</button>
+            <button type="button" class="dl-copy-btn" data-slug="${g.slug}" data-name="${g.name}">${dict.copyBtn}</button>
           </div>
         </div>
       `;
 
+      card.querySelectorAll("[data-open-unlock]").forEach(b => b.addEventListener("click", () => openUnlockModal()));
       card.querySelector(".dl-fav-btn")?.addEventListener("click", () => {
         if (favGames.has(g.slug)) favGames.delete(g.slug);
         else favGames.add(g.slug);
@@ -402,12 +650,16 @@
       const copyBtn = card.querySelector(".dl-copy-btn");
       if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
-          const url = copyBtn.getAttribute("data-url");
-          const nm = copyBtn.getAttribute("data-name");
-          if (url) {
-            await safeCopy(url);
-            showToast(dict.copiedGame + nm);
+          const publicLink = (g.links || []).find(l => !isDirectType(l.type));
+          const resolvedFirst = resolveLinkUrl((g.links || [])[0]);
+          const urlToCopy = resolvedFirst || (publicLink ? publicLink.url : "");
+          if (!urlToCopy) {
+            showToast(dict.ulNeedCopy);
+            openUnlockModal();
+            return;
           }
+          await safeCopy(urlToCopy);
+          showToast(dict.copiedGame + g.name);
         });
       }
       grid.appendChild(card);
@@ -424,15 +676,19 @@
 
     const mobileCount = GAMES.filter(g => g.cat === "mobile").length;
     const pcCount = GAMES.filter(g => g.cat === "pc").length;
+    const directCount = GAMES.filter(g => g.direct).length;
 
     document.querySelectorAll("[data-dl-i18n]").forEach(el => {
       const k = el.getAttribute("data-dl-i18n");
       if (!dict[k]) return;
       if (k === "filterAll") el.textContent = `${dict[k]} (${GAMES.length})`;
+      else if (k === "filterDirect") el.textContent = `${dict[k]} (${directCount})`;
       else if (k === "filterMobile") el.textContent = `${dict[k]} (${mobileCount})`;
       else if (k === "filterPc") el.textContent = `${dict[k]} (${pcCount})`;
       else el.textContent = dict[k];
     });
+    const ulJoin = document.getElementById("dlUnlockJoinBtn");
+    if (ulJoin) ulJoin.href = cfg.socials?.discord?.url || "https://discord.gg/Xsfa9tuRNf";
     renderDownloads();
   }
 
@@ -453,6 +709,26 @@
     updateStats();
     applyLang();
     focusHashGame();
+
+    if (unlockedFromUrl) {
+      showToast(I18N[lang].ulSuccess);
+      document.getElementById("directSpotlightBar")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    const ulModal = document.getElementById("dlUnlockModal");
+    document.getElementById("dlUnlockClose")?.addEventListener("click", closeUnlockModal);
+    ulModal?.addEventListener("click", (e) => { if (e.target === ulModal) closeUnlockModal(); });
+    document.getElementById("dlUnlockJoinBtn")?.addEventListener("click", startAutoJoinVerification);
+    const onReturnFromDiscord = () => {
+      if (joinStartedAt && !document.hidden && (Date.now() - joinStartedAt) >= 1200) {
+        completeJoinUnlock();
+      }
+    };
+    window.addEventListener("focus", onReturnFromDiscord);
+    document.addEventListener("visibilitychange", onReturnFromDiscord);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && ulModal && !ulModal.hidden) closeUnlockModal();
+    });
 
     document.getElementById("langBtn").addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";

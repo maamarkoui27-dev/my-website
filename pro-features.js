@@ -45,16 +45,20 @@
       const fallback = window.ECLIPSE_GUILD_DATA?.voiceSnapshot || null;
       let botSnap = null;
 
-      // 1. Try same-origin live-state.json (written every ~1.2s on voice change by cogs/web_sync.py)
+      // 1. Try same-origin live-state.json (written within ~150ms on event & every 2s by cogs/web_sync.py)
       if (location.protocol.startsWith("http")) {
         try {
+          const t0 = performance.now();
           const ctrl = new AbortController();
-          const tm = setTimeout(() => ctrl.abort(), 3500);
-          const r = await fetch(`./live-state.json?t=${Math.floor(Date.now() / 4000)}`, { signal: ctrl.signal, cache: "no-store" });
+          const tm = setTimeout(() => ctrl.abort(), 3000);
+          const r = await fetch(`./live-state.json?t=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
           clearTimeout(tm);
           if (r.ok) {
             const j = await r.json();
-            if (j && Array.isArray(j.channels)) botSnap = j;
+            if (j && Array.isArray(j.channels)) {
+              j._fetchMs = Math.max(1, Math.round(performance.now() - t0));
+              botSnap = j;
+            }
           }
         } catch (_) {}
       }
@@ -62,9 +66,9 @@
       const effectiveBot = (botSnap && (!fallback || (botSnap.generatedAt || 0) >= (fallback.generatedAt || 0))) ? botSnap : fallback;
       const botAgeMs = effectiveBot?.generatedAt ? (Date.now() - effectiveBot.generatedAt) : Infinity;
 
-      // If bot snapshot was updated within last 95 seconds, it already has 100% of ALL VCs & members!
-      if (effectiveBot && botAgeMs < 95000) {
-        return { ...effectiveBot, _mode: "bot-live" };
+      // If bot snapshot is fresh (within 3 min), it has 100% of VCs, Bots, Timers & Hours!
+      if (effectiveBot && botAgeMs < 180000) {
+        return { ...effectiveBot, _fetchMs: botSnap?._fetchMs ?? 1, _mode: "bot-live" };
       }
 
       // 2. Safely check Discord widget.json WITHOUT cache-buster ?cb= (avoids 429 bans!)
@@ -91,20 +95,20 @@
       }
 
       if (widget && Array.isArray(widget.channels)) {
-        // Merge in any extra member fields or recent bot snapshot channels if both exist
-        if (effectiveBot && botAgeMs < 3600000) {
+        // Always enrich Discord widget with bot snapshot metadata (bots, private rooms & cumulative hours)
+        if (effectiveBot) {
           const chMap = new Map(widget.channels.map(c => [c.id, c]));
           const wInVc = new Set((widget.members || []).filter(m => m.channel_id).map(m => m.username));
-          const extraMembers = (effectiveBot.members || []).filter(m => m.channel_id && !wInVc.has(m.username));
+          const extraMembers = (effectiveBot.members || []).filter(m => (m.is_bot || m.channel_id) && !wInVc.has(m.username));
           const extraChs = (effectiveBot.channels || []).filter(c => !chMap.has(c.id) && extraMembers.some(m => m.channel_id === c.id));
-          if (extraMembers.length && botAgeMs < 300000) {
-            return {
-              ...widget,
-              channels: [...widget.channels, ...extraChs],
-              members: [...(widget.members || []), ...extraMembers],
-              _mode: "hybrid-live",
-            };
-          }
+          return {
+            ...effectiveBot,
+            ...widget,
+            channels: [...widget.channels, ...extraChs],
+            members: botAgeMs < 600000 ? [...(widget.members || []), ...extraMembers] : (widget.members || []),
+            bots: effectiveBot.bots || [],
+            _mode: "hybrid-live",
+          };
         }
         return { ...widget, _mode: "discord-widget" };
       }
@@ -197,6 +201,10 @@
 
   // ---- 2. Global Command Palette (Ctrl+K / ⌘K) ----
   const GAMES_QUICK = [
+    ["Downhill Domination", "داون هيل", "downhill", "🚵"], ["Chained Together", "تشيند توغيذر", "chained_together", "⛓️"],
+    ["BeamNG.drive", "بيم إن جي", "beamng_drive", "🚙"], ["Euro Truck Simulator 2", "محاكي الشاحنات 2", "euro_truck_sim_2", "🚛"],
+    ["Brawlhalla", "براولهالا", "brawlhalla", "🥊"], ["Deep Rock Galactic", "ديب روك", "deep_rock_galactic", "⛏️"],
+    ["Unturned", "أنتيرند", "unturned", "🧟"], ["Garry's Mod", "غاريز مود", "garrys_mod", "🔧"],
     ["Free Fire", "فري فاير", "free_fire", "🔥"], ["Blood Strike", "بلود سترايك", "blood_strike", "🩸"],
     ["PUBG Mobile", "ببجي", "pubg_mobile", "🪂"], ["COD Mobile", "كول أوف ديوتي", "cod_mobile", "🎖️"],
     ["Brawl Stars", "براول ستارز", "brawl_stars", "⭐"], ["Stumble Guys", "ستمبل غايز", "stumble_guys", "👑"],
@@ -217,7 +225,7 @@
     const items = [
       // Pages
       { ico: "🏠", g: "Pages", t: isEn() ? "Home Page" : "الصفحة الرئيسية", s: "index.html • Alt+1", href: "index.html" },
-      { ico: "⬇️", g: "Pages", t: isEn() ? "Game Downloads (28)" : "تحميل الألعاب (28 لعبة)", s: "downloads.html • Alt+2", href: "downloads.html" },
+      { ico: "⬇️", g: "Pages", t: isEn() ? "Game Downloads (64)" : "تحميل الألعاب (64 لعبة)", s: "downloads.html • Alt+2", href: "downloads.html" },
       { ico: "🎬", g: "Pages", t: isEn() ? "Anime, Manhwa & Watch Party" : "الأنمي والمانهوا والمشاهدة", s: "media.html • Alt+3", href: "media.html" },
       { ico: "🔴", g: "Pages", t: isEn() ? "Live Streams & Socials" : "اللايفات والحسابات", s: "live.html • Alt+4", href: "live.html" },
       { ico: "🖥️", g: "Pages", t: isEn() ? "PC Builds, Setups & Pro Tips" : "التجميعات، السيت أب والنصائح", s: "setups.html • Alt+5", href: "setups.html" },
@@ -228,8 +236,8 @@
       { ico: "📋", g: "Actions", t: isEn() ? "Copy All Owner Live Links" : "نسخ جميع روابط لايفات الأونر", s: "Kick + TikTok + IG", act: async () => { await copyText(`🔴 steex.b1\n🟢 Kick: ${kickUrl}\n🔴 TikTok: ${ttUrl}\n📸 IG: ${igUrl}`); toast(isEn() ? "✅ Copied live links!" : "✅ تم نسخ روابط الأونر!"); } },
       { ico: "💬", g: "Server", t: isEn() ? "Join ECLIPSE EC Discord" : "دخول سيرفر ديسكورد ECLIPSE EC", s: "discord.gg/Xsfa9tuRNf", href: dcUrl, ext: true },
       // Discord Rooms
-      { ico: "📢", g: "Rooms", t: "قاعة-الفعاليات (Event Hall)", s: "Discord Voice", href: `https://discord.com/channels/${guildId}/${ch.eventHall || "1584732698788765696"}`, ext: true },
-      { ico: "🔴", g: "Rooms", t: "راني-لايف (Live VC)", s: "Discord Voice", href: `https://discord.com/channels/${guildId}/${ch.liveVoice || "1583858648600412191"}`, ext: true },
+      { ico: "📢", g: "Rooms", t: "Event-Hall | الفعاليات", s: "Discord Voice", href: `https://discord.com/channels/${guildId}/${ch.eventHall || "1584732698788765696"}`, ext: true },
+      { ico: "🔴", g: "Rooms", t: "Rani-Live | راني لايف", s: "Discord Voice", href: `https://discord.com/channels/${guildId}/${ch.liveVoice || "1583858648600412191"}`, ext: true },
       { ico: "🖼️", g: "Rooms", t: "photos-wallpapers", s: "Media Hub", href: `https://discord.com/channels/${guildId}/${ch.photos || "1584232644319641702"}`, ext: true },
       { ico: "🌸", g: "Rooms", t: "anime-chat", s: "Media Hub", href: `https://discord.com/channels/${guildId}/${ch.anime || "1584232646584701051"}`, ext: true },
       { ico: "📖", g: "Rooms", t: "manhwa-manga", s: "Media Hub", href: `https://discord.com/channels/${guildId}/${ch.manhwa || "1584232648107098132"}`, ext: true },
@@ -326,7 +334,7 @@
 
   function openPalette() {
     ensureModal();
-    input.placeholder = isEn() ? "Search pages, 28 games, rooms, themes..." : "ابحث في الصفحات، الـ 28 لعبة، الرومات، الثيمات...";
+    input.placeholder = isEn() ? "Search pages, 64 games, rooms, themes..." : "ابحث في الصفحات، الـ 64 لعبة، الرومات، الثيمات...";
     input.value = "";
     activeIdx = 0;
     modal.hidden = false;

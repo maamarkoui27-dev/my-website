@@ -1,5 +1,5 @@
 // ECLIPSE EC — Lightweight Service Worker (instant repeat loads + offline fallback)
-const CACHE_NAME = "eclipse-ec-v15";
+const CACHE_NAME = "eclipse-ec-v23";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

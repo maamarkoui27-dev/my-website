@@ -237,7 +237,7 @@
     const badge = document.getElementById("xpTargetBadge");
 
     function recalc() {
-      let c = Math.max(0, Math.min(49, Number(cur.value) || 0));
+      let c = Math.max(1, Math.min(49, Number(cur.value) || 1));
       let t = Math.max(c + 1, Math.min(50, Number(tgt.value) || 30));
       const perDay = Math.max(5, Math.min(500, Number(msg.value) || 40));
       const needXp = Math.max(0, totalXpForLevel(t) - totalXpForLevel(c));

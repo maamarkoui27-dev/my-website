@@ -6,10 +6,10 @@
       catName: "أعلى السيرفر • Live, Events & Announcements",
       channels: [
         { type: "voice", name: "👑・𝑬𝒄𝒍𝒊𝒑𝒔𝒆 𝑬𝒄", noteAr: "غرفة الإدارة الرسمية (مرئية للجميع)", noteEn: "Official staff room (visible to all)" },
-        { type: "voice", name: "📢・قاعة-الفعاليات", noteAr: "تجمّع الأعضاء للبطولات والإعلانات", noteEn: "All-hands hall for events & tournaments" },
-        { type: "voice", name: "🔴・راني-لايف", noteAr: "روم البثوث المباشرة والتفاعل", noteEn: "Live stream hangout & chat" },
-        { type: "voice", name: "🔄・Moving | انتظار ⏳", noteAr: "نقل تلقائي بعد ثانية واحدة", noteEn: "Auto-move waiting room (1s)" },
-        { type: "news", name: "📢・server-news", noteAr: "الأخبار وإشعارات اللايف التلقائية", noteEn: "News & automatic live alerts" },
+        { type: "voice", name: "📢・𝑬𝒗𝒆𝒏𝒕-𝑯𝒂𝒍𝒍 | الفعاليات", noteAr: "تجمّع الأعضاء للبطولات والإعلانات", noteEn: "All-hands hall for events & tournaments" },
+        { type: "voice", name: "🔴・𝑹𝒂𝒏𝒊-𝑳𝒊𝒗𝒆 | راني لايف", noteAr: "روم البثوث — استماع للجميع والكلام بالإذن", noteEn: "Live hangout — listen-only default, Staff & invited mics" },
+        { type: "voice", name: "🔄・𝑴𝒐𝒗𝒊𝒏𝒈 | انتظار ⏳", noteAr: "نقل تلقائي بعد ثانية واحدة", noteEn: "Auto-move waiting room (1s)" },
+        { type: "news", name: "📢・𝐬𝐞𝐫𝐯𝐞𝐫-𝐧𝐞𝐰𝐬", noteAr: "الأخبار وإعلانات اللايف اليدوية من البانل", noteEn: "News & panel-triggered live alerts" },
       ]
     },
     welcome: {
@@ -37,13 +37,13 @@
       ]
     },
     gaming: {
-      labelAr: "🎮 الألعاب والغرف", labelEn: "🎮 Gaming Hub",
-      catName: "THE GAMING HUB & ROOMS 1–4",
+      labelAr: "🎮 الألعاب والفويس المؤقت", labelEn: "🎮 Gaming & TempVoice",
+      catName: "THE GAMING HUB • TEMP VOICE • ROOMS 1–4",
       channels: [
+        { type: "voice", name: "➕ Creator Channel", noteAr: "ادخل لتُنشئ غرفتك الصوتية الخاصة تلقائياً", noteEn: "Join to auto-create your custom temporary voice room" },
         { type: "text", name: "🎮・gaming-chat", noteAr: "دردشة الجيمرز العامة", noteEn: "General gaming lounge" },
         { type: "text", name: "🔎・find-your-team", noteAr: "ابحث عن سكواد سريع", noteEn: "Find teammates fast" },
-        { type: "text", name: "💬・gaming-chat-1 → 4", noteAr: "4 شاتات ألعاب منظّمة", noteEn: "4 dedicated game text rooms" },
-        { type: "voice", name: "🔊・Gaming Voice 1 → 4", noteAr: "4 غرف صوتية للعب المشترك", noteEn: "4 dedicated squad voice rooms" },
+        { type: "voice", name: "🔊・Gaming Voice 1 → 4", noteAr: "4 غرف صوتية + 4 شاتات ألعاب منظّمة", noteEn: "4 dedicated squad voice & text rooms" },
       ]
     },
     languages: {
@@ -59,13 +59,13 @@
       ]
     },
     staff: {
-      labelAr: "🛡️ الإدارة والحماية", labelEn: "🛡️ Staff & Security",
-      catName: "OWNERSHIP • MANAGEMENT • DEV • LOGS",
+      labelAr: "🛡️ الإدارة والاجتماعات", labelEn: "🛡️ Staff & Security",
+      catName: "OWNERSHIP • HIGH STAFF • ADMIN • LOGS",
       channels: [
-        { type: "cat", name: "👑・OWNERSHIP", noteAr: "قيادة السيرفر والقرارات العليا", noteEn: "Ownership & executive suite" },
-        { type: "cat", name: "🛡️・MANAGEMENT & HIGH STAFF", noteAr: "تنظيم الطاقم والفعاليات", noteEn: "Management & High Staff ops" },
-        { type: "cat", name: "⚙️・DISCORD DEV", noteAr: "أفكار التطوير وإصلاح الأخطاء", noteEn: "Dev ideas & bug reports" },
-        { type: "cat", name: "🔒・SERVER LOGS", noteAr: "سجلات الرولات، الرسائل، والحماية", noteEn: "Role audit, message & security logs" },
+        { type: "voice", name: "👑・𝐎𝐖𝐍𝐄𝐑", noteAr: "غرفة قيادة السيرفر العليا", noteEn: "Owner executive suite" },
+        { type: "voice", name: "👑・𝐡𝐢𝐠𝐡-𝐬𝐭𝐚𝐟𝐟-𝐦𝐞𝐞𝐭𝐢𝐧𝐠", noteAr: "اجتماعات الإدارة العليا والقرارات", noteEn: "High-Staff & Leadership meetings" },
+        { type: "voice", name: "📞・ انتضار ادارة", noteAr: "غرفة انتظار مقابلات الإدارة والدعم", noteEn: "Staff support & admin waiting room" },
+        { type: "cat", name: "⚙️・DISCORD DEV & LOGS", noteAr: "تطوير البوت وسجلات الرولات والحماية 24/7", noteEn: "Bot dev & 24/7 security logs" },
       ]
     },
   };
@@ -130,10 +130,14 @@
 
     const cur = SERVER_MAP[key];
     const typeIcon = { text: "#", voice: "🔊", news: "📢", cat: "📁" };
+    const gd = window.ECLIPSE_GUILD_DATA || {};
+    const cfg = window.ECLIPSE_CONFIG || {};
+    const tier = gd.boostTier ?? cfg.boostTier ?? 3;
+    const chCnt = gd.channelsTotal ?? cfg.channelCount ?? 129;
     bodyEl.innerHTML = `
       <div class="smap-header">
         <span class="smap-cat-name">${cur.catName}</span>
-        <span class="smap-badge">LV.3 • 121+ CH</span>
+        <span class="smap-badge">LV.${tier} • ${chCnt} CH</span>
       </div>
       <div class="smap-list">
         ${cur.channels.map(ch => `

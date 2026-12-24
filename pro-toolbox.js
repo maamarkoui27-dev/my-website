@@ -29,7 +29,7 @@
   let lastFetchTs = 0;
 
   async function getWidgetData(force = false) {
-    if (!force && cachedWidget && Date.now() - lastFetchTs < 4000) return cachedWidget;
+    if (!force && cachedWidget && Date.now() - lastFetchTs < 1500) return cachedWidget;
     try {
       if (typeof window.__eclipseGetLiveVoice === "function") {
         const data = await window.__eclipseGetLiveVoice(force);
@@ -77,16 +77,22 @@
       return;
     }
 
-    // Show ALL active voice rooms & ALL members inside them (zero truncation!)
+    // Show ALL active voice rooms & ALL members inside them (Owner, Staff, Members & Bots + live duration!)
+    const nowMs = Date.now();
     listEl.innerHTML = active.map(ch => {
       const avs = ch.users.map(u =>
-        `<img src="${esc(u.avatar_url)}" alt="${esc(u.username)}" title="${esc(u.username)}" loading="lazy" width="28" height="28" />`
+        `<img src="${esc(u.avatar_url)}" alt="${esc(u.username)}" title="${esc(u.username)}${u.is_bot ? " 🤖 BOT" : ""}" loading="lazy" width="28" height="28" />`
       ).join("");
-      const names = ch.users.map(u => esc(u.username)).join("، ");
+      const names = ch.users.map(u => `${u.is_owner ? "👑 " : ""}${u.is_bot ? "🤖 " : ""}${esc(u.username)}`).join("، ");
+      const priv = ch.private ? "🛡️ " : ch.locked ? "🔒 " : "";
+      const roomSince = Number(ch.room_started_at || ch.users[0]?.vc_joined_at || data?.generatedAt || nowMs);
+      const sec = Math.max(0, Math.floor((nowMs - roomSince) / 1000));
+      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+      const tStr = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       return `<a class="hlp-room" href="https://discord.com/channels/${guildId}/${esc(ch.id)}" target="_blank" rel="noopener noreferrer">
         <div class="hlp-room-top">
-          <span class="hlp-rname"><span class="eq-bars sm" aria-hidden="true"><i></i><i></i><i></i></span>${esc(ch.name)}</span>
-          <span class="hlp-rcnt">${ch.users.length}</span>
+          <span class="hlp-rname"><span class="eq-bars sm" aria-hidden="true"><i></i><i></i><i></i></span>${priv}${esc(ch.name)}</span>
+          <span class="hlp-rcnt mono-num" title="مدة الفويس">⏱️ <i data-hlp-since="${roomSince}">${tStr}</i> • ${ch.users.length}</span>
         </div>
         <div class="hlp-avs">${avs}</div>
         <div class="hlp-names">${names}</div>
@@ -165,23 +171,38 @@
       byCh.get(m.channel_id).users.push(m);
     });
     const active = [...byCh.values()].filter(c => c.users.length > 0).sort((a, b) => b.users.length - a.users.length);
-    const playing = members.filter(m => m.game?.name);
+    const playing = members.filter(m => !m.is_bot && m.game?.name);
+    const activeBots = members.filter(m => m.is_bot);
+    const nowMs = Date.now();
 
     let html = "";
     if (active.length) {
       html += active.map(ch => {
-        const users = ch.users.map(u => `<div class="lsd-user">
-          <img src="${esc(u.avatar_url)}" alt="${esc(u.username)}" width="24" height="24" loading="lazy" />
-          <span>${esc(u.username)}</span>
-          ${u.game?.name ? `<small>🎮 ${esc(u.game.name)}</small>` : ""}
-        </div>`).join("");
+        const users = ch.users.map(u => {
+          const uSince = Number(u.vc_joined_at || data?.generatedAt || nowMs);
+          const uSec = Math.max(0, Math.floor((nowMs - uSince) / 1000));
+          const uh = Math.floor(uSec / 3600), um = Math.floor((uSec % 3600) / 60), us = uSec % 60;
+          const ut = `${String(uh).padStart(2, "0")}:${String(um).padStart(2, "0")}:${String(us).padStart(2, "0")}`;
+          return `<div class="lsd-user">
+            <img src="${esc(u.avatar_url)}" alt="${esc(u.username)}" width="24" height="24" loading="lazy" />
+            <span>${u.is_owner ? "👑 " : ""}${u.is_bot ? "🤖 " : ""}${esc(u.username)}</span>
+            <small class="mono-num" data-hlp-since="${uSince}">${ut}</small>
+            ${u.game?.name ? `<small>🎮 ${esc(u.game.name)}</small>` : ""}
+          </div>`;
+        }).join("");
+        const ico = ch.private ? "🛡️" : ch.locked ? "🔒" : "🔊";
         return `<div class="lsd-room">
-          <div class="lsd-rhead"><span>🔊 ${esc(ch.name)}</span><a href="https://discord.com/channels/${guildId}/${esc(ch.id)}" target="_blank" rel="noopener noreferrer">${isEn() ? "Join" : "ادخل"} ↗</a></div>
+          <div class="lsd-rhead"><span>${ico} ${esc(ch.name)}</span><a href="https://discord.com/channels/${guildId}/${esc(ch.id)}" target="_blank" rel="noopener noreferrer">${isEn() ? "Join" : "ادخل"} ↗</a></div>
           <div class="lsd-users">${users}</div>
         </div>`;
       }).join("");
     } else {
       html += `<div class="hlp-empty">🌙 ${isEn() ? "No one in VC right now." : "ما كاين حتى واحد في الفويس الآن."}</div>`;
+    }
+
+    if (activeBots.length) {
+      html += `<div class="lsd-sec-lbl">🤖 ${isEn() ? "Online Bots" : "البوتات المتواجدة"} (${activeBots.length})</div>`;
+      html += activeBots.map(b => `<div class="lsd-play-row"><strong>🤖 ${esc(b.username)}</strong><span>${b.channel_id ? (isEn() ? "🔊 In Voice" : "🔊 في فويس") : (b.game?.name || (isEn() ? "Online" : "متّصل"))}</span></div>`).join("");
     }
 
     if (playing.length) {
@@ -386,7 +407,11 @@
         } catch (_) {}
       }
       btn.disabled = false;
-      if (!samples.length) { if (out) out.textContent = "—"; return; }
+      if (!samples.length) {
+        if (out) out.textContent = "—";
+        if (tip) tip.textContent = isEn() ? "⚠️ Unreachable (check internet / CORS)." : "⚠️ تعذّر القياس (تحقق من الاتصال بالإنترنت).";
+        return;
+      }
       const avg = Math.round(samples.reduce((a, b) => a + b, 0) / samples.length);
       if (out) out.textContent = `${avg} ms`;
       if (tip) {
@@ -469,8 +494,8 @@
         const tm = (document.getElementById("annTime")?.value || "Friday 21:00 DZ").trim();
         const pr = (document.getElementById("annPrize")?.value || "Champion Role").trim();
         const msg = isEn()
-          ? `📢 **${t}**\n⏰ **Time:** ${tm}\n🏆 **Prize / Details:** ${pr}\n🔊 **Room:** 📢・قاعة-الفعاليات\n@here — See you there! 🌑\nhttps://discord.gg/Xsfa9tuRNf`
-          : `📢 **${t}**\n⏰ **الموعد:** ${tm}\n🏆 **الجائزة / التفاصيل:** ${pr}\n🔊 **الروم:** 📢・قاعة-الفعاليات\n@here — كونوا في الموعد! 🌑\nhttps://discord.gg/Xsfa9tuRNf`;
+          ? `📢 **${t}**\n⏰ **Time:** ${tm}\n🏆 **Prize / Details:** ${pr}\n🔊 **Room:** 📢・𝑬𝒗𝒆𝒏𝒕-𝑯𝒂𝒍𝒍 | الفعاليات\n@here — See you there! 🌑\nhttps://discord.gg/Xsfa9tuRNf`
+          : `📢 **${t}**\n⏰ **الموعد:** ${tm}\n🏆 **الجائزة / التفاصيل:** ${pr}\n🔊 **الروم:** 📢・𝑬𝒗𝒆𝒏𝒕-𝑯𝒂𝒍𝒍 | الفعاليات\n@here — كونوا في الموعد! 🌑\nhttps://discord.gg/Xsfa9tuRNf`;
         await copyTxt(msg);
         toast(isEn() ? "✅ Event announcement copied!" : "✅ تم نسخ إعلان الفعالية جاهز لـ #server-news!");
       });
@@ -611,8 +636,17 @@
     document.getElementById("copyInviteBtn")?.addEventListener("click", () => unlock("share"));
     document.getElementById("shareSiteBtn")?.addEventListener("click", () => unlock("share"));
 
-    // Unlock "radar" automatically on live radar scroll or click
-    if (document.getElementById("live-discord")) unlock("radar");
+    // Unlock "radar" when visitor sees Live Discord Radar or clicks refresh
+    const radarEl = document.getElementById("live-discord");
+    if (radarEl && "IntersectionObserver" in window) {
+      const rio = new IntersectionObserver((entries, obs) => {
+        if (entries.some(en => en.isIntersecting)) {
+          unlock("radar");
+          obs.disconnect();
+        }
+      }, { threshold: 0.2 });
+      rio.observe(radarEl);
+    }
     paint();
   }
 
@@ -633,10 +667,22 @@
       renderHeroLiveCard(cachedWidget);
       renderFloatingDock(cachedWidget);
     });
-    // Subpages without live-discord.js refresh directly every 6s
+    // Live 1s ticker for Hero Live Panel & Floating Side Dock timestamps
+    setInterval(() => {
+      if (document.hidden) return;
+      const now = Date.now();
+      document.querySelectorAll("[data-hlp-since]").forEach(el => {
+        const s0 = Number(el.getAttribute("data-hlp-since"));
+        if (!s0) return;
+        const sec = Math.max(0, Math.floor((now - s0) / 1000));
+        const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        el.textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      });
+    }, 1000);
+    // Subpages without live-discord.js refresh cleanly every 2s (no forced API burst)
     if (!document.getElementById("dcActiveVcs")) {
-      setInterval(() => { if (!document.hidden) syncLiveEverywhere(true); }, 6000);
-      document.addEventListener("visibilitychange", () => { if (!document.hidden) syncLiveEverywhere(true); });
+      setInterval(() => { if (!document.hidden) syncLiveEverywhere(false); }, 2000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) syncLiveEverywhere(false); });
     }
     initZikrPill();
     initSuiteTabs();

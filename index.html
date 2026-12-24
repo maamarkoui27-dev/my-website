@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ECLIPSE EC 🌑 — مجتمع الألعاب والسهرات</title>
-  <meta name="description" content="الموقع الرسمي لمجتمع ECLIPSE EC — ديسكورد، 28 لعبة، رتب تفاعل مجانية، سجل Steam، بطولات، وأداة طلب السكواد." />
+  <meta name="description" content="الموقع الرسمي لمجتمع ECLIPSE EC — ديسكورد، 28 ساحة لعب و 64 لعبة في مركز التحميل، رتب تفاعل مجانية، سجل Steam، بطولات، ورادار فويس لحظي." />
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="canonical" href="https://eclipse-ec.netlify.app/" />
   <link rel="manifest" href="manifest.json" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eclipse-ec.netlify.app/" />
   <meta property="og:title" content="ECLIPSE EC 🌑 — مجتمع الألعاب والسهرات" />
-  <meta property="og:description" content="الموقع الرسمي لمجتمع ECLIPSE EC — لايفات Kick و TikTok (steex.b1)، 28 لعبة، رتب تفاعل مجانية، سجل اللاعبين وتلاوات قرآنية هادئة." />
+  <meta property="og:description" content="الموقع الرسمي لمجتمع ECLIPSE EC — لايفات Kick و TikTok (steex.b1)، 64 لعبة، رتب تفاعل مجانية، سجل اللاعبين وتلاوات قرآنية هادئة." />
   <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/hero-poster.jpg" />
   <link rel="preload" as="image" href="assets/hero-bg.webp" />
   <link rel="preload" as="image" href="assets/neon-moon.webp" />
@@ -27,7 +27,7 @@
   <!-- Dismissible Top Announcement Ribbon -->
   <div id="topRibbon" class="top-ribbon">
     <div class="container ribbon-inner">
-      <span class="ribbon-text" data-i18n="ribbonText">🚀 وصلنا <strong>LV.3 (24 بوست)</strong> و <strong>344+ عضو</strong>! شاهد لايفات <strong>steex.b1</strong> على Kick &amp; TikTok</span>
+      <span class="ribbon-text" data-i18n="ribbonText">🚀 وصلنا <strong>LV.3 (24 بوست)</strong> و <strong data-live-members>356 عضو</strong>! شاهد لايفات <strong>steex.b1</strong> على Kick &amp; TikTok</span>
       <div class="ribbon-links">
         <a href="downloads.html" data-i18n="ribbonDl">⬇️ التحميلات</a>
         <a href="media.html" data-i18n="ribbonMedia">🎬 الميديا</a>
@@ -132,7 +132,7 @@
           <div class="live-pill-row">
             <div class="live-pill">
               <span class="pulse-dot"></span>
-              <span id="liveStatsText">60+ متصل الآن • 345+ عضو في السيرفر</span>
+              <span id="liveStatsText">... متصل الآن • 356 عضو في السيرفر</span>
             </div>
             <a href="#live-discord" class="live-pill live-pill-vc">
               <span class="eq-bars sm" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -184,19 +184,19 @@
 
           <div class="hero-quick-stats">
             <div class="qstat">
-              <strong>28</strong>
-              <span data-i18n="statGames">لعبة متخصصة</span>
+              <strong id="statGamesTotalVal">64</strong>
+              <span data-i18n="statGames">لعبة في التحميلات</span>
             </div>
             <div class="qstat">
-              <strong id="statChannelsVal">121+</strong>
+              <strong id="statChannelsVal">129</strong>
               <span data-i18n="statChannels">قناة وغرفة صوتية</span>
             </div>
             <div class="qstat">
               <strong id="statBoostsVal">LV.3</strong>
-              <span data-i18n="statBoosts">24 بوست للسيرفر</span>
+              <span id="statBoostsLbl" data-i18n="statBoosts">24 بوست للسيرفر</span>
             </div>
             <div class="qstat">
-              <strong id="statRolesVal">72</strong>
+              <strong id="statRolesVal">73</strong>
               <span data-i18n="statRoles">رتبة منظّمة</span>
             </div>
           </div>
@@ -245,9 +245,9 @@
             <a href="#live-discord" class="hlp-see-all">كل الرومات ↓</a>
           </div>
           <div class="hlp-kpis">
-            <div class="hlp-kpi"><strong id="hlpOnline">60</strong><span>🟢 متصل</span></div>
-            <div class="hlp-kpi is-vc"><strong id="hlpInVc">9</strong><span>🎧 في الفويس</span></div>
-            <div class="hlp-kpi"><strong>LV.3</strong><span>🚀 24 بوست</span></div>
+            <div class="hlp-kpi"><strong id="hlpOnline">—</strong><span>🟢 متصل</span></div>
+            <div class="hlp-kpi is-vc"><strong id="hlpInVc">—</strong><span>🎧 في الفويس</span></div>
+            <div class="hlp-kpi"><strong id="hlpBoosts">LV.3</strong><span id="hlpBoostsLbl">🚀 24 بوست</span></div>
           </div>
           <div class="hlp-rooms-lbl">🔊 شكون راه يهدر الآن؟</div>
           <div id="hlpRooms" class="hlp-rooms">
@@ -262,21 +262,21 @@
     <div class="eclipse-marquee" aria-hidden="true">
       <div class="marquee-track">
         <span>🌑 <strong>ECLIPSE EC</strong></span>
-        <span>🚀 <strong>LV.3 • 24 Boosts</strong></span>
-        <span>👥 <strong>344+ Members</strong></span>
+        <span>🚀 <strong data-live-boosts>LV.3 • 24 Boosts</strong></span>
+        <span>👥 <strong data-live-members>356 Members</strong></span>
         <span>🟢 <strong>Kick Live • steexff</strong></span>
         <span>🔴 <strong>TikTok Live • @steexb1</strong></span>
-        <span>🎮 <strong>56 Official Games</strong></span>
+        <span>🎮 <strong>64 Official &amp; Direct Games</strong></span>
         <span>🎬 <strong>Anime &amp; Manhwa Hub</strong></span>
         <span>🍿 <strong>Watch Party 96kbps</strong></span>
         <span>🏆 <strong>Tournaments &amp; Brackets</strong></span>
         <span>🛡️ <strong>Anti-Raid Security</strong></span>
         <span>🌑 <strong>ECLIPSE EC</strong></span>
-        <span>🚀 <strong>LV.3 • 24 Boosts</strong></span>
-        <span>👥 <strong>344+ Members</strong></span>
+        <span>🚀 <strong data-live-boosts>LV.3 • 24 Boosts</strong></span>
+        <span>👥 <strong data-live-members>356 Members</strong></span>
         <span>🟢 <strong>Kick Live • steexff</strong></span>
         <span>🔴 <strong>TikTok Live • @steexb1</strong></span>
-        <span>🎮 <strong>56 Official Games</strong></span>
+        <span>🎮 <strong>64 Official &amp; Direct Games</strong></span>
         <span>🎬 <strong>Anime &amp; Manhwa Hub</strong></span>
         <span>🍿 <strong>Watch Party 96kbps</strong></span>
         <span>🏆 <strong>Tournaments &amp; Brackets</strong></span>
@@ -309,13 +309,18 @@
         <div class="dc-radar-stats">
           <div class="dc-rstat"><strong id="dcStatOnline">—</strong><span>🟢 متصل الآن</span></div>
           <div class="dc-rstat is-vc"><strong id="dcStatInVc">—</strong><span>🎧 داخل الفويس</span></div>
-          <div class="dc-rstat"><strong id="dcStatVcs">13</strong><span>🔊 رومات فويس عامة</span></div>
-          <button id="dcRefreshBtn" type="button" class="dc-refresh-btn" title="تحديث لحظي">🔄 <span id="dcLastUpdate">تحديث...</span></button>
+          <div class="dc-rstat is-bots"><strong id="dcStatBots">—</strong><span>🤖 بوتات السيرفر</span></div>
+          <div class="dc-rstat is-hours"><strong id="dcStatHours" class="mono-num">0.000h</strong><span>⏳ إجمالي ساعات الفويس</span></div>
+          <div class="dc-rstat"><strong id="dcStatVcs">40</strong><span>🔊 إجمالي رومات الفويس</span></div>
+          <button id="dcRefreshBtn" type="button" class="dc-refresh-btn" title="تحديث تلقائي كل 1 ثانية + عدّاد بالملي ثانية">⚡ <span id="dcLastUpdate" class="mono-num">مباشر...</span></button>
         </div>
 
         <div id="dcActiveVcs" class="dc-active-vcs">
-          <div class="dc-vc-empty-state"><span>⏳</span><strong>جاري قراءة حالة الفويس مباشرة من ديسكورد...</strong></div>
+          <div class="dc-vc-empty-state"><span>⏳</span><strong>جاري قراءة حالة الفويس والوقت بالملي ثانية...</strong></div>
         </div>
+
+        <div class="dc-sub-head" id="dcBotsHead">🤖 بوتات السيرفر المتواجدة (في الفويس والسيرفر)</div>
+        <div id="dcBotsStrip" class="dc-bots-strip"></div>
 
         <div class="dc-sub-head">🔊 باقي الرومات الصوتية العامة الجاهزة</div>
         <div id="dcEmptyVcs" class="dc-empty-vcs"></div>
@@ -328,13 +333,17 @@
     <section id="hall-of-fame" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">🏆 MEMBER LEVELS • HALL OF FAME</span>
-          <h2>لفلات الأعضاء ولوحة الشرف</h2>
-          <p>ترتيب كل أعضاء سيرفر ECLIPSE EC حسب مستواهم ونقاط التفاعل (XP) والرتبة الحالية — محدّث تلقائياً من البوت عبر <code>/web_sync</code>.</p>
+          <span class="section-tag">🏆 MEMBER LEVELS &amp; VOICE HOURS • HALL OF FAME</span>
+          <h2>لفلات الأعضاء وساعات الفويس</h2>
+          <p>ترتيب كل أعضاء سيرفر ECLIPSE EC حسب مستواهم (XP) أو إجمالي ساعاتهم في الفويس — محدّث تلقائياً من البوت لحظة بلحظة.</p>
         </div>
         <div id="hofPodium" class="hof-podium"></div>
         <div class="hof-controls">
           <span id="hofMeta" class="hof-meta"></span>
+          <div class="hof-sort-tabs" role="tablist">
+            <button type="button" id="hofSortLevel" class="pill-btn active" data-hof-sort="level">🏆 حسب اللفل</button>
+            <button type="button" id="hofSortVoice" class="pill-btn" data-hof-sort="voice">⏳ حسب ساعات الفويس</button>
+          </div>
           <input id="hofSearch" type="search" class="form-control hof-search" placeholder="ابحث عن اسم عضو أو رتبة..." />
         </div>
         <div id="hofList" class="hof-list"></div>
@@ -568,7 +577,7 @@
         <div class="section-head">
           <span class="section-tag" data-i18n="smapTag">خريطة السيرفر الحية</span>
           <h2 data-i18n="smapTitle">استكشف أقسام ورومات السيرفر قبل الدخول</h2>
-          <p data-i18n="smapDesc">121+ قناة وغرفة صوتية موزعة على 26 قسماً منظّماً — اضغط على أي تبويب لتصفّح الغرف</p>
+          <p data-i18n="smapDesc">129 قناة وغرفة صوتية (منها 40 فويس) موزعة على 26 قسماً منظّماً — اضغط على أي تبويب لتصفّح الغرف</p>
         </div>
         <div id="serverMapTabs" class="filter-pills smap-tabs" role="tablist"></div>
         <div id="serverMapBody" class="smap-card"></div>
@@ -677,7 +686,7 @@
             <div class="schedule-list">
               <div class="sched-row">
                 <span class="sched-ico">🔴</span>
-                <div><strong data-i18n="sc1t">بثوث Kick &amp; TikTok المباشرة</strong><span data-i18n="sc1d">إشعار تلقائي في #server-news و #راني-لايف عند فتح البث</span></div>
+                <div><strong data-i18n="sc1t">بثوث Kick &amp; TikTok المباشرة</strong><span data-i18n="sc1d">إشعار اللايف في #server-news بضغطة زر من بانل الأونر</span></div>
               </div>
               <div class="sched-row">
                 <span class="sched-ico">🍿</span>
@@ -685,7 +694,7 @@
               </div>
               <div class="sched-row">
                 <span class="sched-ico">🏆</span>
-                <div><strong data-i18n="sc3t">بطولات وكاستم السكوادات</strong><span data-i18n="sc3d">تجمّع داخل 📢・قاعة-الفعاليات مع تحكيم الإدارة</span></div>
+                <div><strong data-i18n="sc3t">بطولات وكاستم السكوادات</strong><span data-i18n="sc3d">تجمّع داخل 📢・Event-Hall | الفعاليات مع تحكيم الإدارة</span></div>
               </div>
               <div class="sched-row">
                 <span class="sched-ico">📚</span>
@@ -806,9 +815,9 @@
         </div>
             <div style="margin-top:20px;"></div>
             <div class="esports-lab-grid">
-          <!-- 1. Next Event Countdown -->
+          <!-- 1. Weekly Community Hangout Countdown -->
           <div class="tool-box lab-card lab-countdown">
-            <div class="lab-badge">📅 الفعالية القادمة • الجمعة 21:00 DZ</div>
+            <div class="lab-badge">📅 سهرة أسبوعية • كل جمعة 21:00 DZ</div>
             <h3>⏳ العدّاد التنازلي لسهرة Watch Party &amp; البطولة</h3>
             <div class="cd-grid" dir="ltr">
               <div class="cd-cell"><strong id="cdDays">00</strong><span>DAYS</span></div>
@@ -849,9 +858,9 @@
           <!-- 4. Server XP & Rank Calculator -->
           <div class="tool-box lab-card">
             <div class="lab-badge">🏆 leveling.py</div>
-            <h3>📊 حاسبة الرتب والـ XP (Lv 0 → 50)</h3>
+            <h3>📊 حاسبة الرتب والـ XP (Lv 1 → 50)</h3>
             <div class="xp-inputs-row">
-              <label><span>لفلك الحالي</span><input id="xpCurLv" type="number" class="form-control" min="0" max="49" value="5" /></label>
+              <label><span>لفلك الحالي</span><input id="xpCurLv" type="number" class="form-control" min="1" max="49" value="5" /></label>
               <label><span>الهدف</span><input id="xpTgtLv" type="number" class="form-control" min="1" max="50" value="30" /></label>
               <label><span>رسائل / يوم</span><input id="xpMsgsDay" type="number" class="form-control" min="5" max="500" value="40" /></label>
             </div>
@@ -942,9 +951,9 @@
               </div>
             </div>
             <div class="ping-box">
-              <div><span>📶 قياس البينغ السريع (Discord Edge)</span><strong id="pingResultVal">—</strong></div>
+              <div><span>📶 زمن استجابة Discord (HTTP)</span><strong id="pingResultVal">—</strong></div>
               <button id="pingTestBtn" type="button" class="btn-hero-secondary btn-sm-pill">فحص الآن</button>
-              <small id="pingResultTip" class="muted">اضغط لفحص استجابة اتصالك مباشرة.</small>
+              <small id="pingResultTip" class="muted">اضغط لفحص زمن الاستجابة الفعلي نحو خوادم Discord.</small>
             </div>
           </div>
         </div>
@@ -1057,7 +1066,7 @@
             <span class="ps-ico">⬇️</span>
             <div>
               <strong data-i18n="switchDlTitle">صفحة تحميل الألعاب</strong>
-              <span data-i18n="switchDlSub">روابط رسمية لكل الـ 56 لعبة ومن وين تحمّلها</span>
+              <span data-i18n="switchDlSub">روابط رسمية ومباشرة لكل الـ 64 لعبة ومن وين تحمّلها</span>
             </div>
           </a>
           <a href="media.html" class="page-switch-card has-art">
