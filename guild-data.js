@@ -1,8 +1,8 @@
 // Auto-synced live snapshot from ECLIPSE EC Discord Server & leveling DB
 window.ECLIPSE_GUILD_DATA = {
-  "updatedAt": "2026-12-26 00:43 UTC",
-  "membersTotal": 384,
-  "humansTotal": 370,
+  "updatedAt": "2026-12-26 01:05 UTC",
+  "membersTotal": 386,
+  "humansTotal": 372,
   "botsTotal": 14,
   "boostTier": 3,
   "boostCount": 22,
@@ -102,13 +102,13 @@ window.ECLIPSE_GUILD_DATA = {
       "name": "𝒔𝒕𝒆𝒆𝒙.𝒃1",
       "username": "steexb1",
       "level": 7,
-      "xp": 79,
+      "xp": 394,
       "nextXp": 2550,
-      "pct": 3,
-      "totalXp": 5329,
-      "voiceSeconds": 105292,
-      "voiceHours": 29.25,
-      "voiceSessions": 26,
+      "pct": 15,
+      "totalXp": 5644,
+      "voiceSeconds": 106599,
+      "voiceHours": 29.61,
+      "voiceSessions": 27,
       "role": "𝐄𝐂 | Owner",
       "roleCol": "#ffd103",
       "avatar": "https://cdn.discordapp.com/avatars/1346433310880038976/c7bcb2ca1fad50c82a2306a875cf8b89.png?size=128",
@@ -135,13 +135,13 @@ window.ECLIPSE_GUILD_DATA = {
       "id": "1428838872728604706",
       "name": "ᵛᵒˣ 𝐀𝐒𝐓𝐑𝐎.𝙗𝟑",
       "username": "astro.b3",
-      "level": 5,
-      "xp": 1309,
-      "nextXp": 1350,
-      "pct": 97,
-      "totalXp": 3309,
-      "voiceSeconds": 83908,
-      "voiceHours": 23.31,
+      "level": 6,
+      "xp": 289,
+      "nextXp": 1900,
+      "pct": 15,
+      "totalXp": 3639,
+      "voiceSeconds": 85249,
+      "voiceHours": 23.68,
       "voiceSessions": 14,
       "role": "𝐄𝐂 | Head Admin",
       "roleCol": "#faa200",
@@ -170,12 +170,12 @@ window.ECLIPSE_GUILD_DATA = {
       "name": "DAMON b4",
       "username": "demon093854",
       "level": 5,
-      "xp": 577,
+      "xp": 907,
       "nextXp": 1350,
-      "pct": 43,
-      "totalXp": 2577,
-      "voiceSeconds": 33397,
-      "voiceHours": 9.28,
+      "pct": 67,
+      "totalXp": 2907,
+      "voiceSeconds": 34738,
+      "voiceHours": 9.65,
       "voiceSessions": 37,
       "role": "𝐄𝐂 | Community Manager",
       "roleCol": "#a78bfa",
@@ -183,20 +183,20 @@ window.ECLIPSE_GUILD_DATA = {
       "source": "lurkr-unified"
     },
     {
-      "id": "1063822552188854302",
-      "name": "!",
-      "username": "r9vg",
-      "level": 4,
-      "xp": 565,
-      "nextXp": 900,
-      "pct": 63,
-      "totalXp": 1665,
-      "voiceSeconds": 6630,
-      "voiceHours": 1.84,
-      "voiceSessions": 5,
-      "role": "𝐄𝐂 | Member",
-      "roleCol": "#94a3b8",
-      "avatar": "https://cdn.discordapp.com/avatars/1063822552188854302/b3856b57540002a4fc8b82d44cbd974a.png?size=128",
+      "id": "1535474161030266911",
+      "name": "ᴿᴵᵛᴵᴺᴳᴱᴿ. b₂",
+      "username": "stxxb1_29911",
+      "level": 5,
+      "xp": 220,
+      "nextXp": 1350,
+      "pct": 16,
+      "totalXp": 2220,
+      "voiceSeconds": 27891,
+      "voiceHours": 7.75,
+      "voiceSessions": 11,
+      "role": "𝐄𝐂 | Management",
+      "roleCol": "#ff2323",
+      "avatar": "https://cdn.discordapp.com/avatars/1535474161030266911/540079d9ba212afefea5433f3adb7993.png?size=128",
       "source": "lurkr-unified"
     }
   ],
@@ -206,13 +206,13 @@ window.ECLIPSE_GUILD_DATA = {
       "name": "𝒔𝒕𝒆𝒆𝒙.𝒃1",
       "username": "steexb1",
       "level": 7,
-      "xp": 79,
+      "xp": 394,
       "nextXp": 2550,
-      "pct": 3,
-      "totalXp": 5329,
-      "voiceSeconds": 105292,
-      "voiceHours": 29.25,
-      "voiceSessions": 26,
+      "pct": 15,
+      "totalXp": 5644,
+      "voiceSeconds": 106599,
+      "voiceHours": 29.61,
+      "voiceSessions": 27,
       "role": "𝐄𝐂 | Owner",
       "roleCol": "#ffd103",
       "avatar": "https://cdn.discordapp.com/avatars/1346433310880038976/c7bcb2ca1fad50c82a2306a875cf8b89.png?size=128",
@@ -239,13 +239,13 @@ window.ECLIPSE_GUILD_DATA = {
       "id": "1428838872728604706",
       "name": "ᵛᵒˣ 𝐀𝐒𝐓𝐑𝐎.𝙗𝟑",
       "username": "astro.b3",
-      "level": 5,
-      "xp": 1309,
-      "nextXp": 1350,
-      "pct": 97,
-      "totalXp": 3309,
-      "voiceSeconds": 83908,
-      "voiceHours": 23.31,
+      "level": 6,
+      "xp": 289,
+      "nextXp": 1900,
+      "pct": 15,
+      "totalXp": 3639,
+      "voiceSeconds": 85249,
+      "voiceHours": 23.68,
       "voiceSessions": 14,
       "role": "𝐄𝐂 | Head Admin",
       "roleCol": "#faa200",
@@ -274,12 +274,12 @@ window.ECLIPSE_GUILD_DATA = {
       "name": "DAMON b4",
       "username": "demon093854",
       "level": 5,
-      "xp": 577,
+      "xp": 907,
       "nextXp": 1350,
-      "pct": 43,
-      "totalXp": 2577,
-      "voiceSeconds": 33397,
-      "voiceHours": 9.28,
+      "pct": 67,
+      "totalXp": 2907,
+      "voiceSeconds": 34738,
+      "voiceHours": 9.65,
       "voiceSessions": 37,
       "role": "𝐄𝐂 | Community Manager",
       "roleCol": "#a78bfa",
@@ -287,17 +287,34 @@ window.ECLIPSE_GUILD_DATA = {
       "source": "lurkr-unified"
     },
     {
+      "id": "1535474161030266911",
+      "name": "ᴿᴵᵛᴵᴺᴳᴱᴿ. b₂",
+      "username": "stxxb1_29911",
+      "level": 5,
+      "xp": 220,
+      "nextXp": 1350,
+      "pct": 16,
+      "totalXp": 2220,
+      "voiceSeconds": 27891,
+      "voiceHours": 7.75,
+      "voiceSessions": 11,
+      "role": "𝐄𝐂 | Management",
+      "roleCol": "#ff2323",
+      "avatar": "https://cdn.discordapp.com/avatars/1535474161030266911/540079d9ba212afefea5433f3adb7993.png?size=128",
+      "source": "lurkr-unified"
+    },
+    {
       "id": "1063822552188854302",
       "name": "!",
       "username": "r9vg",
       "level": 4,
-      "xp": 565,
+      "xp": 595,
       "nextXp": 900,
-      "pct": 63,
-      "totalXp": 1665,
-      "voiceSeconds": 6630,
-      "voiceHours": 1.84,
-      "voiceSessions": 5,
+      "pct": 66,
+      "totalXp": 1695,
+      "voiceSeconds": 6783,
+      "voiceHours": 1.88,
+      "voiceSessions": 6,
       "role": "𝐄𝐂 | Member",
       "roleCol": "#94a3b8",
       "avatar": "https://cdn.discordapp.com/avatars/1063822552188854302/b3856b57540002a4fc8b82d44cbd974a.png?size=128",
@@ -321,6 +338,23 @@ window.ECLIPSE_GUILD_DATA = {
       "source": "lurkr-unified"
     },
     {
+      "id": "1237930967067398185",
+      "name": "『EC』 Salah",
+      "username": "salah023387",
+      "level": 4,
+      "xp": 520,
+      "nextXp": 900,
+      "pct": 58,
+      "totalXp": 1620,
+      "voiceSeconds": 6484,
+      "voiceHours": 1.8,
+      "voiceSessions": 2,
+      "role": "𝐄𝐂 | High Staff",
+      "roleCol": "#a78bfa",
+      "avatar": "https://cdn.discordapp.com/avatars/1237930967067398185/44a6b9e465c2e713b6a2400058cbf3b4.png?size=128",
+      "source": "lurkr-unified"
+    },
+    {
       "id": "1534528706750451814",
       "name": "Barber",
       "username": "barber0661",
@@ -335,23 +369,6 @@ window.ECLIPSE_GUILD_DATA = {
       "role": "𝐄𝐂 | Member",
       "roleCol": "#94a3b8",
       "avatar": "https://cdn.discordapp.com/avatars/1534528706750451814/ff45b902d3f58db0e4e00d60f42c7c6a.png?size=128",
-      "source": "lurkr-unified"
-    },
-    {
-      "id": "1237930967067398185",
-      "name": "『EC』 Salah",
-      "username": "salah023387",
-      "level": 4,
-      "xp": 190,
-      "nextXp": 900,
-      "pct": 21,
-      "totalXp": 1290,
-      "voiceSeconds": 5143,
-      "voiceHours": 1.43,
-      "voiceSessions": 2,
-      "role": "𝐄𝐂 | High Staff",
-      "roleCol": "#a78bfa",
-      "avatar": "https://cdn.discordapp.com/avatars/1237930967067398185/44a6b9e465c2e713b6a2400058cbf3b4.png?size=128",
       "source": "lurkr-unified"
     },
     {
@@ -440,6 +457,23 @@ window.ECLIPSE_GUILD_DATA = {
       "source": "lurkr-unified"
     },
     {
+      "id": "434679216672342018",
+      "name": "ℳℐ𝒩𝒪ℳ",
+      "username": "fdrec.",
+      "level": 2,
+      "xp": 255,
+      "nextXp": 300,
+      "pct": 85,
+      "totalXp": 505,
+      "voiceSeconds": 32580,
+      "voiceHours": 9.05,
+      "voiceSessions": 5,
+      "role": "𝐄𝐂 | Member",
+      "roleCol": "#94a3b8",
+      "avatar": "https://cdn.discordapp.com/avatars/434679216672342018/83676e309a980d0c759112a2daa4c8a7.png?size=128",
+      "source": "lurkr-unified"
+    },
+    {
       "id": "245311774323113986",
       "name": "Dz-KaTaNa",
       "username": "dzkatana4106",
@@ -461,16 +495,33 @@ window.ECLIPSE_GUILD_DATA = {
       "name": "𝐄𝐂 | 𝕂𝕆𝔹𝔸_𝕏𝟛 ⚔️",
       "username": "x_koba_jsms",
       "level": 2,
-      "xp": 73,
+      "xp": 103,
       "nextXp": 300,
-      "pct": 24,
-      "totalXp": 323,
-      "voiceSeconds": 32648,
-      "voiceHours": 9.07,
-      "voiceSessions": 12,
+      "pct": 34,
+      "totalXp": 353,
+      "voiceSeconds": 32814,
+      "voiceHours": 9.12,
+      "voiceSessions": 13,
       "role": "𝐄𝐂 | Streamer",
       "roleCol": "#a78bfa",
       "avatar": "https://cdn.discordapp.com/avatars/1497333339756036137/1bf050b64b48d4e8384778f71e65b3e8.png?size=128",
+      "source": "lurkr-unified"
+    },
+    {
+      "id": "1396314602391863458",
+      "name": "Ouail_DZ",
+      "username": "ouail_dz.",
+      "level": 2,
+      "xp": 19,
+      "nextXp": 300,
+      "pct": 6,
+      "totalXp": 269,
+      "voiceSeconds": 2223,
+      "voiceHours": 0.62,
+      "voiceSessions": 11,
+      "role": "𝐄𝐂 | Member",
+      "roleCol": "#94a3b8",
+      "avatar": "https://cdn.discordapp.com/avatars/1396314602391863458/c8093b06fba398d9e3a264c42ccbfc54.png?size=128",
       "source": "lurkr-unified"
     },
     {
@@ -491,23 +542,6 @@ window.ECLIPSE_GUILD_DATA = {
       "source": "lurkr-unified"
     },
     {
-      "id": "1396314602391863458",
-      "name": "Ouail_DZ",
-      "username": "ouail_dz.",
-      "level": 1,
-      "xp": 146,
-      "nextXp": 150,
-      "pct": 97,
-      "totalXp": 246,
-      "voiceSeconds": 2196,
-      "voiceHours": 0.61,
-      "voiceSessions": 10,
-      "role": "𝐄𝐂 | Member",
-      "roleCol": "#94a3b8",
-      "avatar": "https://cdn.discordapp.com/avatars/1396314602391863458/c8093b06fba398d9e3a264c42ccbfc54.png?size=128",
-      "source": "lurkr-unified"
-    },
-    {
       "id": "1286255454325968920",
       "name": "⃟",
       "username": "z1c5",
@@ -525,20 +559,20 @@ window.ECLIPSE_GUILD_DATA = {
       "source": "lurkr-unified"
     },
     {
-      "id": "434679216672342018",
-      "name": "ℳℐ𝒩𝒪ℳ",
-      "username": "fdrec.",
+      "id": "1584090744602366032",
+      "name": "Ma9yous !!!",
+      "username": "ma9yousdzz",
       "level": 1,
-      "xp": 75,
+      "xp": 28,
       "nextXp": 150,
-      "pct": 50,
-      "totalXp": 175,
-      "voiceSeconds": 31239,
-      "voiceHours": 8.68,
-      "voiceSessions": 5,
-      "role": "𝐄𝐂 | Member",
-      "roleCol": "#94a3b8",
-      "avatar": "https://cdn.discordapp.com/avatars/434679216672342018/83676e309a980d0c759112a2daa4c8a7.png?size=128",
+      "pct": 19,
+      "totalXp": 128,
+      "voiceSeconds": 19839,
+      "voiceHours": 5.51,
+      "voiceSessions": 3,
+      "role": "𝐄𝐂 | Among Us",
+      "roleCol": "#a78bfa",
+      "avatar": "https://cdn.discordapp.com/avatars/1584090744602366032/0fe7cb12bcb288053af0d8da4610609d.png?size=128",
       "source": "lurkr-unified"
     },
     {
@@ -627,20 +661,20 @@ window.ECLIPSE_GUILD_DATA = {
       "source": "lurkr-unified"
     },
     {
-      "id": "1584090744602366032",
-      "name": "Ma9yous !!!",
-      "username": "ma9yousdzz",
+      "id": "1562136977904771202",
+      "name": "Rahim dz",
+      "username": "rahimdz0710",
       "level": 0,
-      "xp": 53,
+      "xp": 51,
       "nextXp": 100,
-      "pct": 53,
-      "totalXp": 53,
-      "voiceSeconds": 19589,
-      "voiceHours": 5.44,
-      "voiceSessions": 2,
-      "role": "𝐄𝐂 | Among Us",
-      "roleCol": "#a78bfa",
-      "avatar": "https://cdn.discordapp.com/avatars/1584090744602366032/0fe7cb12bcb288053af0d8da4610609d.png?size=128",
+      "pct": 51,
+      "totalXp": 51,
+      "voiceSeconds": 72231,
+      "voiceHours": 20.06,
+      "voiceSessions": 16,
+      "role": "𝐄𝐂 | Member",
+      "roleCol": "#94a3b8",
+      "avatar": "https://cdn.discordapp.com/avatars/1562136977904771202/a6020b39ba84453ad7cf028e37fcabc5.png?size=128",
       "source": "lurkr-unified"
     },
     {
@@ -675,23 +709,6 @@ window.ECLIPSE_GUILD_DATA = {
       "role": "𝐄𝐂 | Member",
       "roleCol": "#94a3b8",
       "avatar": "https://cdn.discordapp.com/avatars/1523119740867051520/2509f7e7548d9407cbed669d5b20d857.png?size=128",
-      "source": "lurkr-unified"
-    },
-    {
-      "id": "1562136977904771202",
-      "name": "Rahim dz",
-      "username": "rahimdz0710",
-      "level": 0,
-      "xp": 36,
-      "nextXp": 100,
-      "pct": 36,
-      "totalXp": 36,
-      "voiceSeconds": 72136,
-      "voiceHours": 20.04,
-      "voiceSessions": 15,
-      "role": "𝐄𝐂 | Member",
-      "roleCol": "#94a3b8",
-      "avatar": "https://cdn.discordapp.com/avatars/1562136977904771202/a6020b39ba84453ad7cf028e37fcabc5.png?size=128",
       "source": "lurkr-unified"
     },
     {
@@ -818,10 +835,10 @@ window.ECLIPSE_GUILD_DATA = {
     "id": "1348700932367454249",
     "name": "𝑬𝑪𝑳𝑰𝑷𝑺𝑬 𝑬𝑪  🌑",
     "source": "bot",
-    "generatedAt": 1798245799267,
-    "presence_count": 59,
-    "voice_count": 6,
-    "human_voice_count": 6,
+    "generatedAt": 1798247140197,
+    "presence_count": 56,
+    "voice_count": 7,
+    "human_voice_count": 7,
     "bot_voice_count": 0,
     "bots_online_count": 13,
     "bots_total_count": 14,
@@ -831,15 +848,16 @@ window.ECLIPSE_GUILD_DATA = {
     "boost_tier": 3,
     "boost_count": 22,
     "roles_count": 90,
-    "members_total": 384,
-    "server_voice_base_ms": 719853000,
+    "members_total": 386,
+    "server_voice_base_ms": 722180000,
     "active_vc_joins": [
       1798240655900,
       1798243344144,
-      1798244502572,
       1798245361754,
-      1798245442949,
-      1798245507626
+      1798245507626,
+      1798245897963,
+      1798246272005,
+      1798247058581
     ],
     "channels": [
       {
@@ -914,7 +932,7 @@ window.ECLIPSE_GUILD_DATA = {
         "category": "━━━ 🎮 GAMING ROOM 1 ━━━",
         "private": false,
         "locked": false,
-        "room_started_at": 1798243344144
+        "room_started_at": 1798245507626
       },
       {
         "id": "1581404990596190449",
@@ -922,7 +940,8 @@ window.ECLIPSE_GUILD_DATA = {
         "position": 23,
         "category": "━━━ 🎮 GAMING ROOM 2 ━━━",
         "private": false,
-        "locked": false
+        "locked": false,
+        "room_started_at": 1798243344144
       },
       {
         "id": "1581404997466456155",
@@ -996,60 +1015,6 @@ window.ECLIPSE_GUILD_DATA = {
         }
       },
       {
-        "id": "1346433310880038976",
-        "username": "𝒔𝒕𝒆𝒆𝒙.𝒃1",
-        "status": "online",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1346433310880038976/c7bcb2ca1fad50c82a2306a875cf8b89.png?size=128",
-        "channel_id": "1581404982513766552",
-        "is_bot": false,
-        "is_owner": true,
-        "vc_joined_at": 1798244502572,
-        "vc_total_base_ms": 103996000,
-        "vc_sessions": 26,
-        "mute": false,
-        "self_mute": false,
-        "deaf": false,
-        "self_deaf": false,
-        "self_stream": false,
-        "self_video": false
-      },
-      {
-        "id": "1511548534933946398",
-        "username": "DAMON b4",
-        "status": "online",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1511548534933946398/21de0ffb7516af59ce13c3f818348a95.png?size=128",
-        "channel_id": "1581404982513766552",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_joined_at": 1798243344144,
-        "vc_total_base_ms": 30942000,
-        "vc_sessions": 37,
-        "mute": true,
-        "self_mute": true,
-        "deaf": false,
-        "self_deaf": false,
-        "self_stream": true,
-        "self_video": false
-      },
-      {
-        "id": "1428838872728604706",
-        "username": "ᵛᵒˣ 𝐀𝐒𝐓𝐑𝐎.𝙗𝟑",
-        "status": "dnd",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1428838872728604706/25c20de42a50ea6114a51c0273fd1912.png?size=128",
-        "channel_id": "1581404982513766552",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_joined_at": 1798245361754,
-        "vc_total_base_ms": 83471000,
-        "vc_sessions": 14,
-        "mute": false,
-        "self_mute": false,
-        "deaf": false,
-        "self_deaf": false,
-        "self_stream": false,
-        "self_video": false
-      },
-      {
         "id": "434679216672342018",
         "username": "ℳℐ𝒩𝒪ℳ",
         "status": "online",
@@ -1068,16 +1033,88 @@ window.ECLIPSE_GUILD_DATA = {
         "self_video": false
       },
       {
+        "id": "1346433310880038976",
+        "username": "𝒔𝒕𝒆𝒆𝒙.𝒃1",
+        "status": "online",
+        "avatar_url": "https://cdn.discordapp.com/avatars/1346433310880038976/c7bcb2ca1fad50c82a2306a875cf8b89.png?size=128",
+        "channel_id": "1581404990596190449",
+        "is_bot": false,
+        "is_owner": true,
+        "vc_joined_at": 1798245897963,
+        "vc_total_base_ms": 105357000,
+        "vc_sessions": 27,
+        "mute": false,
+        "self_mute": false,
+        "deaf": false,
+        "self_deaf": false,
+        "self_stream": false,
+        "self_video": false
+      },
+      {
+        "id": "1511548534933946398",
+        "username": "DAMON b4",
+        "status": "online",
+        "avatar_url": "https://cdn.discordapp.com/avatars/1511548534933946398/21de0ffb7516af59ce13c3f818348a95.png?size=128",
+        "channel_id": "1581404990596190449",
+        "is_bot": false,
+        "is_owner": false,
+        "vc_joined_at": 1798243344144,
+        "vc_total_base_ms": 30942000,
+        "vc_sessions": 37,
+        "mute": false,
+        "self_mute": false,
+        "deaf": false,
+        "self_deaf": false,
+        "self_stream": false,
+        "self_video": false
+      },
+      {
+        "id": "1535474161030266911",
+        "username": "ᴿᴵᵛᴵᴺᴳᴱᴿ. b₂",
+        "status": "dnd",
+        "avatar_url": "https://cdn.discordapp.com/avatars/1535474161030266911/540079d9ba212afefea5433f3adb7993.png?size=128",
+        "channel_id": "1581404990596190449",
+        "is_bot": false,
+        "is_owner": false,
+        "vc_joined_at": 1798246272005,
+        "vc_total_base_ms": 27023000,
+        "vc_sessions": 11,
+        "mute": false,
+        "self_mute": false,
+        "deaf": false,
+        "self_deaf": false,
+        "self_stream": false,
+        "self_video": false
+      },
+      {
+        "id": "1428838872728604706",
+        "username": "ᵛᵒˣ 𝐀𝐒𝐓𝐑𝐎.𝙗𝟑",
+        "status": "dnd",
+        "avatar_url": "https://cdn.discordapp.com/avatars/1428838872728604706/25c20de42a50ea6114a51c0273fd1912.png?size=128",
+        "channel_id": "1581404990596190449",
+        "is_bot": false,
+        "is_owner": false,
+        "vc_joined_at": 1798245361754,
+        "vc_total_base_ms": 83471000,
+        "vc_sessions": 14,
+        "mute": false,
+        "self_mute": false,
+        "deaf": false,
+        "self_deaf": false,
+        "self_stream": false,
+        "self_video": false
+      },
+      {
         "id": "1497333339756036137",
         "username": "𝐄𝐂 | 𝕂𝕆𝔹𝔸_𝕏𝟛 ⚔️",
         "status": "online",
         "avatar_url": "https://cdn.discordapp.com/avatars/1497333339756036137/1bf050b64b48d4e8384778f71e65b3e8.png?size=128",
-        "channel_id": "1581404982513766552",
+        "channel_id": "1581404990596190449",
         "is_bot": false,
         "is_owner": false,
-        "vc_joined_at": 1798245442949,
-        "vc_total_base_ms": 32292000,
-        "vc_sessions": 12,
+        "vc_joined_at": 1798247058581,
+        "vc_total_base_ms": 32733000,
+        "vc_sessions": 13,
         "mute": false,
         "self_mute": false,
         "deaf": false,
@@ -1216,7 +1253,7 @@ window.ECLIPSE_GUILD_DATA = {
         "vc_total_base_ms": 0,
         "vc_sessions": 0,
         "game": {
-          "name": "🎵 music on 548975 servers"
+          "name": "🎵 music on 548986 servers"
         }
       },
       {
@@ -1249,8 +1286,8 @@ window.ECLIPSE_GUILD_DATA = {
         "avatar_url": "https://cdn.discordapp.com/avatars/1063822552188854302/b3856b57540002a4fc8b82d44cbd974a.png?size=64",
         "is_bot": false,
         "is_owner": false,
-        "vc_total_base_ms": 6630000,
-        "vc_sessions": 5,
+        "vc_total_base_ms": 6783000,
+        "vc_sessions": 6,
         "game": {
           "name": "Rocket League"
         }
@@ -1266,6 +1303,19 @@ window.ECLIPSE_GUILD_DATA = {
         "vc_sessions": 0,
         "game": {
           "name": "VALORANT"
+        }
+      },
+      {
+        "id": "1528760892303478915",
+        "username": "abdou",
+        "status": "online",
+        "avatar_url": "https://cdn.discordapp.com/avatars/1528760892303478915/bdc6f3174f0fa00c6bc49a2b0a818b82.png?size=64",
+        "is_bot": false,
+        "is_owner": false,
+        "vc_total_base_ms": 0,
+        "vc_sessions": 0,
+        "game": {
+          "name": "NINJA HEX 🐱‍👤"
         }
       },
       {
@@ -1291,46 +1341,20 @@ window.ECLIPSE_GUILD_DATA = {
         "vc_total_base_ms": 0,
         "vc_sessions": 0,
         "game": {
-          "name": "Spotify: B.M.S (by my side)"
+          "name": "Spotify: The Night Is Still Young"
         }
       },
       {
-        "id": "1563248194345902346",
-        "username": "Moussa41x",
+        "id": "1408298323827228782",
+        "username": "✦ 𝓩𝓘𝓝𝓞",
         "status": "online",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1563248194345902346/c1484176b93b2e1f737533f471778496.png?size=64",
+        "avatar_url": "https://cdn.discordapp.com/avatars/1408298323827228782/cc48b6b74b67856de69e6d34ac2d3814.png?size=64",
         "is_bot": false,
         "is_owner": false,
         "vc_total_base_ms": 0,
         "vc_sessions": 0,
         "game": {
-          "name": "SKlauncher 4.0"
-        }
-      },
-      {
-        "id": "1411350595616506052",
-        "username": "RTA !!",
-        "status": "online",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1411350595616506052/e3842008dd76e4a59186b1c6e0ef2b41.png?size=64",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_total_base_ms": 0,
-        "vc_sessions": 0,
-        "game": {
-          "name": "Rocket League with Medal"
-        }
-      },
-      {
-        "id": "1505705938315907083",
-        "username": "TH_SOY",
-        "status": "dnd",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1505705938315907083/b2665a0d61d8db0f9881e6b70d105302.png?size=64",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_total_base_ms": 0,
-        "vc_sessions": 0,
-        "game": {
-          "name": "GTA V with Medal"
+          "name": "Resident Evil Requiem"
         }
       },
       {
@@ -1356,7 +1380,7 @@ window.ECLIPSE_GUILD_DATA = {
         "vc_total_base_ms": 0,
         "vc_sessions": 0,
         "game": {
-          "name": "Call of Duty®: Modern Warfare 4"
+          "name": "Call of Duty: Modern Warfare II"
         }
       },
       {
@@ -1412,19 +1436,6 @@ window.ECLIPSE_GUILD_DATA = {
         }
       },
       {
-        "id": "1195371700259393579",
-        "username": "𝐄𝐂 𝑯𝒂𝒊𝒕𝒉𝒂𝒎 𝒄𝒉𝒊𝒌𝒐𝒖",
-        "status": "dnd",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1195371700259393579/a_4f94547399343cf95cd47d9cef8c7f5d.gif?size=64",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_total_base_ms": 0,
-        "vc_sessions": 0,
-        "game": {
-          "name": "Grand Theft Auto VI"
-        }
-      },
-      {
         "id": "1389956916456980570",
         "username": "𝙋𝙖𝙣𝙞𝙠𝙖 ☣",
         "status": "online",
@@ -1458,26 +1469,6 @@ window.ECLIPSE_GUILD_DATA = {
         "vc_sessions": 0
       },
       {
-        "id": "1360187122191044720",
-        "username": "! ˢᵏᵃⁿᵈᵉʳZyroxX",
-        "status": "dnd",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1360187122191044720/b109d7c89eb5561c21a6e91577036b74.png?size=64",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_total_base_ms": 19119000,
-        "vc_sessions": 10
-      },
-      {
-        "id": "1528760892303478915",
-        "username": "abdou",
-        "status": "online",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1528760892303478915/bdc6f3174f0fa00c6bc49a2b0a818b82.png?size=64",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_total_base_ms": 0,
-        "vc_sessions": 0
-      },
-      {
         "id": "245311774323113986",
         "username": "Dz-KaTaNa",
         "status": "online",
@@ -1498,14 +1489,24 @@ window.ECLIPSE_GUILD_DATA = {
         "vc_sessions": 0
       },
       {
+        "id": "1506985639055462411",
+        "username": "NINA🎀",
+        "status": "online",
+        "avatar_url": "https://cdn.discordapp.com/avatars/1506985639055462411/ee7dead07c0c77ebb002b942e11ff613.png?size=64",
+        "is_bot": false,
+        "is_owner": false,
+        "vc_total_base_ms": 0,
+        "vc_sessions": 0
+      },
+      {
         "id": "1396314602391863458",
         "username": "Ouail_DZ",
         "status": "idle",
         "avatar_url": "https://cdn.discordapp.com/avatars/1396314602391863458/c8093b06fba398d9e3a264c42ccbfc54.png?size=64",
         "is_bot": false,
         "is_owner": false,
-        "vc_total_base_ms": 2196000,
-        "vc_sessions": 10
+        "vc_total_base_ms": 2223000,
+        "vc_sessions": 11
       },
       {
         "id": "1513319332103458987",
@@ -1520,7 +1521,7 @@ window.ECLIPSE_GUILD_DATA = {
       {
         "id": "1520599524148772985",
         "username": "W_im",
-        "status": "idle",
+        "status": "online",
         "avatar_url": "https://cdn.discordapp.com/avatars/1520599524148772985/01874aade5999c4570ea87561fc60414.png?size=64",
         "is_bot": false,
         "is_owner": false,
@@ -1546,16 +1547,6 @@ window.ECLIPSE_GUILD_DATA = {
         "is_owner": false,
         "vc_total_base_ms": 1066000,
         "vc_sessions": 3
-      },
-      {
-        "id": "1408298323827228782",
-        "username": "✦ 𝓩𝓘𝓝𝓞",
-        "status": "online",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1408298323827228782/cc48b6b74b67856de69e6d34ac2d3814.png?size=64",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_total_base_ms": 0,
-        "vc_sessions": 0
       },
       {
         "id": "1462791091492356160",
@@ -1618,16 +1609,6 @@ window.ECLIPSE_GUILD_DATA = {
         "vc_sessions": 0
       },
       {
-        "id": "845949376483295232",
-        "username": "『EC』 mo7a",
-        "status": "dnd",
-        "avatar_url": "https://cdn.discordapp.com/avatars/845949376483295232/7cc5dabf3fb8ce5e710b8e27f37ac08e.png?size=64",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_total_base_ms": 0,
-        "vc_sessions": 0
-      },
-      {
         "id": "1175177365345808445",
         "username": "『EC』 MR.sp44m",
         "status": "idle",
@@ -1646,6 +1627,16 @@ window.ECLIPSE_GUILD_DATA = {
         "is_owner": false,
         "vc_total_base_ms": 74096000,
         "vc_sessions": 4
+      },
+      {
+        "id": "1244366970946584638",
+        "username": "『EC』 Pokk ff",
+        "status": "idle",
+        "avatar_url": "https://cdn.discordapp.com/avatars/1244366970946584638/55dc1a133e9496cae4a60901701e2452.png?size=64",
+        "is_bot": false,
+        "is_owner": false,
+        "vc_total_base_ms": 0,
+        "vc_sessions": 0
       },
       {
         "id": "1169738779922276443",
@@ -1672,16 +1663,6 @@ window.ECLIPSE_GUILD_DATA = {
         "username": "『EC』 TOJI 🐉",
         "status": "dnd",
         "avatar_url": "https://cdn.discordapp.com/avatars/1381279882088288428/0847027668e72fbdec7781fa9f5b08e7.png?size=64",
-        "is_bot": false,
-        "is_owner": false,
-        "vc_total_base_ms": 0,
-        "vc_sessions": 0
-      },
-      {
-        "id": "1187662876811460688",
-        "username": "『EC』 ULTRA CRAZY",
-        "status": "idle",
-        "avatar_url": "https://cdn.discordapp.com/avatars/1187662876811460688/6941ee357eeab598eb5099466c1910ff.png?size=64",
         "is_bot": false,
         "is_owner": false,
         "vc_total_base_ms": 0,
@@ -1718,9 +1699,19 @@ window.ECLIPSE_GUILD_DATA = {
         "vc_sessions": 0
       },
       {
+        "id": "1195371700259393579",
+        "username": "𝐄𝐂 𝑯𝒂𝒊𝒕𝒉𝒂𝒎 𝒄𝒉𝒊𝒌𝒐𝒖",
+        "status": "dnd",
+        "avatar_url": "https://cdn.discordapp.com/avatars/1195371700259393579/a_4f94547399343cf95cd47d9cef8c7f5d.gif?size=64",
+        "is_bot": false,
+        "is_owner": false,
+        "vc_total_base_ms": 0,
+        "vc_sessions": 0
+      },
+      {
         "id": "1519227372707250296",
         "username": "𝑵𝒐𝒗𝒂 𝑺𝒖𝒑𝒓𝒆̂𝒎𝒆",
-        "status": "online",
+        "status": "idle",
         "avatar_url": "https://cdn.discordapp.com/avatars/1519227372707250296/ae581df6c413c76531d9c99a7edc2235.png?size=64",
         "is_bot": false,
         "is_owner": false,
@@ -1827,7 +1818,7 @@ window.ECLIPSE_GUILD_DATA = {
         "vc_total_base_ms": 0,
         "vc_sessions": 0,
         "game": {
-          "name": "🎵 music on 548975 servers"
+          "name": "🎵 music on 548986 servers"
         }
       },
       {
