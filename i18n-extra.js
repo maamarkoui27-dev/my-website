@@ -201,6 +201,16 @@
     ["أفضل ريجن عربي/أوروبي", "Best Arab / EU server"],
     ["انسخ إعلان احترافي بضغطة وحدة", "Copy a clean announcement in one click"],
     ["📋 نسخ إعلان الفعالية", "📋 Copy Event Post"],
+    ["🎁 القيفواي", "🎁 Giveaways"],
+    ["📸 صور من الواقع", "📸 Real Photos"],
+    ["🏆 لفلات Lurkr", "🏆 Lurkr Ranks"],
+    ["🛡️ الحماية", "🛡️ Security Shield"],
+    ["🧮 حاسبة لفل Lurkr", "🧮 Lurkr XP Calculator"],
+    ["🖼️ الكل (34)", "🖼️ All (34)"],
+    ["📸 صور من الواقع (17)", "📸 Real Photos (17)"],
+    ["🌌 خلفيات ألعاب ومجرة (17)", "🌌 Gaming & Cosmos (17)"],
+    ["معرض صور من الواقع وخلفيات ECLIPSE EC", "Real-World Photography & ECLIPSE EC Gallery"],
+    ["لقطات حقيقية لسيارات خارقـة، شفق القطب، الفضاء الحقيقي واليابان ليلاً + تصاميم السيرفر — اضغط للتكبير أو الحفظ HD!", "Real high-res camera shots of supercars, aurora, NASA deep space & Tokyo + server art — tap to zoom or save HD!"],
 
     // Server Map Category & Official Platforms & Gear Guide EN Translations
     ["أعلى السيرفر • Live, Events & Announcements", "Top Rooms • Live, Events & Announcements"],
@@ -284,6 +294,7 @@
     if (window.__syncXpCalc) window.__syncXpCalc();
     if (window.__syncLiveDiscordLang) window.__syncLiveDiscordLang();
     if (window.__syncFloatingDockLang) window.__syncFloatingDockLang();
+    if (window.__syncEntryGateLang) window.__syncEntryGateLang();
   }
 
   window.__eclipseTranslateAll = translateTree;

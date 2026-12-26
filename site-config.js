@@ -17,7 +17,7 @@ window.ECLIPSE_CONFIG = {
   channelCount: 129,
   categoryCount: 26,
   roleCount: 73,
-  totalGamesCount: 100,
+  totalGamesCount: 174,
   guildChannels: {
     photos: "1584232644319641702",
     anime: "1584232646584701051",

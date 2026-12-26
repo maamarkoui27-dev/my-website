@@ -2,7 +2,10 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https://player.kick.com https://kick.com; connect-src 'self' https://discord.com https://kick.com https://api.github.com https://gist.githubusercontent.com https://api.alquran.cloud https://api.aladhan.com https://www.mp3quran.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

@@ -38,6 +38,7 @@
 
       <nav class="nav-links page-tabs" aria-label="التنقل بين الصفحات">
         <a href="index.html" class="page-tab" data-md-i18n="navHome">🏠 الرئيسية</a>
+        <a href="quran.html" class="page-tab">🕌 القرآن</a>
         <a href="downloads.html" class="page-tab" data-md-i18n="navDownloads">⬇️ التحميلات</a>
         <a href="media.html" class="page-tab active-link" aria-current="page" data-md-i18n="navMedia">🎬 الميديا</a>
         <a href="setups.html" class="page-tab" data-md-i18n="navSetups">🖥️ التجميعات</a>
@@ -51,6 +52,9 @@
           <button type="button" class="theme-dot dot-kick" data-theme-btn="kick" title="كيك الأخضر" aria-label="Kick Theme"></button>
           <button type="button" class="theme-dot dot-cyan" data-theme-btn="cyan" title="سيان" aria-label="Cyan Theme"></button>
           <button type="button" class="theme-dot dot-gold" data-theme-btn="gold" title="ذهبي" aria-label="Gold Theme"></button>
+          <button type="button" class="theme-dot dot-crimson" data-theme-btn="crimson" title="قرمزي" aria-label="Crimson Theme"></button>
+          <button type="button" class="theme-dot dot-sakura" data-theme-btn="sakura" title="ساكورا" aria-label="Sakura Theme"></button>
+          <button type="button" class="theme-dot dot-emerald" data-theme-btn="emerald" title="زمردي" aria-label="Emerald Theme"></button>
         </div>
 
         <div class="nav-social-icons" aria-label="حساباتي الشخصية">
@@ -73,6 +77,7 @@
 
     <div id="mobileDrawer" class="mobile-drawer" hidden>
       <a href="index.html" data-md-i18n="navHome">🏠 الرئيسية</a>
+      <a href="quran.html">🕌 مجلة القرآن</a>
       <a href="downloads.html" data-md-i18n="navDownloads">⬇️ التحميلات</a>
       <a href="media.html" data-md-i18n="navMedia">🎬 الميديا</a>
       <a href="setups.html" data-md-i18n="navSetups">🖥️ التجميعات</a>
@@ -190,12 +195,17 @@
 
         <div id="mediaGrid" class="media-picks-grid"></div>
 
-        <!-- ECLIPSE EC HD Wallpapers & Visual Showcase (Lightbox + Direct HD Save!) -->
+        <!-- ECLIPSE EC HD Wallpapers & Real-World Photography Showcase (Lightbox + Direct HD Save!) -->
         <div class="wallpapers-section" id="wallpapersShowcase" style="margin-top:38px;">
           <div class="section-head" style="margin-bottom:18px;">
-            <span class="section-tag">🖼️ ECLIPSE GALLERY • HD WALLPAPERS</span>
-            <h2>معرض صور وخلفيات ECLIPSE EC (للجوال والـ PC)</h2>
-            <p>خلفيات وتصاميم حصرية للسيرفر — اضغط على أي صورة للتكبير في المعرض أو احفظها مباشرة بجودة عالية!</p>
+            <span class="section-tag">📸 REAL PHOTOGRAPHY &amp; ECLIPSE HD GALLERY</span>
+            <h2 id="wpShowcaseTitle">معرض صور من الواقع وخلفيات ECLIPSE EC</h2>
+            <p id="wpShowcaseSub">لقطات حقيقية لسيارات خارقـة، شفق القطب، الفضاء الحقيقي واليابان ليلاً + تصاميم السيرفر — اضغط للتكبير أو الحفظ HD!</p>
+          </div>
+          <div class="filter-pills wp-filter-bar" role="tablist" style="justify-content:center;margin-bottom:18px;">
+            <button type="button" class="pill-btn active" data-wp-cat="all">🖼️ الكل (34)</button>
+            <button type="button" class="pill-btn" data-wp-cat="real">📸 صور من الواقع (17)</button>
+            <button type="button" class="pill-btn" data-wp-cat="art">🌌 خلفيات ألعاب ومجرة (17)</button>
           </div>
           <div id="wallpapersGrid" class="wp-gallery-grid"></div>
         </div>
@@ -259,7 +269,7 @@
           <a href="downloads.html" class="page-switch-card has-art accent">
             <img src="assets/banner-downloads.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">⬇️</span>
-            <div><strong data-md-i18n="goDlTitle">صفحة تحميل الألعاب</strong><span data-md-i18n="goDlSub">روابط رسمية ومباشرة لكل الـ 100 لعبة وأداة</span></div>
+            <div><strong data-md-i18n="goDlTitle">صفحة تحميل الألعاب</strong><span data-md-i18n="goDlSub">روابط رسمية ومباشرة لكل الـ 174 لعبة وأداة</span></div>
           </a>
           <a href="live.html" class="page-switch-card has-art">
             <img src="assets/banner-live.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
@@ -285,8 +295,9 @@
     </div>
   </footer>
 
-  <nav class="mobile-bottom-dock dock-6" aria-label="التنقل السريع">
+  <nav class="mobile-bottom-dock dock-7" aria-label="التنقل السريع">
     <a href="index.html" class="dock-item"><span class="dock-ico">🏠</span><span data-md-i18n="dockHome">الرئيسية</span></a>
+    <a href="quran.html" class="dock-item"><span class="dock-ico">🕌</span><span>القرآن</span></a>
     <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span data-md-i18n="dockDl">الألعاب</span></a>
     <a href="media.html" class="dock-item active"><span class="dock-ico">🎬</span><span data-md-i18n="dockMedia">الميديا</span></a>
     <a href="setups.html" class="dock-item"><span class="dock-ico">🖥️</span><span data-md-i18n="dockSetups">التجميعات</span></a>
@@ -302,6 +313,8 @@
   <script src="ui-extras.js" defer></script>
   <script src="pro-features.js" defer></script>
   <script src="pro-toolbox.js" defer></script>
+  <script src="quran-data.js" defer></script>
+  <script src="quran-engine.js" defer></script>
   <script src="media.js" defer></script>
   <script src="i18n-extra.js" defer></script>
 </body>

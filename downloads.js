@@ -190,7 +190,7 @@
       ctaJoin: "انضم للسيرفر الآن",
       heroTag: "⬇️ روابط رسمية وآمنة 100%",
       heroTitle: "من وين تحمّل كل لعبة؟",
-      heroSubtitle: "جمعنا لك 100 لعبة وأداة VPN (مجانية ومدفوعة لـ PC والموبايل) مع روابط المتاجر الرسمية + قسم التحميل المباشر بكل وضوح.",
+      heroSubtitle: "جمعنا لك 174 لعبة وأداة VPN (مجانية ومدفوعة لـ PC والموبايل) تشمل السيارات والتفحيط وألعاب السلسلة والتسلق Co-op مع روابط المتاجر الرسمية!",
       statGames: "لعبة",
       statFree: "مجانية",
       statPaid: "مدفوعة",
@@ -199,6 +199,8 @@
       filterDirect: "🚀 تحميل مباشر",
       filterMobile: "موبايل",
       filterPc: "كمبيوتر / Crossplay",
+      filterCars: "🏎️ سيارات وسباقات",
+      filterCoop: "⛓️ سلسلة وتسلق",
       filterFree: "مجانية",
       filterPaid: "مدفوعة",
       filterLight: "🟢 خفيفة للـ PC",
@@ -277,7 +279,7 @@
       ctaJoin: "Join Discord Server",
       heroTag: "⬇️ 100% Official & Safe Links",
       heroTitle: "Where to Download Every Game",
-      heroSubtitle: "100 curated free & paid PC and mobile games + Gaming VPN with official store links and exclusive Server Direct Downloads.",
+      heroSubtitle: "174 curated free & paid PC and mobile games — racing, drifting, co-op climbing & Gaming VPN with official stores + direct downloads.",
       statGames: "Games",
       statFree: "Free",
       statPaid: "Paid",
@@ -286,6 +288,8 @@
       filterDirect: "🚀 Direct Links",
       filterMobile: "Mobile",
       filterPc: "PC / Crossplay",
+      filterCars: "🏎️ Cars & Racing",
+      filterCoop: "⛓️ Climbing & Co-op",
       filterFree: "Free",
       filterPaid: "Paid",
       filterLight: "🟢 Low-End PC",
@@ -357,9 +361,13 @@
   const STARTER_PACKS = [
     { id: "mobile_squad", lblAr: "📱 سكواد الموبايل", lblEn: "📱 Mobile Squad", slugs: ["free_fire", "pubg_mobile", "cod_mobile", "blood_strike", "mobile_legends", "delta_force", "carx_street", "wuthering_waves"] },
     { id: "free_comp", lblAr: "🏆 مجانية تنافسية", lblEn: "🏆 Free Competitive", slugs: ["valorant", "cs2", "league_of_legends", "dota2", "apex_legends", "overwatch2", "rocket_league", "delta_force", "pubg_pc", "the_finals"] },
+    { id: "cars_racing", lblAr: "🏎️ سيارات وتفحيط", lblEn: "🏎️ Cars & Drifting", slugs: ["forza_horizon", "forza_motorsport", "assetto_corsa", "assetto_corsa_comp", "carx_drift_online", "carx_drift_2", "carx_street", "car_parking", "car_parking_2", "fr_legends", "asphalt_legends", "nfs_heat", "nfs_unbound", "nfs_payback", "nfs_most_wanted", "nfs_hot_pursuit", "nfs_rivals", "burnout_paradise", "the_crew_motorfest", "the_crew_2", "beamng_drive", "trackmania", "dirt_rally_2", "ea_sports_wrc", "art_of_rally", "automobilista_2", "grid_legends", "f1_24", "jdm_drift", "inertial_drift", "motogp_24", "wreckfest", "my_summer_car", "euro_truck_sim_2", "american_truck_sim", "snowrunner", "mudrunner", "pacific_drive"] },
+    { id: "coop_climb", lblAr: "⛓️ سلسلة وتسلق Co-op", lblEn: "⛓️ Climbing & Co-op", slugs: ["chained_together", "chained_parkour", "peak", "carry_the_glass", "bread_and_fred", "unravel_two", "biped", "split_fiction", "only_climb", "difficult_climbing", "getting_over_it", "altf4", "altf42", "heave_ho", "human_fall_flat", "pico_park", "pico_park_2", "party_animals", "gang_beasts", "super_bunny_man", "overcooked_2", "overcooked_ayce", "plateup", "moving_out_2", "stick_fight", "we_were_here_forever", "keep_talking", "mount_your_friends", "pogostuck", "octodad", "lovers_spacetime", "tools_up"] },
     { id: "horror", lblAr: "👻 سهرة رعب وضحك", lblEn: "👻 Horror & Chaos", slugs: ["phasmophobia", "repo", "l4d2", "among_us", "liars_bar", "lockdown_protocol", "content_warning", "devour", "escape_the_backrooms", "buckshot_roulette", "goose_goose_duck", "pummel_party"] },
     { id: "chill", lblAr: "✨ لعب هادئ / مفتوح", lblEn: "✨ Chill & Sandbox", slugs: ["minecraft", "roblox", "gta_v", "gta_sa", "forza_horizon", "stumble_guys", "schedule_i", "the_forest", "raft", "human_fall_flat", "it_takes_two", "assetto_corsa"] },
   ];
+  const CARS_SLUGS = new Set(STARTER_PACKS[2].slugs);
+  const COOP_SLUGS = new Set(STARTER_PACKS[3].slugs);
 
   let lastModalErr = null;
 
@@ -738,15 +746,18 @@
   }
 
   const LIGHT_SLUGS = new Set([
-    "downhill","gaming_vpn","free_fire","blood_strike","pubg_mobile","cod_mobile","brawl_stars","stumble_guys","efootball","mobile_legends","arena_breakout","car_parking",
+    "downhill","gaming_vpn","free_fire","blood_strike","pubg_mobile","cod_mobile","brawl_stars","stumble_guys","efootball","mobile_legends","arena_breakout","car_parking","car_parking_2","carx_drift_2","fr_legends",
     "valorant","minecraft","roblox","rocket_league","league_of_legends","among_us","repo","terraria","stardew_valley","hollow_knight","hades","lethal_company",
     "geometry_dash","clash_royale","clash_of_clans","wild_rift","trackmania","fall_guys","brawlhalla","unturned","garrys_mod","deep_rock_galactic",
     "goose_goose_duck","liars_bar","lockdown_protocol","content_warning","devour","escape_the_backrooms","buckshot_roulette","pummel_party","human_fall_flat",
-    "gta_sa","dead_cells","the_forest","raft","supermarket_sim","project_zomboid","portal_2","payday_2"
+    "gta_sa","dead_cells","the_forest","raft","supermarket_sim","project_zomboid","portal_2","payday_2",
+    "peak","carry_the_glass","bread_and_fred","only_climb","difficult_climbing","getting_over_it","altf4","altf42","chained_parkour","heave_ho","gang_beasts","pico_park","pico_park_2","super_bunny_man","overcooked_2","stick_fight","my_summer_car","asphalt_legends",
+    "unravel_two","biped","plateup","moving_out_2","keep_talking","mount_your_friends","pogostuck","octodad","lovers_spacetime","tools_up","art_of_rally","mudrunner","burnout_paradise","nfs_most_wanted","valheim","cuphead"
   ]);
   const HEAVY_SLUGS = new Set([
-    "cyberpunk_2077","rdr2","baldurs_gate_3","warzone","elden_ring","forza_horizon","gta_v","destiny_2","rust",
-    "delta_force","wuthering_waves","sons_of_the_forest","it_takes_two","witcher_3","god_of_war","re4_remake","ark_survival"
+    "cyberpunk_2077","rdr2","baldurs_gate_3","warzone","elden_ring","forza_horizon","forza_motorsport","gta_v","destiny_2","rust",
+    "delta_force","wuthering_waves","sons_of_the_forest","it_takes_two","split_fiction","witcher_3","god_of_war","re4_remake","ark_survival","nfs_unbound","the_crew_motorfest","f1_24","snowrunner",
+    "helldivers_2","black_myth_wukong","space_marine_2","ea_sports_wrc","pacific_drive","the_first_descendant"
   ]);
   const SPEC_EST = {
     downhill: "2.56 GB", repo: "1 GB (PC)", brawlhalla: "2 GB", unturned: "4 GB", garrys_mod: "5 GB",
@@ -765,6 +776,25 @@
     it_takes_two: "50 GB", a_way_out: "25 GB", assetto_corsa: "30 GB", nfs_heat: "50 GB",
     portal_2: "8 GB", dying_light: "40 GB", payday_2: "45 GB", ark_survival: "60 GB",
     witcher_3: "50 GB", god_of_war: "70 GB", re4_remake: "67 GB",
+    peak: "3 GB", carry_the_glass: "2 GB", bread_and_fred: "1.5 GB", only_climb: "5 GB",
+    difficult_climbing: "2 GB", getting_over_it: "2 GB", altf4: "4 GB", heave_ho: "1 GB",
+    gang_beasts: "2 GB", party_animals: "12 GB", pico_park: "200 MB", super_bunny_man: "1 GB",
+    overcooked_2: "8 GB", stick_fight: "400 MB", asphalt_legends: "6 GB", carx_drift_2: "2.5 GB",
+    car_parking_2: "1.8 GB", fr_legends: "350 MB", carx_drift_online: "8 GB", assetto_corsa_comp: "50 GB",
+    nfs_unbound: "50 GB", nfs_payback: "30 GB", the_crew_motorfest: "45 GB", forza_motorsport: "130 GB",
+    dirt_rally_2: "100 GB", f1_24: "100 GB", wreckfest: "32 GB", my_summer_car: "1 GB",
+    snowrunner: "45 GB", american_truck_sim: "25 GB",
+    pico_park_2: "300 MB", unravel_two: "8 GB", biped: "8 GB", altf42: "5 GB",
+    chained_parkour: "3 GB", split_fiction: "85 GB", plateup: "2 GB", moving_out_2: "4 GB",
+    overcooked_ayce: "8 GB", we_were_here_forever: "25 GB", keep_talking: "1 GB", mount_your_friends: "500 MB",
+    pogostuck: "1 GB", octodad: "3 GB", lovers_spacetime: "1.5 GB", tools_up: "3 GB",
+    ea_sports_wrc: "80 GB", mudrunner: "2 GB", pacific_drive: "25 GB", burnout_paradise: "8 GB",
+    nfs_most_wanted: "20 GB", nfs_hot_pursuit: "45 GB", nfs_rivals: "30 GB", grid_legends: "50 GB",
+    the_crew_2: "60 GB", art_of_rally: "8 GB", automobilista_2: "60 GB", jdm_drift: "20 GB",
+    inertial_drift: "2 GB", motogp_24: "26 GB", helldivers_2: "100 GB", black_myth_wukong: "130 GB",
+    space_marine_2: "75 GB", satisfactory: "20 GB", no_mans_sky: "15 GB", grounded: "8 GB",
+    valheim: "1.5 GB", dayz: "25 GB", v_rising: "12 GB", cuphead: "4 GB",
+    risk_of_rain_2: "4 GB", once_human: "55 GB", the_first_descendant: "50 GB", halo_infinite: "48 GB",
   };
 
   function renderDownloads() {
@@ -779,13 +809,17 @@
           ? Boolean(g.direct)
           : (currentCat === "free" || currentCat === "paid")
             ? g.price === currentCat
-            : currentCat === "light"
-              ? LIGHT_SLUGS.has(g.slug)
-              : currentCat === "fav"
-                ? favGames.has(g.slug)
-                : currentCat === "installed"
-                  ? installedGames.has(g.slug)
-                  : g.cat === currentCat);
+            : currentCat === "cars"
+              ? CARS_SLUGS.has(g.slug)
+              : currentCat === "coop"
+                ? COOP_SLUGS.has(g.slug)
+                : currentCat === "light"
+                  ? LIGHT_SLUGS.has(g.slug)
+                  : currentCat === "fav"
+                    ? favGames.has(g.slug)
+                    : currentCat === "installed"
+                      ? installedGames.has(g.slug)
+                      : g.cat === currentCat);
       const storeOk = currentStore === "all" || g.links.some(l => l.type === currentStore);
       const packObj = activePack ? STARTER_PACKS.find(p => p.id === activePack) : null;
       const packOk = !packObj || packObj.slugs.includes(g.slug);

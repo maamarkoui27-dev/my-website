@@ -117,6 +117,7 @@
       navGames: "الألعاب",
       navDownloads: "تحميل الألعاب",
       navHomeTab: "🏠 الرئيسية",
+      navQuranTab: "🕌 القرآن",
       navDownloadsTab: "⬇️ التحميلات",
       navMediaTab: "🎬 الميديا",
       navSetupsTab: "🖥️ التجميعات",
@@ -128,16 +129,17 @@
       ribbonTools: "🌐 المواقع",
       ribbonLive: "🔴 اللايفات",
       switchDlTitle: "صفحة تحميل الألعاب",
-      switchDlSub: "روابط رسمية ومباشرة لكل الـ 100 لعبة وأداة ومن وين تحمّلها",
+      switchDlSub: "روابط رسمية ومباشرة لكل الـ 174 لعبة وسيارات وسلاسل",
       switchMediaTitle: "الأنمي والمانهوا والمشاهدة",
       switchMediaSub: "ترشيحات + مفضلتك + غرف Watch Party",
       switchSetupsTitle: "التجميعات ونصائح المحترفين",
       switchSetupsSub: "شارك جهازك + توازن القطع وإعدادات البث",
-      switchToolsTitle: "مكتبة المواقع والأدوات (15)",
-      switchToolsSub: "5 أقسام: أمان Sandbox، بورتات، AI، بثوث وإضافات كروم",
+      switchToolsTitle: "مكتبة المواقع والأدوات (36)",
+      switchToolsSub: "6 أقسام: أمان، AI، تعلّم، بثوث، قيمنق وإضافات",
       switchLiveTitle: "صفحة اللايفات والحسابات",
       switchLiveSub: "مشغّل Kick المباشر وحسابات steex.b1",
       dockHome: "الرئيسية",
+      dockQuran: "القرآن",
       dockDl: "الألعاب",
       dockMedia: "الميديا",
       dockSetups: "التجميعات",
@@ -185,15 +187,28 @@
       quranAriaSeek: "التقدم في التلاوة",
       quranAriaMute: "كتم الصوت",
       quranAriaVol: "مستوى الصوت",
-      quranTitle: "تلاوات قرآنية هادئة",
+      quranTitle: "تلاوات قرآنية خاشعة • صدقة جارية",
+      quranJumpTheater: "📺 وضع يوتيوب",
       quranReady: "اضغط للاستماع",
       quranPlaying: "يُتلى الآن",
+      quranPaused: "متوقف مؤقتاً",
       quranPlayErr: "⚠️ تعذّر تشغيل التلاوة تلقائياً، اضغط مرة أخرى",
-      reciter1: "الشيخ بندر بليلة • التائبون العابدون",
-      reciter2: "الشيخ ناصر القطامي • تلاوة خاشعة",
+      qtSectionTag: "🕌 QURAN KARIM • صدقة جارية • بحال يوتيوب",
+      qtSectionTitle: "القرآن الكريم — مسرح التلاوات الخاشعة",
+      qtSectionSub: "استمع لتلاوات هادئة ومطوّلة (بدون صدى ومؤثرات) لأبرز القراء بأسلوب يوتيوب الحديث — استمع وشارك الرابط لتنال الأجر 🤍",
+      qtFavLbl: "تفضيل",
+      qtShareLbl: "نسخ رابط الأجر",
+      qtDlLbl: "تحميل MP3",
+      qtAutoLbl: "تلقائي: مفعّل",
+      qtAutoOffLbl: "تلقائي: متوقف",
+      qtAjrNote: "🤲 الدال على الخير كفاعله — شاركها بنية الأجر",
+      qtPlTitle: "📚 قائمة القراء والتلاوات",
+      qtPlStats: "7 تلاوات • قرابة 7 ساعات متواصلة",
       heroSubtitle: "عالمك الليلي الهادئ للعب والسهرات وتكوين الفرق — 28 لعبة متخصصة، رتب تفاعل مجانية، سجل حسابات اللاعبين، وبطولات أسبوعية في مكان واحد.",
       ctaJoin: "انضم للسيرفر الآن",
       ctaCopy: "نسخ رابط الدعوة",
+      ctaGiveaways: "القيفواي والسحوبات",
+      ctaIntro: "بوابة الدخول",
       statGames: "لعبة في التحميلات",
       statProtect: "حماية ودعم فني",
       socialsTag: "حسابات الأونر والسيرفر",
@@ -301,6 +316,7 @@
       navGames: "Games",
       navDownloads: "Downloads",
       navHomeTab: "🏠 Home",
+      navQuranTab: "🕌 Quran",
       navDownloadsTab: "⬇️ Downloads",
       navMediaTab: "🎬 Media",
       navSetupsTab: "🖥️ Setups",
@@ -312,16 +328,17 @@
       ribbonTools: "🌐 Websites",
       ribbonLive: "🔴 Live",
       switchDlTitle: "Game Downloads Page",
-      switchDlSub: "Official & direct links for all 100 games & VPN tools",
+      switchDlSub: "Official & direct links for all 174 games, cars & co-op chains",
       switchMediaTitle: "Anime, Manhwa & Watch Party",
       switchMediaSub: "Curated picks, Watchlist & Watch Party rooms",
       switchSetupsTitle: "PC Builds & Pro Tips",
       switchSetupsSub: "Share your PC/Mobile setup & OBS stream calculator",
-      switchToolsTitle: "Pro Websites & Tools Hub (15)",
-      switchToolsSub: "5 sections: Malware Sandbox, Portmap, AI, Stream & Chrome Exts",
+      switchToolsTitle: "Pro Websites & Tools Hub (36)",
+      switchToolsSub: "6 sections: Security, AI, Learning, Stream, Gaming & Exts",
       switchLiveTitle: "Live & Socials Page",
       switchLiveSub: "Embedded Kick player & steex.b1 links",
       dockHome: "Home",
+      dockQuran: "Quran",
       dockDl: "Games",
       dockMedia: "Media",
       dockSetups: "Setups",
@@ -369,15 +386,28 @@
       quranAriaSeek: "Seek Recitation",
       quranAriaMute: "Mute Audio",
       quranAriaVol: "Audio Volume",
-      quranTitle: "Peaceful Quran Recitations",
+      quranTitle: "Peaceful Quran Recitations • Sadaqah",
+      quranJumpTheater: "📺 YouTube View",
       quranReady: "Ready to Play",
-      quranPlaying: "Playing",
+      quranPlaying: "Reciting Now",
+      quranPaused: "Paused",
       quranPlayErr: "⚠️ Tap Play again to start the Quran recitation",
-      reciter1: "Sheikh Bandar Balilah • At-Ta'ibun",
-      reciter2: "Sheikh Nasser Al-Qatami • Humble Recitation",
+      qtSectionTag: "🕌 QURAN KARIM • SADAQAH JARIYAH • YOUTUBE PLAYER",
+      qtSectionTitle: "Holy Quran — YouTube-Style Recitations Theater",
+      qtSectionSub: "Listen to extended pure recitations (no reverb/echo) by renowned reciters in a clean YouTube-inspired layout — listen & share to earn Ajr 🤍",
+      qtFavLbl: "Favorite",
+      qtShareLbl: "Share Link",
+      qtDlLbl: "Download MP3",
+      qtAutoLbl: "Auto-Next: ON",
+      qtAutoOffLbl: "Auto-Next: OFF",
+      qtAjrNote: "🤲 Guiding someone to good brings equal reward — share cleanly",
+      qtPlTitle: "📚 Reciters & Surahs Playlist",
+      qtPlStats: "7 Recitations • Nearly 7h Continuous",
       heroSubtitle: "Your late-night sanctuary for chill vibes, squads, and gaming — 28 dedicated arenas, free XP roles, Steam profiles, and weekly tournaments.",
       ctaJoin: "Join Discord Server",
       ctaCopy: "Copy Invite Link",
+      ctaGiveaways: "Giveaways & Drops",
+      ctaIntro: "Entry Gate",
       statGames: "Games in Hub",
       statProtect: "Security & Support",
       socialsTag: "OWNER & SERVER LINKS",
@@ -803,7 +833,7 @@
     const rEl = document.getElementById("statRolesVal");
     if (rEl) rEl.textContent = String(roleTotal);
     const gEl = document.getElementById("statGamesTotalVal");
-    if (gEl) gEl.textContent = String(window.ECLIPSE_GAMES_DOWNLOADS?.length || cfg.totalGamesCount || 100);
+    if (gEl) gEl.textContent = String(window.ECLIPSE_GAMES_DOWNLOADS?.length || cfg.totalGamesCount || 174);
 
     const hBoost = document.getElementById("hlpBoosts");
     if (hBoost) hBoost.textContent = `LV.${tier}`;
@@ -914,132 +944,8 @@
     } catch (_) {}
   }
 
-  function updateReciterDisplay() {
-    const t = QURAN_TRACKS[currentTrackIdx] || QURAN_TRACKS[0];
-    const nowEl = document.getElementById("quranNowPlaying");
-    if (nowEl) nowEl.textContent = lang === "ar" ? t.ar : t.en;
-  }
-
-  function formatTime(sec) {
-    if (!Number.isFinite(sec) || sec < 0) return "0:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${s < 10 ? "0" : ""}${s}`;
-  }
-
-  const QURAN_TRACKS = [
-    {
-      src: "assets/audio/bandar-balilah.mp3",
-      ar: "الشيخ بندر بليلة — التائبون العابدون الحامدون",
-      en: "Sheikh Bandar Balilah — At-Ta'ibun Recitation"
-    },
-    {
-      src: "assets/audio/nasser-alqatami.mp3",
-      ar: "الشيخ ناصر القطامي — تلاوة هادئة وخاشعة",
-      en: "Sheikh Nasser Al-Qatami — Peaceful Recitation"
-    }
-  ];
-
-  let currentTrackIdx = 0;
-
   function initQuranPlayer() {
-    const audio = document.getElementById("quranAudio");
-    const navBtn = document.getElementById("quranNavBtn");
-    const navLbl = document.getElementById("quranNavLabel");
-    const playBtn = document.getElementById("quranPlayBtn");
-    const statusPill = document.getElementById("quranStatusPill");
-    const seek = document.getElementById("quranSeek");
-    const curEl = document.getElementById("quranTimeCur");
-    const durEl = document.getElementById("quranTimeDur");
-    const muteBtn = document.getElementById("quranMuteBtn");
-    const vol = document.getElementById("quranVol");
-    const reciterBtns = document.querySelectorAll(".quran-reciter-pill");
-
-    if (!audio) return;
-    audio.volume = parseFloat(vol.value || "0.75");
-
-    function loadTrack(idx, autoPlay = false) {
-      currentTrackIdx = idx;
-      audio.src = QURAN_TRACKS[idx].src;
-      reciterBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.track) === idx));
-      updateReciterDisplay();
-      seek.value = "0";
-      curEl.textContent = "0:00";
-      if (autoPlay) {
-        audio.play().catch(() => showToast(I18N[lang].quranPlayErr));
-      }
-    }
-
-    function syncPlayUI(playing) {
-      playBtn.textContent = playing ? "⏸" : "▶";
-      navBtn.classList.toggle("playing", playing);
-      navLbl.textContent = playing ? I18N[lang].quranNavOn : I18N[lang].quranNavOff;
-      statusPill.textContent = playing ? I18N[lang].quranPlaying : I18N[lang].quranReady;
-      statusPill.classList.toggle("live", playing);
-    }
-
-    function togglePlay() {
-      if (!audio.src) loadTrack(currentTrackIdx, false);
-      if (audio.paused) {
-        audio.play().catch(() => showToast(I18N[lang].quranPlayErr));
-      } else {
-        audio.pause();
-      }
-    }
-
-    reciterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.track || 0);
-        if (idx === currentTrackIdx && !audio.paused) {
-          audio.pause();
-        } else {
-          loadTrack(idx, true);
-        }
-      });
-    });
-
-    playBtn.addEventListener("click", togglePlay);
-    navBtn.addEventListener("click", togglePlay);
-
-    audio.addEventListener("play", () => syncPlayUI(true));
-    audio.addEventListener("pause", () => syncPlayUI(false));
-    audio.addEventListener("loadedmetadata", () => {
-      durEl.textContent = formatTime(audio.duration);
-    });
-    audio.addEventListener("timeupdate", () => {
-      if (audio.duration) {
-        seek.value = String((audio.currentTime / audio.duration) * 100);
-        curEl.textContent = formatTime(audio.currentTime);
-        durEl.textContent = formatTime(audio.duration);
-      }
-    });
-    audio.addEventListener("ended", () => {
-      const nextIdx = (currentTrackIdx + 1) % QURAN_TRACKS.length;
-      loadTrack(nextIdx, true);
-    });
-
-    seek.addEventListener("input", () => {
-      if (audio.duration) {
-        audio.currentTime = (parseFloat(seek.value) / 100) * audio.duration;
-      }
-    });
-
-    vol.addEventListener("input", () => {
-      audio.volume = parseFloat(vol.value);
-      audio.muted = audio.volume === 0;
-      muteBtn.textContent = audio.muted ? "🔇" : "🔊";
-    });
-
-    muteBtn.addEventListener("click", () => {
-      audio.muted = !audio.muted;
-      muteBtn.textContent = audio.muted ? "🔇" : "🔊";
-    });
-
-    loadTrack(0, false);
-    window.__syncQuranLang = () => {
-      updateReciterDisplay();
-      syncPlayUI(!audio.paused);
-    };
+    window.ECLIPSE_QURAN?.refreshUI?.();
   }
 
   document.addEventListener("DOMContentLoaded", () => {

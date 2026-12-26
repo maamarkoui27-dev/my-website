@@ -1,217 +1,16 @@
-// ECLIPSE EC — Dedicated Divided Web Tools, AI, Security & Extensions Directory (15 Tools across 5 Sections)
+// ECLIPSE EC — Dedicated PC Master Directory (18 Sections, 61 Chapters, 1075 Tools, License Tiers, Starter Bundles & Safety Shield)
 (function () {
   const cfg = window.ECLIPSE_CONFIG || {};
-
-  const SECTIONS = [
-    {
-      id: "security",
-      col: "#10b981",
-      badgeAr: "🛡️ قسم الأمان والشبكات",
-      badgeEn: "🛡️ SECURITY & NETWORKS",
-      titleAr: "فحص الملفات المشبوهة وفتح البورتات",
-      titleEn: "Malware Sandboxing & Server Port Forwarding",
-      subAr: "تأكد من نظافة أي ملف قبل تشغيله على جهازك، أو افتح بورتات سيرفر ألعابك لأصدقائك بدون تعديل إعدادات الروتر.",
-      subEn: "Inspect suspicious files inside a safe cloud VM before opening them, and expose local game servers over VPN tunnels.",
-    },
-    {
-      id: "ai",
-      col: "#8b5cf6",
-      badgeAr: "🤖 قسم الذكاء الاصطناعي والبرمجة",
-      badgeEn: "🤖 AI CODING & CYBERSECURITY",
-      titleAr: "بيئات التطوير بالوكلاء والأمن السيبراني",
-      titleEn: "Agentic IDEs, Developer Docs & Pentesting AI",
-      subAr: "أحدث أدوات الذكاء الاصطناعي لبناء المواقع والتطبيقات، توثيق المشاريع، والبحث الأمني الأخلاقي.",
-      subEn: "Next-generation AI IDEs built for autonomous coding, full software documentation, and cybersecurity assistance.",
-    },
-    {
-      id: "learn",
-      col: "#38bdf8",
-      badgeAr: "📚 قسم التعلّم وتطوير المهارات",
-      badgeEn: "📚 LEARNING & SKILL ROADMAPS",
-      titleAr: "مسارات البرمجة والكتابة السريعة",
-      titleEn: "Tech Career Roadmaps & Fast Touch Typing",
-      subAr: "ابدأ من الصفر بخرائط واضحة لأي مجال تقني وتعلّم الطباعة السريعة دون النظر إلى لوحة المفاتيح.",
-      subEn: "Master coding or cybersecurity step by step with structured roadmaps and train yourself to type faster blindfolded.",
-    },
-    {
-      id: "stream",
-      col: "#ec4899",
-      badgeAr: "🎥 قسم البثوث، الصوتيات والمحتوى",
-      badgeEn: "🎥 STREAMING, SOUNDBOARDS & VOICE",
-      titleAr: "مؤثرات تيك توك لايف، الميمز والدبلجة",
-      titleEn: "TikTok Overlays, DZ Soundboard & AI Voices",
-      subAr: "كل ما يحتاجه الستريمر وصانع المحتوى لتفاعل الهدايا على TikTok، أزرار الأصوات الجزائرية، وصناعة الصوت الاحترافي.",
-      subEn: "Connect TikTok Live alerts to OBS, trigger Algerian meme sounds in voice chat, and generate realistic AI voices.",
-    },
-    {
-      id: "files",
-      col: "#3b82f6",
-      badgeAr: "📦 قسم الملفات، البرامج وإضافات Chrome",
-      badgeEn: "📦 FILES, SOFTWARE & EXTENSIONS",
-      titleAr: "مشاركة الملفات، التحويل، البرامج وحظر الإعلانات",
-      titleEn: "Cloud Hosting, Converters, Apps & Chrome Extensions",
-      subAr: "رفع ومشاركة الملفات الكبيرة، تحميل الصوت/الفيديو، مكتبة البرامج المجانية، وأهم إضافات المتصفح.",
-      subEn: "Free cloud file transfers, MP3/MP4 downloaders, desktop software archive, and must-have Chrome extensions.",
-    },
-  ];
-
-  const TOOLS = [
-    {
-      id: "triage", cat: "security", col: "#ef4444", ico: "🧪",
-      name: "Hatch Triage (tria.ge)",
-      tagAr: "فحص Sandbox", tagEn: "Malware Sandbox",
-      useAr: "للتأكد أن الملف أو الكراك أو الرابط غير ملغم قبل فتحه",
-      useEn: "Check suspicious files or links inside a disposable cloud VM first",
-      descAr: "يرفع الملف أو الرابط ويشغّله داخل جهاز وهمي معزول ويعطيك تقريراً مفصلاً عن الفيروسات واتصالات الشبكة.",
-      descEn: "Detonate executables, archives or URLs inside an isolated virtual machine and get full behavioral & threat reports.",
-      url: "https://tria.ge/",
-    },
-    {
-      id: "portmap", cat: "security", col: "#10b981", ico: "🌐",
-      name: "Portmap.io",
-      tagAr: "فتح بورتات VPN", tagEn: "Port Forwarding",
-      descAr: "يسمح لك بفتح بورتات على جهازك مجاناً عبر OpenVPN لنشر سيرفر ألعاب أو موقع محلي دون لمس إعدادات الروتر.",
-      descEn: "Free OpenVPN port-forwarding tunnel so friends can connect to your hosted game servers or local projects without router config.",
-      useAr: "مثالي لفتح سيرفرات Minecraft أو ألعاب LAN أو استعراض مشاريعك عن بُعد",
-      useEn: "Great for hosting private game servers or sharing local localhost ports",
-      url: "https://portmap.io/register",
-    },
-    {
-      id: "antigravity", cat: "ai", col: "#8b5cf6", ico: "🚀",
-      name: "Google Antigravity IDE",
-      tagAr: "محرر Google الذكي", tagEn: "Agentic AI IDE",
-      useAr: "بناء مواقع وتطبيقات وبوتات متكاملة عبر وكلاء ذكاء اصطناعي",
-      useEn: "Plan, build and test full-stack websites, bots and desktop apps autonomously",
-      descAr: "بيئة تطوير ثورية من Google تعمل بوكلاء ذكاء اصطناعي يكتبون الكود، يختبرونه في المتصفح، ويصلحون الأخطاء تلقائياً.",
-      descEn: "Google's agent-first IDE where autonomous AI agents edit codebases, run verification suites and inspect browser UI.",
-      url: "https://antigravity.google/product/antigravity-ide/",
-    },
-    {
-      id: "qoder", cat: "ai", col: "#6366f1", ico: "📘",
-      name: "Qoder Docs",
-      tagAr: "توثيق منصة Qoder", tagEn: "AI Coding Docs",
-      useAr: "تعلّم واستخدام وكلاء البرمجة الأذكياء وإدارة المشاريع في Qoder",
-      useEn: "Learn Qoder's agentic coding workflows and codebase indexing features",
-      descAr: "الدليل الرسمي لمنصة Qoder لشرح طريقة استخدام محررها الذكي وفهم البنية البرمجية للمشاريع الكبيرة وتنفيذ المهام.",
-      descEn: "Official Mintlify documentation hub for the Qoder AI coding platform, repository indexing and automated dev flows.",
-      url: "https://qoder.mintlify.app/",
-    },
-    {
-      id: "hackerai", cat: "ai", col: "#f43f5e", ico: "🕵️",
-      name: "HackerAI",
-      tagAr: "أمن سيبراني AI", tagEn: "Pentesting AI",
-      useAr: "تعلم الأمن السيبراني، حل تحديات CTF واختبار الاختراق الأخلاقي",
-      useEn: "Cybersecurity research, vulnerability triage & CTF walkthroughs",
-      descAr: "مساعد ذكاء اصطناعي مخصص للسايبر سيكيوريتي: يشرح الثغرات، أوامر الفحص الأخلاقي، وسير عمل اختبار الاختراق.",
-      descEn: "AI-powered penetration testing assistant tailored for security researchers, ethical vulnerability analysis and CTF training.",
-      url: "https://hackerai.co/",
-    },
-    {
-      id: "roadmap", cat: "learn", col: "#38bdf8", ico: "🗺️",
-      name: "roadmap.sh",
-      tagAr: "خرائط البرمجة", tagEn: "Learning Paths",
-      useAr: "تحديد ما تتعلمه بالترتيب الصحيح في أي تخصص برمجي أو أمني",
-      useEn: "Follow community-curated step-by-step roadmaps for any tech role",
-      descAr: "موسوعة خرائط تعلّم تفاعلية مجانية للويب (Frontend / Backend)، بايثون، السايبر، DevOps والذكاء الاصطناعي من الصفر.",
-      descEn: "Most popular interactive roadmaps guiding beginners through Frontend, Backend, Python, Cybersecurity, DevOps & AI.",
-      url: "https://roadmap.sh/",
-    },
-    {
-      id: "droosonline_typing", cat: "learn", col: "#22c55e", ico: "⌨️",
-      name: "دروس أونلاين — الكتابة السريعة",
-      tagAr: "طباعة دون النظر", tagEn: "Touch Typing",
-      useAr: "مضاعفة سرعتك في الكتابة دون النظر للكيبورد في الدراسة والبرمجة",
-      useEn: "Build blind touch-typing speed for coding, chatting and productivity",
-      descAr: "مقال ودليل عملي شامل بالعربية يشرح أهمية الطباعة العمياء، الوقت اللازم لإتقانها، وأفضل مواقع التدريب المجانية.",
-      descEn: "DroosOnline's practical Arabic guide covering blind touch-typing fundamentals, practice schedules and top free drills.",
-      url: "https://droosonline.com/%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9-%D8%AF%D9%88%D9%86-%D8%A7%D9%84%D9%86%D8%B8%D8%B1-%D9%84%D9%84%D9%83%D9%8A%D8%A8%D9%88%D8%B1%D8%AF-%D9%88%D8%A3/",
-    },
-    {
-      id: "tikfinity", cat: "stream", col: "#ec4899", ico: "🎥",
-      name: "TikFinity Overlays",
-      tagAr: "مؤثرات لايف TikTok", tagEn: "TikTok Overlays",
-      useAr: "عرض تنبيهات الهدايا، الأصوات والتعليقات تلقائياً أثناء بثك على تيك توك",
-      useEn: "Connect TikTok Live gifts, follows & comments to live OBS overlays",
-      descAr: "أشهر أداة مجانية لإضافة ودجت وتنبيهات تفاعلية في بثوث TikTok Live مثل قراءة الرسائل والألعاب المصغّرة والعدّادات.",
-      descEn: "Interactive OBS overlay suite for TikTok Live streamers with custom alerts, sound effects, TTS and goal widgets.",
-      url: "https://tikfinity.com/app/overlays",
-    },
-    {
-      id: "myinstants", cat: "stream", col: "#f59e0b", ico: "🔊",
-      name: "MyInstants (DZ Soundboard)",
-      tagAr: "أصوات جزائرية وميمز", tagEn: "DZ Soundboard",
-      useAr: "تشغيل وتحميل مقاطع وميمز صوتية جزائرية وعالمية للبث والديسكورد والمونتاج",
-      useEn: "Instant meme soundboard buttons for Discord VC, live streams & edits",
-      descAr: "أكبر مكتبة أزرار صوتية جزائرية ومشهورة تشتغل بضغطة زر مع إمكانية تنزيل أي مؤثر صيغة MP3 مجاناً.",
-      descEn: "Algeria & worldwide instant soundboard library — preview in-browser or download MP3 memes for streaming and videos.",
-      url: "https://www.myinstants.com/en/index/dz/",
-    },
-    {
-      id: "elevenlabs", cat: "stream", col: "#a855f7", ico: "🎙️",
-      name: "ElevenLabs AI Voice",
-      tagAr: "أصوات ودبلجة AI", tagEn: "AI Voice Studio",
-      useAr: "صنع تعليق صوتي واقعي أو دبلجة الفيديوهات بعدة لغات وبجودة استوديو",
-      useEn: "Create ultra-realistic voiceovers, dubbing and studio narration with AI",
-      descAr: "أقوى منصة ذكاء اصطناعي لتحويل النص إلى كلام طبيعي، استنساخ الأصوات، ودبلجة المحتوى واليوتيوب وتيك توك.",
-      descEn: "Industry-leading AI voice synthesis platform for expressive text-to-speech, voice cloning and video dubbing.",
-      url: "https://elevenlabs.io/app/sign-in",
-    },
-    {
-      id: "gofile", cat: "files", col: "#3b82f6", ico: "☁️",
-      name: "Gofile",
-      tagAr: "رفع ملفات مجاني", tagEn: "Cloud File Share",
-      useAr: "مشاركة الألعاب والملفات الضخمة بسرعة عالية وبدون حساب أو تعقيد",
-      useEn: "Upload & share large builds or archives quickly with zero hassle",
-      descAr: "منصة سحابية سريعة لرفع الملفات ومشاركتها برابط مباشر فوري — وهي الخدمة التي نستخدمها لروابط ألعاب السيرفر!",
-      descEn: "Fast anonymous cloud file hosting with direct download links — the same host used for our direct server releases.",
-      url: "https://gofile.io/",
-    },
-    {
-      id: "notube", cat: "files", col: "#ef4444", ico: "🎬",
-      name: "noTube",
-      tagAr: "تحميل MP3 / MP4", tagEn: "Media Converter",
-      useAr: "تنزيل مقاطع وصوتيات من YouTube وغيرها للمونتاج أو الاستماع أوفلاين",
-      useEn: "Download YouTube clips or MP3 tracks directly for edits & offline use",
-      descAr: "محوّل ويب مباشر لتحميل الفيديوهات بجودات متعددة أو استخراج الصوت MP3 بسرعة من روابط يوتيوب والمنصات.",
-      descEn: "Direct online converter to save YouTube videos in MP4/HD or extract clean MP3 audio files quickly.",
-      url: "https://notube.net/ar/youtube-app-486",
-    },
-    {
-      id: "filecr", cat: "files", col: "#06b6d4", ico: "💽",
-      name: "FileCR",
-      tagAr: "مكتبة برامج مجانية", tagEn: "Software Archive",
-      useAr: "البحث عن برامج الـ PC والـ Mac وتطبيقات Android — مع نصيحة الفحص أولاً",
-      useEn: "Large software catalog for PC, Mac & Android — scan files with Tria.ge!",
-      descAr: "مكتبة شاملة لتحميل البرامج المدفوعة الكاملة والأدوات مجاناً على الكمبيوتر والهاتف. 🛡️ افحص دائماً أي ملف بـ Tria.ge قبل تشغيله!",
-      descEn: "Huge desktop & mobile software repository for full pro utilities — 🛡️ Always check downloaded installers via Tria.ge first!",
-      url: "https://filecr.com/home/",
-    },
-    {
-      id: "ublock_lite", cat: "files", col: "#dc2626", ico: "🛑",
-      name: "uBlock Origin Lite (Chrome)",
-      tagAr: "مانع إعلانات Chrome", tagEn: "Chrome AdBlock",
-      useAr: "حظر الإعلانات المزعجة، النوافذ المنبثقة ومواقع التتبع تلقائياً في Chrome",
-      useEn: "Block intrusive ads, fake download popups and web trackers on Chrome",
-      descAr: "إضافة Manifest V3 الرسمية فائقة الخفة من مطور uBlock لحماية تصفحك وإيقاف النوافذ المنبثقة في مواقع التحميل.",
-      descEn: "Official lightweight Manifest V3 content blocker by gorhill that eliminates popups and malicious ad redirects.",
-      url: "https://chromewebstore.google.com/detail/ddkjiahejlhfcafbddmgiahcphecmpfh?utm_source=item-share-cb",
-    },
-    {
-      id: "volume_master", cat: "files", col: "#22d3ee", ico: "📣",
-      name: "Volume Master (Chrome)",
-      tagAr: "رفع الصوت 600%", tagEn: "+600% Audio Boost",
-      useAr: "رفع صوت الفيديوهات والأفلام والبثوث الواطية في أي تبويب حتى 600%",
-      useEn: "Amplify quiet streams, movies or lectures per browser tab up to 600%",
-      descAr: "إضافة Chrome ذكية تمنحك شريط تحكم منفصل لصوت كل تبويب وتضاعف الصوت حتى 600% عند ضعف سماعات اللابتوب.",
-      descEn: "Essential Chrome audio extension giving every tab its own amplifier slider up to 600% loudness.",
-      url: "https://chromewebstore.google.com/detail/jghecgabfgfdldnmbfkhmffcabddioke?utm_source=item-share-cb",
-    },
-  ];
+  const DATA = window.ECLIPSE_PC_TOOLS || { SECTIONS: [], TOOLS: [], BUNDLES: [], SAFETY_NOTES: [] };
+  const SECTIONS = DATA.SECTIONS || [];
+  const TOOLS = DATA.TOOLS || [];
+  const BUNDLES = DATA.BUNDLES || [];
+  const SAFETY_NOTES = DATA.SAFETY_NOTES || [];
 
   const I18N = {
     ar: {
-      pageTitle: "مكتبة المواقع والأدوات الإسطورية — ECLIPSE EC 🌑",
-      brandSub: "مكتبة المواقع والأدوات",
+      pageTitle: "PC Master Directory — دليل مواقع وبرامج الكمبيوتر | ECLIPSE EC 🌑",
+      brandSub: "دليل مواقع وبرامج الـ PC",
       navHome: "🏠 الرئيسية",
       navDl: "⬇️ التحميلات",
       navMedia: "🎬 الميديا",
@@ -220,28 +19,47 @@
       navLive: "🔴 اللايفات",
       navJoin: "دخول الديسكورد",
       ctaJoin: "انضم للسيرفر الآن",
-      heroTag: "🌐 5 أقسام مرتّبة • 15 موقع وإضافة ذهبية",
-      heroTitle: "مكتبة المواقع والأدوات الإسطورية",
-      heroSub: "أقوى المواقع وإضافات المتصفح التي يحتاجها كل لاعب، مبرمج، وصانع محتوى — مقسّمة إلى 5 أقسام واضحة مع شرح خدمة كل أداة!",
-      statSites: "موقع وإضافة",
+      heroTag: "🌐 18 قسماً رئيسياً (الأبواب 01–61) • PC MASTER DIRECTORY",
+      heroTitle: "دليل المواقع وبرامج الكمبيوتر الإسطوري",
+      heroSub: "أشمل دليل تقني بالصور والأيقونات: نسخ Windows، السيرفرات المنزلية Homelab، قواعد البيانات والـ API، نقل الملفات، التعريفات، الذكاء المحلي، الملاحظات، تطوير الألعاب والحماية!",
+      statSites: "موقع وبرنامج",
       statSecs: "أقسام منظّمة",
-      statSafe: "🛡️ أدوات مفيدة • مشروحة بالكامل",
-      fAll: "الكل (15)",
-      fSec: "🛡️ الأمان والشبكات",
-      fAi: "🤖 الذكاء والبرمجة",
-      fLearn: "📚 التعلّم والمهارات",
-      fStream: "🎥 البثوث والصوتيات",
-      fFiles: "📦 الملفات والإضافات",
+      statSafe: "🛡️ روابط رسمية + تحذيرات أمان",
+      fAll: "الكل",
+      fWin: "🪟 Windows & ISO",
+      fHw: "⚙️ التعريفات والمراجعات",
+      fStor: "💾 الأقراص والباك أب",
+      fTrans: "📲 النقل والهاتف",
+      fSoft: "🧰 برامج والطرفية",
+      fGaming: "🎮 الألعاب والمودات",
+      fStream: "🎥 البث والصوتيات",
+      fEdit: "🎬 المونتاج والألوان",
+      fGameDev: "👾 تطوير الألعاب 3D",
+      fSec: "🛡️ الحماية و2FA",
+      fHomelab: "🖥️ السيرفرات والشبكات",
+      fAi: "🤖 الذكاء المحلي والـ ML",
+      fDevDb: "🗄️ قواعد البيانات والـ API",
+      fOnline: "⚡ أدوات الويب",
+      fLearn: "📚 التعلّم والعلوم",
+      fVm: "🐧 Linux والحاويات",
+      fNotes: "📓 الملاحظات والمشاريع",
+      fFiles: "📦 الإضافات وAwesome",
       fFav: "⭐ مفضلتي",
-      searchPh: "ابحث عن موقع أو خدمة... (مثال: فحص، بورت، AI، صوت، إعلانات)",
+      tAll: "كل التراخيص",
+      tFree: "🆓 مجاني بالكامل",
+      tFreemium: "✨ Freemium",
+      tPaid: "💳 مدفوع",
+      expandAll: "👁️ عرض الكل",
+      collapseAll: "🔼 العرض السريع (6/قسم)",
+      searchPh: "ابحث في 1075 برنامج وموقع... (مثال: DBeaver، Pi-hole، Logseq، Rufus، Figma)",
       openBtn: "🔗 فتح الموقع ↗",
       copyBtn: "📋 نسخ الرابط",
       useLabel: "💡 الفائدة:",
-      emptyMsg: "🔍 لا توجد مواقع مطابقة لبحثك أو هذا القسم.",
+      emptyMsg: "🔍 لا توجد برامج أو مواقع مطابقة لبحثك أو هذا التصنيف.",
       goHomeTitle: "العودة للرئيسية",
       goHomeSub: "خريطة السيرفر، اللفلات ورادار الفويس",
       goDlTitle: "تحميل الألعاب والـ VPN",
-      goDlSub: "100 لعبة رسمية ومباشرة للـ PC والموبايل",
+      goDlSub: "174 لعبة رسمية ومباشرة للـ PC والموبايل",
       goSetupsTitle: "التجميعات ونصائح FPS",
       goSetupsSub: "شارك تجميعتك واحسب التوافق وإعدادات OBS",
       dockHome: "الرئيسية",
@@ -250,11 +68,11 @@
       dockSetups: "التجميعات",
       dockTools: "المواقع",
       dockLive: "اللايفات",
-      footerCopy: "— مكتبة المواقع والأدوات الإسطورية",
+      footerCopy: "— دليل مواقع وبرامج الكمبيوتر",
     },
     en: {
-      pageTitle: "Pro Websites, AI & Extensions Hub — ECLIPSE EC 🌑",
-      brandSub: "Web & AI Tools Hub",
+      pageTitle: "PC Master Directory — Essential Software & Websites | ECLIPSE EC 🌑",
+      brandSub: "PC Master Directory",
       navHome: "🏠 Home",
       navDl: "⬇️ Downloads",
       navMedia: "🎬 Media",
@@ -263,28 +81,47 @@
       navLive: "🔴 Live",
       navJoin: "Join Discord",
       ctaJoin: "Join Discord Server",
-      heroTag: "🌐 5 Organized Sections • 15 Curated Sites & Extensions",
-      heroTitle: "Essential Websites, AI & Chrome Tools",
-      heroSub: "Top free sites & Chrome extensions for gamers, developers, security learners & streamers — cleanly divided into 5 sections explaining what each does!",
-      statSites: "Websites & Exts",
+      heroTag: "🌐 18 Organized Sections (Chapters 01–61) • PC MASTER DIRECTORY",
+      heroTitle: "The Ultimate PC Software & Websites Directory",
+      heroSub: "Every verified Windows tool, Homelab/WireGuard server, SQL/API client, LocalSend phone bridge, OEM driver, local AI studio, 3D game engine, note vault & security tool — organized cleanly!",
+      statSites: "Websites & Apps",
       statSecs: "Sections",
-      statSafe: "🛡️ Curated Utilities • Fully Explained",
-      fAll: "All (15)",
-      fSec: "🛡️ Security & Net",
-      fAi: "🤖 AI & Coding",
-      fLearn: "📚 Learning",
+      statSafe: "🛡️ Official Sources + Safety Rules",
+      fAll: "All",
+      fWin: "🪟 Windows & ISO",
+      fHw: "⚙️ Drivers & Reviews",
+      fStor: "💾 Storage & Cloning",
+      fTrans: "📲 Sync & Phone",
+      fSoft: "🧰 Apps & Terminal",
+      fGaming: "🎮 Games & Mods",
       fStream: "🎥 Stream & Audio",
-      fFiles: "📦 Files & Extensions",
+      fEdit: "🎬 Edit, Colors & Art",
+      fGameDev: "👾 GameDev & 3D",
+      fSec: "🛡️ Security & 2FA",
+      fHomelab: "🖥️ Homelab & Mesh",
+      fAi: "🤖 Local AI & ML",
+      fDevDb: "🗄️ Databases & APIs",
+      fOnline: "⚡ Online Utils",
+      fLearn: "📚 Learning & STEM",
+      fVm: "🐧 Linux & Containers",
+      fNotes: "📓 Notes & Docs",
+      fFiles: "📦 Browsers & Catalogs",
       fFav: "⭐ Favorites",
-      searchPh: "Search tools or features... (e.g. sandbox, port, AI, sound, adblock)",
-      openBtn: "🔗 Open Site ↗",
+      tAll: "All Licenses",
+      tFree: "🆓 Free / Open",
+      tFreemium: "✨ Freemium",
+      tPaid: "💳 Paid",
+      expandAll: "👁️ Show All",
+      collapseAll: "🔼 Quick Preview (6/sec)",
+      searchPh: "Search 1075 apps, drivers & sites... (e.g. DBeaver, Pi-hole, Logseq, Rufus)",
+      openBtn: "🔗 Open Official Site ↗",
       copyBtn: "📋 Copy URL",
       useLabel: "💡 Best For:",
-      emptyMsg: "🔍 No matching websites or extensions found.",
+      emptyMsg: "🔍 No matching websites, programs or drivers found.",
       goHomeTitle: "Back to Home",
       goHomeSub: "Server map, Lurkr ranks & Live Voice Radar",
       goDlTitle: "Games & VPN Downloads",
-      goDlSub: "100 free & paid PC/Mobile games & direct links",
+      goDlSub: "174 free & paid PC/Mobile games & direct links",
       goSetupsTitle: "Builds & Pro Tips",
       goSetupsSub: "Share your PC/Mobile setup & OBS calculator",
       dockHome: "Home",
@@ -293,12 +130,15 @@
       dockSetups: "Setups",
       dockTools: "Websites",
       dockLive: "Live",
-      footerCopy: "— Pro Websites & Tools Directory",
+      footerCopy: "— PC Master Directory",
     }
   };
 
   let lang = (() => { try { return localStorage.getItem("eclipse_lang") === "en" ? "en" : "ar"; } catch (_) { return "ar"; } })();
   let curCat = "all";
+  let curTier = "all";
+  let showAllCards = false;
+  const expandedSecs = new Set();
   let favTools = new Set((() => { try { return JSON.parse(localStorage.getItem("eclipse_fav_tools") || "[]"); } catch (_) { return []; } })());
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -330,23 +170,36 @@
     ["navDiscordBtn", "drawerDiscordBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.href = dc; });
   }
 
+  function tierLabel(tier) {
+    const en = lang === "en";
+    if (tier === "free") return en ? "🆓 Free / FOSS" : "🆓 مجاني";
+    if (tier === "paid") return en ? "💳 Paid" : "💳 مدفوع";
+    return "✨ Freemium";
+  }
+
   function renderCard(w, d) {
     const host = (() => { try { return new URL(w.url).hostname.replace(/^www\./, ""); } catch (_) { return ""; } })();
     const tag = lang === "ar" ? w.tagAr : w.tagEn;
     const desc = lang === "ar" ? w.descAr : w.descEn;
     const useTxt = lang === "ar" ? w.useAr : w.useEn;
+    const chap = lang === "ar" ? w.chapAr : w.chapEn;
+    const tier = w.tier === "paid" ? "paid" : w.tier === "freemium" ? "freemium" : "free";
     const isFav = favTools.has(w.id);
 
     return `<article class="webtool-card" id="tool-${esc(w.id)}" style="--wt-col:${esc(w.col)}">
       <div class="wt-head">
         <div class="wt-ico">
-          <img src="assets/tools/${esc(w.id)}.webp" alt="${esc(w.name)}" class="wt-ico-img" width="32" height="32" loading="lazy" onerror="this.remove()" />
+          <img src="assets/tools/${esc(w.imgKey || w.id)}.webp" alt="${esc(w.name)}" class="wt-ico-img" width="32" height="32" loading="lazy" />
         </div>
         <div class="wt-title-col">
           <h3 dir="auto">${esc(w.name)}</h3>
           <div class="wt-subline">
             <span class="wt-host">${esc(host)}</span>
             <span class="wt-tag">${esc(tag)}</span>
+          </div>
+          <div class="wt-meta-badges">
+            <span class="wt-tier-pill is-${tier}">${tierLabel(tier)}</span>
+            ${chap ? `<span class="wt-chap-pill">${esc(chap)}</span>` : ""}
           </div>
         </div>
         <button type="button" class="wt-fav-btn${isFav ? " active" : ""}" data-wt-fav="${esc(w.id)}" aria-label="Favorite">${isFav ? "★" : "☆"}</button>
@@ -360,18 +213,12 @@
     </article>`;
   }
 
-  const BUNDLES = [
-    { id: "safety", lblAr: "🛡️ حزمة الأمان وحظر الإعلانات", lblEn: "🛡️ Security & AdBlock Pack", ids: ["triage", "portmap", "ublock_lite"] },
-    { id: "dev", lblAr: "🤖 حزمة البرمجة و AI", lblEn: "🤖 AI & Developer Pack", ids: ["antigravity", "qoder", "hackerai", "roadmap"] },
-    { id: "creator", lblAr: "🎥 حزمة الستريمر والمونتاج", lblEn: "🎥 Streamer & Audio Pack", ids: ["tikfinity", "myinstants", "elevenlabs", "volume_master"] },
-  ];
-
   function renderBundlesBar() {
     const bar = document.getElementById("toolsBundlesBar");
     if (!bar) return;
     const prefix = lang === "ar" ? "🎁 نسخ حزمة جاهزة لديسكورد:" : "🎁 Copy Ready Discord Bundles:";
     bar.innerHTML = `<span class="packs-label">${prefix}</span>` + BUNDLES.map(b =>
-      `<button type="button" class="pack-pill" data-wt-bundle="${b.id}">${lang === "ar" ? b.lblAr : b.lblEn} <span>${b.ids.length}</span></button>`
+      `<button type="button" class="pack-pill" data-wt-bundle="${esc(b.id)}">${esc(lang === "ar" ? b.lblAr : b.lblEn)} <span>${b.ids.length}</span></button>`
     ).join("");
     bar.querySelectorAll("[data-wt-bundle]").forEach(btn => {
       btn.addEventListener("click", async () => {
@@ -390,6 +237,50 @@
     });
   }
 
+  function renderSafetyNotes() {
+    const host = document.getElementById("pcSafetyHost");
+    if (!host || !SAFETY_NOTES.length) return;
+    const en = lang === "en";
+    host.innerHTML = `<section id="pcSafetyShield" class="pc-safety-section">
+      <div class="pc-safety-head">
+        <div>
+          <span class="tools-sec-badge" style="--sec-col:#f59e0b">${en ? "⚠️ CHAPTER 22 • IMPORTANT SAFETY NOTES" : "⚠️ الباب 22 • ملاحظات الأمان الذهبية (مهم جداً)"}</span>
+          <h2>${en ? "10 Golden Rules Before Formatting, Installing Drivers or Scanning Files" : "10 قواعد أمان أساسية قبل الفورمات، تثبيت التعريفات أو فحص الملفات"}</h2>
+        </div>
+        <button type="button" id="copySafetyNotesBtn" class="sec-copy-btn">${en ? "📋 Copy Safety Rules" : "📋 نسخ قواعد الأمان"}</button>
+      </div>
+      <div class="pc-safety-grid">
+        ${SAFETY_NOTES.map(([title, arTxt, enTxt], idx) => `<article class="pc-safety-card">
+          <strong>${idx + 1}. ${esc(title)}</strong>
+          <p>${esc(en ? enTxt : arTxt)}</p>
+        </article>`).join("")}
+      </div>
+    </section>`;
+
+    document.getElementById("copySafetyNotesBtn")?.addEventListener("click", async () => {
+      const txt = [
+        en ? "🛡️ **PC Master Directory — 10 Golden Safety Notes**" : "🛡️ **ملاحظات الأمان الذهبية للكمبيوتر — ECLIPSE EC**",
+        ...SAFETY_NOTES.map(([title, arTxt, enTxt], i) => `${i + 1}. **${title}**: ${en ? enTxt : arTxt}`),
+      ].join("\n");
+      await copyTxt(txt);
+      toast(en ? "✅ Safety rules copied!" : "✅ تم نسخ قواعد الأمان الـ 10!");
+    });
+  }
+
+  function updateCategoryCounts() {
+    const totalEl = document.getElementById("wtTotalStat");
+    if (totalEl) totalEl.textContent = String(TOOLS.length);
+    const allPill = document.querySelector('[data-wt-cat="all"]');
+    if (allPill) allPill.textContent = `${lang === "ar" ? "الكل" : "All"} (${TOOLS.length})`;
+    const expBtn = document.getElementById("wtExpandAllBtn");
+    if (expBtn) {
+      const d = I18N[lang];
+      expBtn.classList.toggle("active", showAllCards);
+      expBtn.setAttribute("aria-pressed", String(showAllCards));
+      expBtn.textContent = showAllCards ? d.collapseAll : `${d.expandAll} (${TOOLS.length})`;
+    }
+  }
+
   function renderToolsSections() {
     const host = document.getElementById("toolsSectionsHost");
     const cnt = document.getElementById("toolsCountTxt");
@@ -398,12 +289,16 @@
     const d = I18N[lang];
     const q = (srch?.value || "").trim().toLowerCase();
     renderBundlesBar();
+    updateCategoryCounts();
 
     const matches = (w) => {
       const catOk = curCat === "all"
         || (curCat === "fav" ? favTools.has(w.id) : w.cat === curCat);
+      const tierOk = curTier === "all" || w.tier === curTier;
       const qOk = !q
         || w.name.toLowerCase().includes(q)
+        || (w.chapAr || "").toLowerCase().includes(q)
+        || (w.chapEn || "").toLowerCase().includes(q)
         || w.tagAr.toLowerCase().includes(q)
         || w.tagEn.toLowerCase().includes(q)
         || w.descAr.toLowerCase().includes(q)
@@ -411,16 +306,18 @@
         || w.useAr.toLowerCase().includes(q)
         || w.useEn.toLowerCase().includes(q)
         || w.url.toLowerCase().includes(q);
-      return catOk && qOk;
+      return catOk && tierOk && qOk;
     };
 
     const filteredAll = TOOLS.filter(matches);
-    if (cnt) cnt.textContent = lang === "ar" ? `عرض ${filteredAll.length} / ${TOOLS.length} موقع` : `Showing ${filteredAll.length} / ${TOOLS.length} tools`;
+    if (cnt) cnt.textContent = lang === "ar" ? `عرض ${filteredAll.length} / ${TOOLS.length} برنامج وموقع` : `Showing ${filteredAll.length} / ${TOOLS.length} tools`;
 
     if (!filteredAll.length) {
       host.innerHTML = `<div class="games-empty">${d.emptyMsg}</div>`;
       return;
     }
+
+    const canCollapse = curCat === "all" && !q && curTier === "all" && !showAllCards;
 
     const html = SECTIONS.map(sec => {
       const items = TOOLS.filter(w => w.cat === sec.id && matches(w));
@@ -429,6 +326,12 @@
       const title = lang === "ar" ? sec.titleAr : sec.titleEn;
       const sub = lang === "ar" ? sec.subAr : sec.subEn;
       const copySecTxt = lang === "ar" ? "📋 نسخ القسم" : "📋 Copy Section";
+      const isCollapsed = canCollapse && !expandedSecs.has(sec.id) && items.length > 6;
+      const visibleItems = isCollapsed ? items.slice(0, 6) : items;
+      const moreCount = items.length - visibleItems.length;
+      const moreTxt = lang === "ar"
+        ? `📂 عرض كل أدوات القسم (${items.length} — +${moreCount} أخرى)`
+        : `📂 Show all ${items.length} tools in section (+${moreCount} more)`;
       return `<section class="tools-section-block" id="sec-${sec.id}" style="--sec-col:${esc(sec.col)}">
         <div class="tools-section-head has-art">
           <img src="assets/tools/sec-${esc(sec.id)}.webp" alt="${esc(title)}" class="tools-sec-art" loading="lazy" decoding="async" data-lightbox-src="assets/tools/sec-${esc(sec.id)}.webp" data-lightbox-title="${esc(title)}" />
@@ -442,11 +345,20 @@
             <button type="button" class="sec-copy-btn" data-sec-copy="${esc(sec.id)}">${copySecTxt}</button>
           </div>
         </div>
-        <div class="webtools-grid">${items.map(w => renderCard(w, d)).join("")}</div>
+        <div class="webtools-grid">${visibleItems.map(w => renderCard(w, d)).join("")}</div>
+        ${isCollapsed ? `<div class="tools-sec-more-wrap"><button type="button" class="sec-expand-btn" data-sec-expand="${esc(sec.id)}">${moreTxt}</button></div>` : ""}
       </section>`;
     }).join("");
 
     host.innerHTML = html;
+
+    host.querySelectorAll("[data-sec-expand]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const secId = btn.getAttribute("data-sec-expand");
+        if (secId) expandedSecs.add(secId);
+        renderToolsSections();
+      });
+    });
 
     host.querySelectorAll("[data-sec-copy]").forEach(btn => {
       btn.addEventListener("click", async () => {
@@ -457,10 +369,10 @@
         const heading = lang === "ar" ? `${sec.badgeAr} — ${sec.titleAr}` : `${sec.badgeEn} — ${sec.titleEn}`;
         const txt = [
           `**${heading}**`,
-          ...items.map(t => `• **${t.name}**: ${lang === "ar" ? t.descAr : t.descEn}\n  <${t.url}>`),
+          ...items.map(t => `• **${t.name}** [${tierLabel(t.tier)}]: ${lang === "ar" ? t.descAr : t.descEn}\n  <${t.url}>`),
         ].join("\n");
         await copyTxt(txt);
-        toast(lang === "ar" ? "✅ تم نسخ جميع مواقع هذا القسم!" : "✅ Section tools copied!");
+        toast(lang === "ar" ? "✅ تم نسخ جميع مواقع وبرامج هذا القسم!" : "✅ Section tools copied!");
       });
     });
 
@@ -493,22 +405,47 @@
       if (d[k]) el.textContent = d[k];
     });
     renderToolsSections();
+    renderSafetyNotes();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     wireSocials();
+    const h = window.location.hash || "";
+    if (h.startsWith("#tool-")) {
+      const tid = h.slice(6);
+      const found = TOOLS.find(w => w.id === tid);
+      if (found) expandedSecs.add(found.cat);
+    }
     applyLang();
+    if (h && document.querySelector(h)) {
+      setTimeout(() => document.querySelector(h)?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+    }
+
+    document.getElementById("wtExpandAllBtn")?.addEventListener("click", () => {
+      showAllCards = !showAllCards;
+      if (!showAllCards) expandedSecs.clear();
+      renderToolsSections();
+    });
 
     document.getElementById("langBtn")?.addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";
       try { localStorage.setItem("eclipse_lang", lang); } catch (_) {}
       applyLang();
+      window.dispatchEvent(new CustomEvent("eclipse:langchange", { detail: lang }));
     });
     document.querySelectorAll("[data-wt-cat]").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-wt-cat]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         curCat = btn.getAttribute("data-wt-cat") || "all";
+        renderToolsSections();
+      });
+    });
+    document.querySelectorAll("[data-wt-tier]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-wt-tier]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        curTier = btn.getAttribute("data-wt-tier") || "all";
         renderToolsSections();
       });
     });

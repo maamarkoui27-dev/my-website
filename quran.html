@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مجلة القرآن الكريم — 29 قارئاً، 114 سورة، المصحف والإذاعات | ECLIPSE EC 🕌</title>
+  <meta name="description" content="المجلة الإسلامية الشاملة للقرآن الكريم في ECLIPSE EC — تلاوات متواصلة أثناء التصفح، 29 قارئاً عالمياً (114 سورة كاملة)، المصحف العثماني والتفسير الميسّر، 15 إذاعة مباشرة، مواقيت الصلاة والأذكار والتسبيح." />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="canonical" href="https://eclipse-ec.netlify.app/quran.html" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eclipse-ec.netlify.app/quran.html" />
+  <meta property="og:title" content="مجلة القرآن الكريم — 29 قارئاً و114 سورة وإذاعات حية | ECLIPSE EC 🕌" />
+  <meta property="og:description" content="استمع للقرآن الكريم باستمرار طوال تصفحك الموقع — تلاوات 29 قارئاً عالمياً مع رواية ورش وحفص، المصحف مع التفسير، 15 إذاعة مباشرة، الأذكار ومواقيت الصلاة بنية الأجر والصدقة الجارية." />
+  <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/banner-quran.webp" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/banner-quran.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="starsCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/icon-192.png" alt="ECLIPSE EC" class="brand-logo" width="36" height="36" />
+        <div class="brand-text">
+          <span class="brand-title">ECLIPSE EC</span>
+          <span class="brand-sub" data-qm-i18n="brandSub">مجلة القرآن الكريم</span>
+        </div>
+      </a>
+
+      <nav class="nav-links page-tabs" aria-label="التنقل بين الصفحات">
+        <a href="index.html" class="page-tab" data-qm-i18n="navHome">🏠 الرئيسية</a>
+        <a href="quran.html" class="page-tab active-link" aria-current="page" data-qm-i18n="navQuran">🕌 القرآن</a>
+        <a href="downloads.html" class="page-tab" data-qm-i18n="navDl">⬇️ التحميلات</a>
+        <a href="media.html" class="page-tab" data-qm-i18n="navMedia">🎬 الميديا</a>
+        <a href="setups.html" class="page-tab" data-qm-i18n="navSetups">🖥️ التجميعات</a>
+        <a href="tools.html" class="page-tab" data-qm-i18n="navTools">🌐 المواقع</a>
+        <a href="live.html" class="page-tab" data-qm-i18n="navLive">🔴 اللايفات</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-switcher" aria-label="تغيير المظهر">
+          <button type="button" class="theme-dot dot-purple" data-theme-btn="purple" title="إكليبس البنفسجي" aria-label="Purple Theme"></button>
+          <button type="button" class="theme-dot dot-kick" data-theme-btn="kick" title="كيك الأخضر" aria-label="Kick Theme"></button>
+          <button type="button" class="theme-dot dot-cyan" data-theme-btn="cyan" title="سيان" aria-label="Cyan Theme"></button>
+          <button type="button" class="theme-dot dot-gold" data-theme-btn="gold" title="ذهبي" aria-label="Gold Theme"></button>
+          <button type="button" class="theme-dot dot-crimson" data-theme-btn="crimson" title="قرمزي" aria-label="Crimson Theme"></button>
+          <button type="button" class="theme-dot dot-sakura" data-theme-btn="sakura" title="ساكورا" aria-label="Sakura Theme"></button>
+          <button type="button" class="theme-dot dot-emerald" data-theme-btn="emerald" title="زمردي" aria-label="Emerald Theme"></button>
+        </div>
+        <button id="quranNavBtn" class="btn-icon" type="button" title="تشغيل/إيقاف القرآن" aria-label="القرآن" data-quran-ctrl="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="quranNavLabel">تلاوات قرآنية</span>
+        </button>
+        <button id="langBtn" class="btn-lang" type="button">EN</button>
+        <a id="navDiscordBtn" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="btn-primary-sm" data-qm-i18n="navJoin">دخول الديسكورد</a>
+        <button id="menuToggleBtn" class="btn-menu" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <a href="index.html" data-qm-i18n="navHome">🏠 الرئيسية</a>
+      <a href="quran.html" data-qm-i18n="navQuran">🕌 مجلة القرآن</a>
+      <a href="downloads.html" data-qm-i18n="navDl">⬇️ التحميلات</a>
+      <a href="media.html" data-qm-i18n="navMedia">🎬 الميديا</a>
+      <a href="setups.html" data-qm-i18n="navSetups">🖥️ التجميعات</a>
+      <a href="tools.html" data-qm-i18n="navTools">🌐 المواقع</a>
+      <a href="live.html" data-qm-i18n="navLive">🔴 اللايفات</a>
+      <a id="drawerDiscordBtn" href="https://discord.gg/Xsfa9tuRNf" target="_blank" rel="noopener noreferrer" class="drawer-cta" data-qm-i18n="navJoin">دخول الديسكورد</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="dl-hero quran-mag-hero">
+      <div class="hero-media">
+        <img src="assets/banner-quran.webp" alt="مجلة القرآن الكريم — ECLIPSE EC" class="hero-gif" fetchpriority="high" decoding="async" />
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="container dl-hero-inner">
+        <span class="section-tag" data-qm-i18n="heroTag">🕌 صدقة جارية • القرآن الكريم المتكامل</span>
+        <h1 class="dl-title" data-qm-i18n="heroTitle">مجلة القرآن الكريم والتلاوات الخاشعة</h1>
+        <p class="dl-subtitle" data-qm-i18n="heroSub">
+          تلاوات خاشعة تستمر معك عبر كل صفحات الموقع بدون انقطاع — 29 قارئاً عالمياً بـ 114 سورة كاملة (ورش وحفص)، المصحف العثماني بالتفسير الميسّر، 15 إذاعة 24/7، مواقيت الصلاة والأذكار بنية الأجر.
+        </p>
+        <div class="dl-stats-bar">
+          <span class="dl-stat-chip"><strong>29</strong> <span data-qm-i18n="stQaris">قارئاً عالمياً</span></span>
+          <span class="dl-stat-chip"><strong>114</strong> <span data-qm-i18n="stSuwar">سورة كاملة + تفسير</span></span>
+          <span class="dl-stat-chip"><strong>15</strong> <span data-qm-i18n="stRadios">إذاعة قرآنية 24/7</span></span>
+          <span class="dl-stat-chip safe-chip" data-qm-i18n="stAjr">🤲 صدقة جارية متواصلة</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-jump-bar" aria-label="أقسام مجلة القرآن">
+      <div class="container qjb-inner">
+        <a href="#quran-studio" class="qjb-pill qjb-quran" data-qm-i18n="jTheater">📺 مسرح التلاوات</a>
+        <a href="#qmRecitersSection" class="qjb-pill" data-qm-i18n="jReciters">🎙️ القراء الـ 29</a>
+        <a href="#qmSuwarSection" class="qjb-pill" data-qm-i18n="jSuwar">📜 فهرس الـ 114 سورة</a>
+        <a href="#qmMushafSection" class="qjb-pill" data-qm-i18n="jMushaf">📖 المصحف والتفسير</a>
+        <a href="#qmRadiosSection" class="qjb-pill" data-qm-i18n="jRadios">📻 الإذاعات 24/7</a>
+        <a href="#qmPrayerSection" class="qjb-pill" data-qm-i18n="jPrayer">🕌 مواقيت الصلاة</a>
+        <a href="#qmAdhkarSection" class="qjb-pill" data-qm-i18n="jAdhkar">📿 الأذكار والسبحة</a>
+        <a href="#qmArticlesSection" class="qjb-pill" data-qm-i18n="jArticles">📰 مقالات وتدبّرات</a>
+      </div>
+    </div>
+
+    <!-- 1. YouTube-Style Active Player Stage + Selected Extended Recitations -->
+    <section id="quran-studio" class="section quran-studio-section">
+      <div class="container">
+        <div class="qt-watch-layout">
+          <div class="qt-primary">
+            <div class="qt-player-stage" id="qtStageBox">
+              <img id="qtStageImg" src="assets/audio/thumb_makkah.webp" alt="Quran Recitation Backdrop" class="qt-stage-bg" decoding="async" />
+              <div class="qt-stage-scrim"></div>
+              <div class="qt-stage-top">
+                <span id="qtStageLivePill" class="qt-stage-live">📖 جاهز للاستماع</span>
+                <span id="qtStageBadge" class="qt-stage-spec">ساعة+ • تلاوة خاشعة</span>
+              </div>
+              <div class="qt-stage-center" id="qtStageCenterClick">
+                <div class="qt-verse-banner" id="qtVerseBanner">﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى﴾</div>
+                <button type="button" id="qtBigPlayBtn" class="qt-big-play" data-quran-ctrl="1" aria-label="تشغيل التلاوة">▶</button>
+                <div class="qt-wave-bars" id="qtWaveBars" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <div class="qt-ctrl-bar" dir="ltr">
+                <input id="qtSeek" class="qt-seek-slider" type="range" min="0" max="100" value="0" step="0.05" aria-label="شريط التقدم" />
+                <div class="qt-ctrl-row">
+                  <div class="qt-ctrl-left">
+                    <button type="button" id="qtPrevBtn" class="qt-icon-btn" data-quran-ctrl="1" aria-label="السابق">⏮</button>
+                    <button type="button" id="qtPlayBtn" class="qt-main-play" data-quran-ctrl="1" aria-label="تشغيل أو إيقاف">▶</button>
+                    <button type="button" id="qtNextBtn" class="qt-icon-btn" data-quran-ctrl="1" aria-label="التالي">⏭</button>
+                    <button type="button" id="qtRewBtn" class="qt-skip-btn" data-quran-ctrl="1">-10s</button>
+                    <button type="button" id="qtFwdBtn" class="qt-skip-btn" data-quran-ctrl="1">+10s</button>
+                    <button type="button" id="qtMuteBtn" class="qt-icon-btn" data-quran-ctrl="1" aria-label="كتم">🔊</button>
+                    <input id="qtVol" class="qt-vol-slider" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="مستوى الصوت" />
+                    <span class="qt-time-lbl"><span id="qtTimeCur">0:00</span> / <span id="qtTimeDur">1:04:09</span></span>
+                  </div>
+                  <div class="qt-ctrl-right">
+                    <button type="button" id="qtLoopBtn" class="qt-pill-ctrl" data-quran-ctrl="1">🔁 <span id="qtLoopTxt">عادي</span></button>
+                    <button type="button" id="qtSpeedBtn" class="qt-pill-ctrl" data-quran-ctrl="1">1×</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="qt-watch-meta">
+              <h2 id="qtTitle" class="qt-watch-title">﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى﴾ — تلاوة خاشعة مطوّلة</h2>
+              <div class="qt-channel-bar">
+                <div class="qt-channel-info">
+                  <div class="qt-channel-avatar" aria-hidden="true">🕌</div>
+                  <div>
+                    <strong id="qtReciterName" class="qt-channel-name">تلاوات مختارة خاشعة</strong>
+                    <span id="qtReciterSub" class="qt-channel-sub">تلاوة صافية ومؤثرة لسور إبراهيم والنجم • صدقة جارية</span>
+                  </div>
+                </div>
+                <div class="qt-action-pills">
+                  <button type="button" id="qtFavBtn" class="qt-act-btn" data-quran-ctrl="1">🤍 تفضيل</button>
+                  <button type="button" id="qtShareBtn" class="qt-act-btn is-ajr">📋 نسخ رابط الأجر</button>
+                  <a id="qtDownloadLink" href="assets/audio/wa-an-laysa-lil-insan.mp3" download class="qt-act-btn">⬇️ تحميل MP3</a>
+                  <button type="button" id="qtAutoBtn" class="qt-act-btn is-on" data-quran-ctrl="1" aria-pressed="true">♾️ تلقائي: مفعّل</button>
+                </div>
+              </div>
+              <div class="qt-desc-card">
+                <div class="qt-desc-meta-line">
+                  <span id="qtDurationTag">⏱️ المدة: 1:04:09</span>
+                  <span>•</span>
+                  <span data-qm-i18n="ajrLine">🤲 التلاوة تستمر تلقائياً حتى لو انتقلت لأي صفحة في الموقع</span>
+                </div>
+                <p id="qtDescText">تلاوة مطوّلة تبعث الطمأنينة والسكينة، وتبدأ بآيات التوكل والصبر من سورة إبراهيم وسورة النجم.</p>
+                <div class="qt-zikr-inline">
+                  <span id="qtZikrInlineText">سبحان الله وبحمده، سبحان الله العظيم 🤍</span>
+                  <button type="button" id="qtZikrNextBtn">↻ ذكر آخر</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="qt-playlist-panel" aria-label="التلاوات المختارة المرفوعة">
+            <div class="qt-pl-head">
+              <div>
+                <h3 data-qm-i18n="plTitle">🌟 التلاوات الخاشعة المختارة (MP3)</h3>
+                <span class="qt-pl-stats" data-qm-i18n="plStats">7 تلاوات جاهزة بدون تقطيع • قرابة 7 ساعات متواصلة</span>
+              </div>
+            </div>
+            <div class="qt-pl-filters" id="qtPlFilters">
+              <button type="button" class="qt-pl-tab active" data-qcat="all">الكل (7)</button>
+              <button type="button" class="qt-pl-tab" data-qcat="long">طويلة (+30د)</button>
+              <button type="button" class="qt-pl-tab" data-qcat="pure">بدون صدى/مؤثرات</button>
+              <button type="button" class="qt-pl-tab" data-qcat="short">مختصرة</button>
+            </div>
+            <div id="qtPlaylistHost" class="qt-pl-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 29 Renowned Global Reciters Directory -->
+    <section id="qmRecitersSection" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-qm-i18n="recTag">🎙️ 29 قارئاً عالمياً • ورش وحفص</span>
+          <h2 data-qm-i18n="recTitle">دليل القراء المشاهير (114 سورة لكل قارئ)</h2>
+          <p data-qm-i18n="recSub">اختر قارئك المفضل (القارئ ياسين الجزائري، العيون الكوشي، ماهر المعيقلي، ياسر الدوسري، بدر التركي، العفاسي، المنشاوي، عبد الباسط وغيرهم) وشغّل أي سورة مباشرة.</p>
+        </div>
+        <div class="dl-toolbar">
+          <div class="filter-pills" role="tablist">
+            <button type="button" class="pill-btn active" data-qm-school="all" data-qm-i18n="scAll">الكل (29)</button>
+            <button type="button" class="pill-btn" data-qm-school="maghreb" data-qm-i18n="scMaghreb">🇩🇿🇲🇦 ورش والمغاربي</button>
+            <button type="button" class="pill-btn" data-qm-school="haramain" data-qm-i18n="scHaramain">🕋 أئمة الحرمين</button>
+            <button type="button" class="pill-btn" data-qm-school="khashia" data-qm-i18n="scKhashia">🕊️ تلاوات خاشعة</button>
+            <button type="button" class="pill-btn" data-qm-school="classics" data-qm-i18n="scClassics">📻 كبار القراء القدامى</button>
+          </div>
+          <div class="dl-search-wrap">
+            <input id="qmReciterSearch" type="search" class="game-search" placeholder="ابحث عن قارئ... (مثال: ياسين، المنشاوي، المعيقلي، الدوسري، ورش)" />
+            <span id="qmRecitersCount" class="dl-result-count"></span>
+          </div>
+        </div>
+        <div id="qmRecitersGrid" class="qm-reciters-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. All 114 Surahs Selector -->
+    <section id="qmSuwarSection" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-qm-i18n="suwarTag">📜 المصحف الصوتي الكامل • 114 سورة</span>
+          <h2 data-qm-i18n="suwarTitle">فهرس سور القرآن الكريم (استمع أو اقرأ أي سورة)</h2>
+          <p id="qmActiveReciterChip" class="qm-active-chip">🎙️ القارئ المحدّد حالياً: القارئ ياسين — ورش عن نافع</p>
+        </div>
+        <div class="qm-suwar-search-bar">
+          <input id="qmSurahSearch" type="search" class="game-search" placeholder="ابحث عن سورة بالاسم أو الرقم... (مثال: الكهف، البقرة، يوسف، الملك، 18)" />
+        </div>
+        <div id="qmSuwarGrid" class="qm-suwar-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Digital Mushaf + Tafsir Al-Muyassar -->
+    <section id="qmMushafSection" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-qm-i18n="mushafTag">📖 القراءة والتفسير • خط عثماني</span>
+          <h2 data-qm-i18n="mushafTitle">المصحف التفاعلي مع التفسير الميسّر والترجمة</h2>
+        </div>
+        <div class="qm-mushaf-toolbar">
+          <select id="qmMushafSelect" class="form-control qm-mushaf-select" aria-label="اختر السورة"></select>
+          <button type="button" id="qmMushafListenBtn" class="btn-kick-primary btn-sm-pill" data-qm-i18n="mushafListen">🎧 استمع لهذه السورة</button>
+          <button type="button" id="qmToggleTafsir" class="pill-btn active" data-qm-i18n="btnTafsir">💡 التفسير الميسّر</button>
+          <button type="button" id="qmToggleEn" class="pill-btn" data-qm-i18n="btnEnTrans">🌐 ترجمة EN</button>
+          <button type="button" id="qmFontMinus" class="pill-btn" title="تصغير الخط">A-</button>
+          <button type="button" id="qmFontPlus" class="pill-btn" title="تكبير الخط">A+</button>
+        </div>
+        <div id="qmMushafHeader" class="qm-mushaf-header"></div>
+        <div id="qmMushafBody" class="qm-mushaf-body"></div>
+      </div>
+    </section>
+
+    <!-- 5. 15 Live 24/7 Quran Radios -->
+    <section id="qmRadiosSection" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-qm-i18n="radTag">📻 LIVE 24/7 QURAN RADIOS</span>
+          <h2 data-qm-i18n="radTitle">الإذاعات القرآنية المباشرة (24 ساعة)</h2>
+          <p data-qm-i18n="radSub">بث إذاعي متواصل لا يتوقف — تلاوات خاشعة، آيات السكينة، الرقية الشرعية، وإذاعات الحرمين والجزائر.</p>
+        </div>
+        <div id="qmRadiosGrid" class="qm-radios-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Prayer Times & Interactive Adhkar / Digital Tasbeeh -->
+    <section id="qmPrayerSection" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-qm-i18n="prayTag">🕌 مواقيت الصلاة والتاريخ الهجري</span>
+          <h2 data-qm-i18n="prayTitle">أوقات الصلاة اليومية في مدينتك</h2>
+          <p id="qmHijriDate" class="qm-hijri-pill">🌙 جاري تحميل التاريخ الهجري ومواقيت اليوم...</p>
+        </div>
+        <div class="qm-pray-controls">
+          <label for="qmCitySelect" data-qm-i18n="cityLbl">📍 اختر المدينة:</label>
+          <select id="qmCitySelect" class="form-control qm-city-select">
+            <option value="Algiers,Algeria" selected>🇩🇿 الجزائر العاصمة (Algiers)</option>
+            <option value="Oran,Algeria">🇩🇿 وهران (Oran)</option>
+            <option value="Constantine,Algeria">🇩🇿 قسنطينة (Constantine)</option>
+            <option value="Makkah,Saudi Arabia">🇸🇦 مكة المكرمة (Makkah)</option>
+            <option value="Madinah,Saudi Arabia">🇸🇦 المدينة المنورة (Madinah)</option>
+            <option value="Riyadh,Saudi Arabia">🇸🇦 الرياض (Riyadh)</option>
+            <option value="Casablanca,Morocco">🇲🇦 الدار البيضاء (Casablanca)</option>
+            <option value="Tunis,Tunisia">🇹🇳 تونس (Tunis)</option>
+            <option value="Cairo,Egypt">🇪🇬 القاهرة (Cairo)</option>
+            <option value="Dubai,United Arab Emirates">🇦🇪 دبي (Dubai)</option>
+            <option value="Paris,France">🇫🇷 باريس (Paris)</option>
+            <option value="London,United Kingdom">🇬🇧 لندن (London)</option>
+          </select>
+        </div>
+        <div id="qmPrayerGrid" class="qm-prayer-grid"></div>
+
+        <div id="qmAdhkarSection" class="qm-adhkar-block">
+          <div class="section-head" style="margin-top:48px;">
+            <span class="section-tag" data-qm-i18n="adhTag">📿 الحصن اليومي والسبحة</span>
+            <h2 data-qm-i18n="adhTitle">بطاقات الأذكار التفاعلية والسبحة الإلكترونية</h2>
+          </div>
+          <div class="qm-tasbeeh-banner">
+            <div>
+              <strong data-qm-i18n="tasbTitle">🧿 السبحة الإلكترونية الدائمة</strong>
+              <span data-qm-i18n="tasbSub">يُحفظ مجموع تسبيحاتك تلقائياً في جهازك — سبّح وشارك الأجر</span>
+            </div>
+            <div class="qm-tasbeeh-ctrl">
+              <strong id="qmTasbeehCount" class="qm-tasbeeh-num mono-num">0</strong>
+              <button type="button" id="qmTasbeehTap" class="btn-kick-primary">+1 سبّح</button>
+              <button type="button" id="qmTasbeehReset" class="mp-btn">↻</button>
+            </div>
+          </div>
+          <div id="qmAdhkarTabs" class="filter-pills" style="justify-content:center;margin-bottom:18px;"></div>
+          <div id="qmAdhkarGrid" class="qm-adhkar-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Inspiring Magazine Articles -->
+    <section id="qmArticlesSection" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-qm-i18n="artTag">📰 مقالات مجلة القرآن • زاد الروح</span>
+          <h2 data-qm-i18n="artTitle">مقالات وتدبّرات قصيرة تزيد الإيمان والبركة</h2>
+        </div>
+        <div id="qmArticlesGrid" class="qm-articles-grid"></div>
+
+        <div class="page-switch-cards" style="margin-top:42px;">
+          <a href="index.html" class="page-switch-card has-art">
+            <img src="assets/hero-poster.jpg" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
+            <span class="ps-ico">🏠</span>
+            <div><strong data-qm-i18n="goHomeTitle">العودة للرئيسية</strong><span data-qm-i18n="goHomeSub">القراءة تستمر معك تلقائياً في كل الصفحات</span></div>
+          </a>
+          <a href="tools.html" class="page-switch-card has-art accent">
+            <img src="assets/banner-tools.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
+            <span class="ps-ico">🌐</span>
+            <div><strong data-qm-i18n="goToolsTitle">دليل مواقع وبرامج الـ PC (1075)</strong><span data-qm-i18n="goToolsSub">تصفّح المواقع والأدوات أثناء سماع القرآن</span></div>
+          </a>
+          <a href="downloads.html" class="page-switch-card has-art">
+            <img src="assets/banner-downloads.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
+            <span class="ps-ico">⬇️</span>
+            <div><strong data-qm-i18n="goDlTitle">تحميل الألعاب والـ VPN (174)</strong><span data-qm-i18n="goDlSub">روابط رسمية ومباشرة — الصوت متواصل</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-with-dock">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span>🕌</span><strong>ECLIPSE EC</strong><span class="muted">— مجلة القرآن الكريم والصدقة الجارية</span></div>
+      <div class="footer-links">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="quran.html">🕌 القرآن</a>
+        <a href="downloads.html">⬇️ التحميلات</a>
+        <a href="media.html">🎬 الميديا</a>
+        <a href="tools.html">🌐 المواقع</a>
+        <a href="live.html">🔴 اللايفات</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-dock dock-7" aria-label="التنقل السريع">
+    <a href="index.html" class="dock-item"><span class="dock-ico">🏠</span><span>الرئيسية</span></a>
+    <a href="quran.html" class="dock-item active"><span class="dock-ico">🕌</span><span>القرآن</span></a>
+    <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span>الألعاب</span></a>
+    <a href="media.html" class="dock-item"><span class="dock-ico">🎬</span><span>الميديا</span></a>
+    <a href="setups.html" class="dock-item"><span class="dock-ico">🖥️</span><span>التجميعات</span></a>
+    <a href="tools.html" class="dock-item"><span class="dock-ico">🌐</span><span>المواقع</span></a>
+    <a href="live.html" class="dock-item"><span class="dock-ico">🔴</span><span>اللايفات</span></a>
+  </nav>
+
+  <button id="backTop" class="back-top" type="button" aria-label="الأعلى">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="site-config.js" defer></script>
+  <script src="guild-data.js" defer></script>
+  <script src="ui-extras.js" defer></script>
+  <script src="pro-features.js" defer></script>
+  <script src="pro-toolbox.js" defer></script>
+  <script src="quran-data.js" defer></script>
+  <script src="quran-engine.js" defer></script>
+  <script src="quran-magazine.js" defer></script>
+  <script src="i18n-extra.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const langBtn = document.getElementById("langBtn");
+      const menuBtn = document.getElementById("menuToggleBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      menuBtn?.addEventListener("click", () => {
+        const open = drawer.hasAttribute("hidden");
+        if (open) drawer.removeAttribute("hidden"); else drawer.setAttribute("hidden", "");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+      const syncPageLang = (lang) => {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+        if (langBtn) langBtn.textContent = lang === "en" ? "AR" : "EN";
+        const d = {
+          ar: {
+            brandSub: "مجلة القرآن الكريم", navHome: "🏠 الرئيسية", navQuran: "🕌 القرآن", navDl: "⬇️ التحميلات",
+            navMedia: "🎬 الميديا", navSetups: "🖥️ التجميعات", navTools: "🌐 المواقع", navLive: "🔴 اللايفات", navJoin: "دخول الديسكورد",
+            heroTag: "🕌 صدقة جارية • القرآن الكريم المتكامل", heroTitle: "مجلة القرآن الكريم والتلاوات الخاشعة",
+            heroSub: "تلاوات خاشعة تستمر معك عبر كل صفحات الموقع بدون انقطاع — 29 قارئاً عالمياً بـ 114 سورة كاملة (ورش وحفص)، المصحف العثماني بالتفسير الميسّر، 15 إذاعة 24/7، مواقيت الصلاة والأذكار بنية الأجر.",
+            stQaris: "قارئاً عالمياً", stSuwar: "سورة كاملة + تفسير", stRadios: "إذاعة قرآنية 24/7", stAjr: "🤲 صدقة جارية متواصلة",
+            jTheater: "📺 مسرح التلاوات", jReciters: "🎙️ القراء الـ 29", jSuwar: "📜 فهرس الـ 114 سورة", jMushaf: "📖 المصحف والتفسير",
+            jRadios: "📻 الإذاعات 24/7", jPrayer: "🕌 مواقيت الصلاة", jAdhkar: "📿 الأذكار والسبحة", jArticles: "📰 مقالات وتدبّرات",
+            recTag: "🎙️ 29 قارئاً عالمياً • ورش وحفص", recTitle: "دليل القراء المشاهير (114 سورة لكل قارئ)",
+            recSub: "اختر قارئك المفضل (القارئ ياسين الجزائري، العيون الكوشي، ماهر المعيقلي، ياسر الدوسري، بدر التركي، العفاسي، المنشاوي، عبد الباسط وغيرهم) وشغّل أي سورة مباشرة.",
+            scAll: "الكل (29)", scMaghreb: "🇩🇿🇲🇦 ورش والمغاربي", scHaramain: "🕋 أئمة الحرمين", scKhashia: "🕊️ تلاوات خاشعة", scClassics: "📻 كبار القراء القدامى",
+            suwarTag: "📜 المصحف الصوتي الكامل • 114 سورة", suwarTitle: "فهرس سور القرآن الكريم (استمع أو اقرأ أي سورة)",
+            mushafTag: "📖 القراءة والتفسير • خط عثماني", mushafTitle: "المصحف التفاعلي مع التفسير الميسّر والترجمة",
+            mushafListen: "🎧 استمع لهذه السورة", btnTafsir: "💡 التفسير الميسّر", btnEnTrans: "🌐 ترجمة EN",
+            radTag: "📻 LIVE 24/7 QURAN RADIOS", radTitle: "الإذاعات القرآنية المباشرة (24 ساعة)",
+            radSub: "بث إذاعي متواصل لا يتوقف — تلاوات خاشعة، آيات السكينة، الرقية الشرعية، وإذاعات الحرمين والجزائر.",
+            prayTag: "🕌 مواقيت الصلاة والتاريخ الهجري", prayTitle: "أوقات الصلاة اليومية في مدينتك", cityLbl: "📍 اختر المدينة:",
+            adhTag: "📿 الحصن اليومي والسبحة", adhTitle: "بطاقات الأذكار التفاعلية والسبحة الإلكترونية",
+            tasbTitle: "🧿 السبحة الإلكترونية الدائمة", tasbSub: "يُحفظ مجموع تسبيحاتك تلقائياً في جهازك — سبّح وشارك الأجر",
+            artTag: "📰 مقالات مجلة القرآن • زاد الروح", artTitle: "مقالات وتدبّرات قصيرة تزيد الإيمان والبركة",
+          },
+          en: {
+            brandSub: "Holy Quran Magazine", navHome: "🏠 Home", navQuran: "🕌 Quran", navDl: "⬇️ Downloads",
+            navMedia: "🎬 Media", navSetups: "🖥️ Setups", navTools: "🌐 Websites", navLive: "🔴 Live", navJoin: "Join Discord",
+            heroTag: "🕌 SADAQAH JARIYAH • COMPLETE QURAN PORTAL", heroTitle: "Holy Quran Magazine & Reciters Hub",
+            heroSub: "Peaceful recitations that keep playing seamlessly across all website pages — 29 global reciters with all 114 Surahs (Warsh & Hafs), Uthmani Mushaf with Tafsir, 15 live 24/7 radios, prayer times & Adhkar.",
+            stQaris: "Global Reciters", stSuwar: "Full Surahs + Tafsir", stRadios: "Live 24/7 Radios", stAjr: "🤲 Continuous Playback",
+            jTheater: "📺 Recitation Stage", jReciters: "🎙️ 29 Reciters", jSuwar: "📜 114 Surahs", jMushaf: "📖 Mushaf & Tafsir",
+            jRadios: "📻 24/7 Radios", jPrayer: "🕌 Prayer Times", jAdhkar: "📿 Adhkar & Tasbeeh", jArticles: "📰 Reflections",
+            recTag: "🎙️ 29 WORLD QARIS • WARSH & HAFS", recTitle: "Master Reciters Directory (114 Surahs Each)",
+            recSub: "Pick your favorite reciter (Qari Yassen Algeria, Al-Koshi, Maher Al-Muaiqly, Yasser Al-Dosari, Badr Al-Turki, Alafasy, Minshawi, Abdulbasit & more) and stream cleanly.",
+            scAll: "All (29)", scMaghreb: "🇩🇿🇲🇦 Warsh / Maghreb", scHaramain: "🕋 Haramain Imams", scKhashia: "🕊️ Humble / Calm", scClassics: "📻 Classic Masters",
+            suwarTag: "📜 COMPLETE AUDIO MUSHAF • 114 SURAHS", suwarTitle: "114 Surahs Index (Listen or Read Any Surah)",
+            mushafTag: "📖 UTHMANI MUSHAF & TAFSIR", mushafTitle: "Interactive Digital Mushaf with Tafsir & Translation",
+            mushafListen: "🎧 Listen to This Surah", btnTafsir: "💡 Tafsir Al-Muyassar", btnEnTrans: "🌐 English Saheeh",
+            radTag: "📻 LIVE 24/7 QURAN RADIOS", radTitle: "Live Continuous Quran Radio Channels (24/7)",
+            radSub: "Zero-stop 24/7 radio streams — Humble Recitations, Verses of Peace, Ruqyah, Haramain & Algerian Qaris.",
+            prayTag: "🕌 DAILY PRAYER SCHEDULE & HIJRI", prayTitle: "Accurate Prayer Times for Your City", cityLbl: "📍 Select City:",
+            adhTag: "📿 DAILY FORTRESS & TASBEEH", adhTitle: "Interactive Adhkar Cards & Saved Digital Tasbeeh",
+            tasbTitle: "🧿 Saved Persistent Digital Tasbeeh", tasbSub: "Your total Dhikr counter saves automatically in your browser",
+            artTag: "📰 QURAN MAGAZINE ARTICLES", artTitle: "Short Spiritual Reflections & Everyday Guidance",
+          },
+        }[lang];
+        document.querySelectorAll("[data-qm-i18n]").forEach(el => {
+          const k = el.getAttribute("data-qm-i18n");
+          if (d[k]) el.textContent = d[k];
+        });
+      };
+      let lang = (() => { try { return localStorage.getItem("eclipse_lang") === "en" ? "en" : "ar"; } catch (_) { return "ar"; } })();
+      syncPageLang(lang);
+      langBtn?.addEventListener("click", () => {
+        lang = lang === "ar" ? "en" : "ar";
+        try { localStorage.setItem("eclipse_lang", lang); } catch (_) {}
+        syncPageLang(lang);
+        window.dispatchEvent(new CustomEvent("eclipse:langchange", { detail: lang }));
+      });
+      const backTop = document.getElementById("backTop");
+      const prog = document.getElementById("scrollProgress");
+      window.addEventListener("scroll", () => {
+        const st = window.scrollY;
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        if (prog) prog.style.width = dh > 0 ? `${Math.min(100, (st / dh) * 100)}%` : "0%";
+        backTop?.classList.toggle("visible", st > 320);
+      }, { passive: true });
+      backTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    });
+  </script>
+</body>
+</html>

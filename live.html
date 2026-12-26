@@ -39,6 +39,7 @@
 
       <nav class="nav-links page-tabs" aria-label="التنقل بين الصفحات">
         <a href="index.html" class="page-tab" data-lv-i18n="navHome">🏠 الرئيسية</a>
+        <a href="quran.html" class="page-tab">🕌 القرآن</a>
         <a href="downloads.html" class="page-tab" data-lv-i18n="navDownloads">⬇️ التحميلات</a>
         <a href="media.html" class="page-tab" data-lv-i18n="navMedia">🎬 الميديا</a>
         <a href="setups.html" class="page-tab" data-lv-i18n="navSetups">🖥️ التجميعات</a>
@@ -52,6 +53,9 @@
           <button type="button" class="theme-dot dot-kick" data-theme-btn="kick" title="كيك الأخضر" aria-label="Kick Theme"></button>
           <button type="button" class="theme-dot dot-cyan" data-theme-btn="cyan" title="سيان" aria-label="Cyan Theme"></button>
           <button type="button" class="theme-dot dot-gold" data-theme-btn="gold" title="ذهبي" aria-label="Gold Theme"></button>
+          <button type="button" class="theme-dot dot-crimson" data-theme-btn="crimson" title="قرمزي" aria-label="Crimson Theme"></button>
+          <button type="button" class="theme-dot dot-sakura" data-theme-btn="sakura" title="ساكورا" aria-label="Sakura Theme"></button>
+          <button type="button" class="theme-dot dot-emerald" data-theme-btn="emerald" title="زمردي" aria-label="Emerald Theme"></button>
         </div>
         <div class="nav-social-icons" aria-label="حساباتي الشخصية">
           <a id="topKickIcon" href="https://kick.com/steexff" target="_blank" rel="noopener noreferrer" class="nav-social-btn is-kick" title="Kick • steexff" aria-label="Kick steexff">
@@ -74,6 +78,7 @@
     <!-- Mobile Drawer -->
     <div id="mobileDrawer" class="mobile-drawer" hidden>
       <a href="index.html" data-lv-i18n="navHome">🏠 الرئيسية</a>
+      <a href="quran.html">🕌 مجلة القرآن</a>
       <a href="downloads.html" data-lv-i18n="navDownloads">⬇️ التحميلات</a>
       <a href="media.html" data-lv-i18n="navMedia">🎬 الميديا</a>
       <a href="setups.html" data-lv-i18n="navSetups">🖥️ التجميعات</a>
@@ -266,7 +271,7 @@
             <span class="ps-ico">⬇️</span>
             <div>
               <strong data-lv-i18n="goDlTitle">صفحة تحميل الألعاب</strong>
-              <span data-lv-i18n="goDlSub">روابط رسمية ومباشرة لكل الـ 100 لعبة وأداة ومن وين تحمّلها</span>
+              <span data-lv-i18n="goDlSub">روابط رسمية ومباشرة لكل الـ 174 لعبة وأداة ومن وين تحمّلها</span>
             </div>
           </a>
           <a href="media.html" class="page-switch-card has-art">
@@ -297,8 +302,9 @@
   </footer>
 
   <!-- Mobile Bottom Navigation Dock -->
-  <nav class="mobile-bottom-dock dock-6" aria-label="التنقل السريع">
+  <nav class="mobile-bottom-dock dock-7" aria-label="التنقل السريع">
     <a href="index.html" class="dock-item"><span class="dock-ico">🏠</span><span data-lv-i18n="dockHome">الرئيسية</span></a>
+    <a href="quran.html" class="dock-item"><span class="dock-ico">🕌</span><span>القرآن</span></a>
     <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span data-lv-i18n="dockDl">الألعاب</span></a>
     <a href="media.html" class="dock-item"><span class="dock-ico">🎬</span><span data-lv-i18n="dockMedia">الميديا</span></a>
     <a href="setups.html" class="dock-item"><span class="dock-ico">🖥️</span><span data-lv-i18n="dockSetups">التجميعات</span></a>
@@ -315,6 +321,8 @@
   <script src="pro-features.js" defer></script>
   <script src="pro-community.js" defer></script>
   <script src="pro-toolbox.js" defer></script>
+  <script src="quran-data.js" defer></script>
+  <script src="quran-engine.js" defer></script>
   <script src="i18n-extra.js" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -375,7 +383,7 @@
           srvIg: "إنستغرام السيرفر", srvIgPill: "التصاميم والبطولات",
           srvTt: "تيك توك السيرفر", srvTtPill: "مقاطع ولقطات الأعضاء",
           goHomeTitle: "العودة للرئيسية", goHomeSub: "المميزات، الرتب، الألعاب وأدوات السكواد",
-          goDlTitle: "صفحة تحميل الألعاب", goDlSub: "روابط رسمية ومباشرة لكل الـ 100 لعبة وأداة ومن وين تحمّلها",
+          goDlTitle: "صفحة تحميل الألعاب", goDlSub: "روابط رسمية ومباشرة لكل الـ 174 لعبة وأداة ومن وين تحمّلها",
           dockHome: "الرئيسية", dockDl: "الألعاب", dockSetups: "التجميعات", dockTools: "المواقع", dockLive: "اللايفات"
         },
         en: {
@@ -420,7 +428,7 @@
           srvIg: "Server Instagram", srvIgPill: "Designs & Tournaments",
           srvTt: "Server TikTok", srvTtPill: "Clips & Highlights",
           goHomeTitle: "Back to Home", goHomeSub: "Features, ranks, arenas & squad tools",
-          goDlTitle: "Game Downloads Page", goDlSub: "Official & direct links for all 100 games & tools",
+          goDlTitle: "Game Downloads Page", goDlSub: "Official & direct links for all 174 games & tools",
           dockHome: "Home", dockDl: "Games", dockSetups: "Setups", dockTools: "Websites", dockLive: "Live"
         }
       };

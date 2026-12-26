@@ -104,7 +104,7 @@
       addCustomTitle: "➕ أضف أنمي / مانهوا / فيلم إلى قائمتك الشخصية",
       addBtn: "➕ إضافة",
       goHomeTitle: "العودة للرئيسية", goHomeSub: "خريطة السيرفر، الرتب، وأدوات السكواد",
-      goDlTitle: "صفحة تحميل الألعاب", goDlSub: "روابط رسمية ومباشرة لكل الـ 100 لعبة وأداة",
+      goDlTitle: "صفحة تحميل الألعاب", goDlSub: "روابط رسمية ومباشرة لكل الـ 174 لعبة وأداة",
       goLiveTitle: "صفحة اللايفات", goLiveSub: "مشغّل Kick وحسابات steex.b1",
       navWebTools: "🌐 المواقع",
       dockHome: "الرئيسية", dockDl: "الألعاب", dockMedia: "الميديا", dockSetups: "التجميعات", dockTools: "المواقع", dockLive: "اللايفات",
@@ -157,7 +157,7 @@
       addCustomTitle: "➕ Add Your Own Pick to Personal Watchlist",
       addBtn: "➕ Add",
       goHomeTitle: "Back to Home", goHomeSub: "Server map, ranks & squad tools",
-      goDlTitle: "Game Downloads", goDlSub: "Official & direct links for 100 games & tools",
+      goDlTitle: "Game Downloads", goDlSub: "Official & direct links for 174 games & tools",
       goLiveTitle: "Live & Socials", goLiveSub: "Kick player & steex.b1 links",
       navWebTools: "🌐 Websites",
       dockHome: "Home", dockDl: "Games", dockMedia: "Media", dockSetups: "Setups", dockTools: "Websites", dockLive: "Live",
@@ -313,29 +313,59 @@
     });
   }
 
+  let wpCat = "all";
   const WALLPAPERS = [
-    { src: "assets/hero-bg.webp", titleAr: "خلفية بوابة القمر الخسوفي — الرئيسية", titleEn: "Cosmic Eclipse Moon Gate (PC/Mobile)" },
-    { src: "assets/neon-moon.webp", titleAr: "قمر النيون الأرجواني المتحرك", titleEn: "Neon Purple Moon Portal Loop" },
-    { src: "assets/banner-anime.webp", titleAr: "أوتاكو الليل والمانهوا — بانر الميديا", titleEn: "Otaku Neon Shrine Nightfall" },
-    { src: "assets/banner-setups.webp", titleAr: "غرفة الستريمر والـ PC الإحترافية", titleEn: "Flagship Esports Battlestation" },
-    { src: "assets/banner-tools.webp", titleAr: "ترسانة التقنية الفضائية", titleEn: "Cyber Tech Arsenal Hub" },
-    { src: "assets/banner-live.webp", titleAr: "استوديو البث الفضائي المباشر", titleEn: "Cosmic Kick Broadcast Studio" },
-    { src: "assets/tools/sec-ai.webp", titleAr: "مكتب الذكاء الاصطناعي والسايبر", titleEn: "Neural AI & Cyber Workspace" },
-    { src: "assets/tools/sec-learn.webp", titleAr: "مكتب المبرمج تحت المطر الليلي", titleEn: "Rainy Midnight Dev Sanctuary" },
-    { src: "assets/owner-emblem.webp", titleAr: "شعار الأونر • steex.b1", titleEn: "steex.b1 Cyberpunk Eclipse Emblem" },
-    { src: "assets/eclipse-crest.webp", titleAr: "وسام بطولة ECLIPSE EC الذهبي", titleEn: "ECLIPSE EC Championship Crest" },
+    // ---- 17 REAL-WORLD PHOTOGRAPHS (Wikimedia Commons & NASA Verified Photography) ----
+    { cat: "real", src: "assets/real/porsche_gt3.webp", titleAr: "📸 بورش 911 GT3 RS الحقيقية", titleEn: "📸 Real Porsche 911 GT3 RS" },
+    { cat: "real", src: "assets/real/nissan_gtr.webp", titleAr: "📸 نيسان GT-R R35 السوداء الأسطورية", titleEn: "📸 Real Nissan GT-R R35 Coupe" },
+    { cat: "real", src: "assets/real/bugatti_chiron.webp", titleAr: "📸 بوغاتي شيرون الخارقة الحقيقية", titleEn: "📸 Real Bugatti Chiron Hypercar" },
+    { cat: "real", src: "assets/real/lambo_aventador.webp", titleAr: "📸 لامبورغيني أفينتادور S الحقيقية", titleEn: "📸 Real Lamborghini Aventador S" },
+    { cat: "real", src: "assets/real/ferrari_488.webp", titleAr: "📸 فيراري 488 سبايدر الإيطالية", titleEn: "📸 Real Ferrari 488 Supercar" },
+    { cat: "real", src: "assets/real/mclaren_720s.webp", titleAr: "📸 ماكلارين 720S البرتقالية", titleEn: "📸 Real McLaren 720S Track" },
+    { cat: "real", src: "assets/real/bmw_m4.webp", titleAr: "📸 بي إم دبليو M4 Competition", titleEn: "📸 Real BMW M4 Competition" },
+    { cat: "real", src: "assets/real/audi_r8.webp", titleAr: "📸 أودي R8 V10 الزرقاء", titleEn: "📸 Real Audi R8 V10 Coupe" },
+    { cat: "real", src: "assets/real/f1_track.webp", titleAr: "📸 انطلاقة سباق فورمولا 1 حقيقي", titleEn: "📸 Real Formula 1 Grand Prix Start" },
+    { cat: "real", src: "assets/real/shibuya_night.webp", titleAr: "📸 أضواء طوكيو شيبويا ليلاً (حقيقي)", titleEn: "📸 Real Tokyo Shibuya Night Neon" },
+    { cat: "real", src: "assets/real/esports_arena.webp", titleAr: "📸 مسرح بطولة الإيسبورتس المباشر", titleEn: "📸 Real Pro Esports Arena Stage" },
+    { cat: "real", src: "assets/real/aurora_alaska.webp", titleAr: "📸 الشفق القطبي الحقيقي في ألاسكا", titleEn: "📸 Real Aurora Borealis Over Alaska" },
+    { cat: "real", src: "assets/real/eso_milkyway.webp", titleAr: "📸 مجرة درب التبانة من مرصد ESO", titleEn: "📸 Real Milky Way ESO Observatory" },
+    { cat: "real", src: "assets/real/nasa_earth_night.webp", titleAr: "📸 الأرض ليلاً من محطة الفضاء ISS", titleEn: "📸 Real Earth Night Lights (NASA ISS)" },
+    { cat: "real", src: "assets/real/jwst_carina.webp", titleAr: "📸 سديم كارينا من تلسكوب جيمس ويب", titleEn: "📸 Real JWST Carina Nebula (NASA)" },
+    { cat: "real", src: "assets/real/matterhorn.webp", titleAr: "📸 قمة ماترهورن الجبلية في سويسرا", titleEn: "📸 Real Matterhorn Alpine Summit" },
+    { cat: "real", src: "assets/real/mount_fuji.webp", titleAr: "📸 جبل فوجي الياباني الحقيقي", titleEn: "📸 Real Mount Fuji Skyline" },
+
+    // ---- 17 GAMING, ECLIPSE COSMOS & ARTWORKS ----
+    { cat: "art", src: "assets/hero-bg.webp", titleAr: "خسوف الفضاء ومجرة درب التبانة — الخلفية الرسمية", titleEn: "Cosmic Total Eclipse & Milky Way Ridge (HD)" },
+    { cat: "art", src: "assets/gallery/wp_nasa_eclipse.webp", titleAr: "الكسوف الشمسي البنفسجي الحقيقي (NASA)", titleEn: "Violet Solar Eclipse Corona (NASA HD)" },
+    { cat: "art", src: "assets/gallery/wp_supercar_nfs.webp", titleAr: "بي إم دبليو الأسطورية تحت المطر الليلي (NFS)", titleEn: "Midnight Rain BMW M3 GTR Supercar" },
+    { cat: "art", src: "assets/gallery/wp_carx_drift.webp", titleAr: "ثنائي الدرفت والتفحيط الاحترافي (CarX)", titleEn: "Twin Tandem Pro Drifting Showcase" },
+    { cat: "art", src: "assets/gallery/wp_crew_motor.webp", titleAr: "مرسيدس AMG السريعة في طرقات الصحراء والشاطئ", titleEn: "Mercedes-AMG ONE Horizon Expedition" },
+    { cat: "art", src: "assets/gallery/wp_forza_track.webp", titleAr: "سيارة السباق الليلية تحت الأمطار (Forza Motorsport)", titleEn: "Wet Night Track Prototype Endurance" },
+    { cat: "art", src: "assets/gallery/wp_chained_co.webp", titleAr: "ملحمة السلسلة والتعاون (Chained Together)", titleEn: "Chained Together — Hellish Climb" },
+    { cat: "art", src: "assets/gallery/wp_peak_climb.webp", titleAr: "تسلق القمم الضبابية الجماعي (PEAK)", titleEn: "PEAK — Twilight Mountain Citadel" },
+    { cat: "art", src: "assets/gallery/wp_elden_moon.webp", titleAr: "شجرة إردتري الذهبية وإطلالة الفارس (Elden Ring)", titleEn: "Elden Ring — Glowing Erdtree Vista" },
+    { cat: "art", src: "assets/gallery/wp_cyberpunk_sky.webp", titleAr: "جولة نايت سيتي الليلية (Cyberpunk)", titleEn: "Cyberpunk Midnight Cruise" },
+    { cat: "art", src: "assets/gallery/wp_wukong_art.webp", titleAr: "الأسطورة الصينية بلاك ميث ووكونغ (Wukong)", titleEn: "Black Myth: Wukong Key Artwork" },
+    { cat: "art", src: "assets/gallery/wp_expedition_art.webp", titleAr: "رحلة البعثة الأسطورية (Expedition 33)", titleEn: "Expedition 33 Surreal Vista" },
+    { cat: "art", src: "assets/gallery/wp_star_wars_nebula.webp", titleAr: "معركة الفضاء والنجوم المضيئة (Sci-Fi)", titleEn: "Cosmic Vanguard Sci-Fi Vista" },
+    { cat: "art", src: "assets/banner-anime.webp", titleAr: "معبد الأنمي تحت قمر الساكورا الليلي", titleEn: "Sakura Moonlight Torii Shrine" },
+    { cat: "art", src: "assets/banner-setups.webp", titleAr: "غرفة الستريمر والـ PC الإحترافية", titleEn: "Flagship Esports Battlestation" },
+    { cat: "art", src: "assets/owner-emblem.webp", titleAr: "شعار الأونر • steex.b1", titleEn: "steex.b1 Cyberpunk Eclipse Emblem" },
+    { cat: "art", src: "assets/eclipse-crest.webp", titleAr: "وسام بطولة ECLIPSE EC الذهبي", titleEn: "ECLIPSE EC Championship Crest" },
   ];
 
   function renderWallpapers() {
     const grid = document.getElementById("wallpapersGrid");
     if (!grid) return;
-    grid.innerHTML = WALLPAPERS.map(w => {
+    const list = WALLPAPERS.filter(w => wpCat === "all" || w.cat === wpCat);
+    grid.innerHTML = list.map(w => {
       const title = lang === "ar" ? w.titleAr : w.titleEn;
       const fname = w.src.split("/").pop() || "eclipse.webp";
-      return `<article class="wp-card">
+      const badge = w.cat === "real" ? (lang === "ar" ? "📸 واقع" : "📸 Real") : "🎮 HD";
+      return `<article class="wp-card${w.cat === "real" ? " is-real-photo" : ""}">
         <div class="wp-img-wrap" data-lightbox-src="${w.src}" data-lightbox-title="${title}" data-lightbox-group="eclipse-wallpapers">
           <img src="${w.src}" alt="${title}" loading="lazy" decoding="async" />
-          <span class="wp-zoom-pill">🔍 ${lang === "ar" ? "تكبير" : "Zoom"}</span>
+          <span class="wp-zoom-pill">${badge} • 🔍</span>
         </div>
         <div class="wp-meta">
           <strong>${title}</strong>
@@ -380,6 +410,15 @@
         btn.classList.add("active");
         curCat = btn.getAttribute("data-md-cat");
         render();
+      });
+    });
+
+    document.querySelectorAll("[data-wp-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-wp-cat]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        wpCat = btn.getAttribute("data-wp-cat") || "all";
+        renderWallpapers();
       });
     });
 

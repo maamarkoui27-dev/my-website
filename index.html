@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ECLIPSE EC 🌑 — مجتمع الألعاب والسهرات</title>
-  <meta name="description" content="الموقع الرسمي لمجتمع ECLIPSE EC — ديسكورد، 28 ساحة لعب و 100 لعبة وأداة في مركز التحميل، رتب تفاعل مجانية، سجل Steam، بطولات، ورادار فويس لحظي." />
+  <meta name="description" content="الموقع الرسمي لمجتمع ECLIPSE EC — ديسكورد، 174 لعبة في مركز التحميل و 1075 برنامجاً وموقعاً احترافياً، صور من الواقع، قيفواي، لفلات Lurkr، وحماية فولاذية." />
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="canonical" href="https://eclipse-ec.netlify.app/" />
   <link rel="manifest" href="manifest.json" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eclipse-ec.netlify.app/" />
   <meta property="og:title" content="ECLIPSE EC 🌑 — مجتمع الألعاب والسهرات" />
-  <meta property="og:description" content="الموقع الرسمي لمجتمع ECLIPSE EC — لايفات Kick و TikTok (steex.b1)، 100 لعبة وأداة، رتب تفاعل مجانية، سجل اللاعبين وتلاوات قرآنية هادئة." />
+  <meta property="og:description" content="الموقع الرسمي لمجتمع ECLIPSE EC — لايفات Kick و TikTok (steex.b1)، 174 لعبة وأداة و 1075 موقعاً وبرنامجاً احترافياً للكمبيوتر، رتب Lurkr، قيفاوايات، وصور واقعية." />
   <meta property="og:image" content="https://eclipse-ec.netlify.app/assets/hero-poster.jpg" />
-  <link rel="preload" as="image" href="assets/hero-bg.webp" />
   <link rel="preload" as="image" href="assets/neon-moon.webp" />
+  <link rel="preload" as="image" href="assets/hero-bg.webp" />
   <link rel="preconnect" href="https://cdn.discordapp.com" crossorigin />
   <link rel="dns-prefetch" href="https://kick.com" />
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
@@ -40,6 +40,76 @@
   <div id="scrollProgress" aria-hidden="true"></div>
   <canvas id="starsCanvas" aria-hidden="true"></canvas>
 
+  <!-- Dramatic Cosmic Entry Gateway Overlay (Press to Enter ECLIPSE EC) -->
+  <div id="eclipseEntryGate" class="entry-gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="egTitle">
+    <div class="entry-gate-portal" aria-hidden="true"></div>
+    <div class="entry-gate-card">
+      <div class="eg-top-bar">
+        <div class="eg-live-pill">
+          <span class="pulse-dot"></span>
+          <span id="egLiveStats">🟢 373+ عضو • 🎧 فويس مباشر 24/7 • LV.3</span>
+        </div>
+        <div class="eg-top-ctrls">
+          <div class="theme-switcher eg-themes" aria-label="اختر لون الواجهة">
+            <button type="button" class="theme-dot dot-purple" data-theme-btn="purple" title="إكليبس البنفسجي" aria-label="Purple Theme"></button>
+            <button type="button" class="theme-dot dot-kick" data-theme-btn="kick" title="كيك الأخضر" aria-label="Kick Theme"></button>
+            <button type="button" class="theme-dot dot-cyan" data-theme-btn="cyan" title="سيان" aria-label="Cyan Theme"></button>
+            <button type="button" class="theme-dot dot-gold" data-theme-btn="gold" title="ذهبي" aria-label="Gold Theme"></button>
+            <button type="button" class="theme-dot dot-crimson" data-theme-btn="crimson" title="قرمزي" aria-label="Crimson Theme"></button>
+            <button type="button" class="theme-dot dot-sakura" data-theme-btn="sakura" title="ساكورا" aria-label="Sakura Theme"></button>
+            <button type="button" class="theme-dot dot-emerald" data-theme-btn="emerald" title="زمردي" aria-label="Emerald Theme"></button>
+          </div>
+          <button id="egLangBtn" type="button" class="btn-lang eg-lang-btn">EN</button>
+        </div>
+      </div>
+
+      <div class="eg-emblem-stage">
+        <span class="eg-ring ring-1" aria-hidden="true"></span>
+        <span class="eg-ring ring-2" aria-hidden="true"></span>
+        <img src="assets/neon-moon.webp" alt="Neon Purple Moon Energy Loop" class="eg-moon-img" width="144" height="125" fetchpriority="high" decoding="async" />
+      </div>
+
+      <span class="eg-kicker" id="egKicker">🌑 بوابة مجتمع الألعاب والسهرات رقم #1</span>
+      <h2 class="eg-title" id="egTitle"><span class="glow-text">ECLIPSE EC</span></h2>
+      <p class="eg-desc" id="egDesc">
+        عالمك الليلي المتكامل: <strong>174 لعبة بروابط رسمية ومباشرة</strong>، <strong>1075 برنامجاً وموقعاً احترافياً للـ PC</strong>، <strong>صور من الواقع وتجميعات احترافية</strong>، <strong>قيفاوايات وجوائز مستمرة</strong>، نظام لفلات <strong>Lurkr</strong>، لايفات <strong>steex.b1</strong> اليومية، ومنظومة حماية <strong>Anti-Nuke</strong> فولاذية 24/7!
+      </p>
+
+      <div class="eg-badges" id="egBadges">
+        <span class="eg-badge">🕌 7 تلاوات قرآنية خاشعة</span>
+        <span class="eg-badge">📸 صور من الواقع</span>
+        <span class="eg-badge">🎁 قيفاوايات وجوائز</span>
+        <span class="eg-badge">🛡️ حماية شاملة للإدارة</span>
+        <span class="eg-badge">🏆 لفلات Lurkr</span>
+      </div>
+
+      <!-- Entry Gate Instant Quran Bar (Earn Ajr from the very first moment!) -->
+      <div class="eg-quran-dock" id="egQuranDock" role="region" aria-label="القرآن الكريم">
+        <div class="eg-q-top">
+          <img id="egQThumb" src="assets/audio/thumb_makkah.webp" alt="القرآن الكريم" class="eg-q-thumb" width="76" height="44" />
+          <div class="eg-q-info">
+            <span class="eg-q-badge" id="egQBadge">🕌 القرآن الكريم • صدقة جارية (+2.5 ساعة)</span>
+            <strong class="eg-q-title" id="egQTitle">﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى﴾ — تلاوة خاشعة</strong>
+          </div>
+          <div class="eg-q-btns">
+            <button type="button" id="egQuranPlayBtn" class="eg-q-play" aria-label="تشغيل القرآن">▶</button>
+            <button type="button" id="egQuranNextBtn" class="eg-q-next" title="القارئ التالي" aria-label="التالي">⏭</button>
+          </div>
+        </div>
+        <div class="eg-q-chips" id="egQuranChips"></div>
+        <button type="button" id="egQuranOpenTheater" class="eg-q-theater-link">
+          <span id="egQTheaterLbl">📺 افتح مسرح القرآن (بحال يوتيوب • 7 قراء وتلاوات كاملة) ←</span>
+        </button>
+      </div>
+
+      <button id="eclipseEnterBtn" type="button" class="eg-enter-btn">
+        <span class="eg-enter-shine" aria-hidden="true"></span>
+        <span id="egEnterLabel">🚀 اضغط للدخول إلى ECLIPSE EC</span>
+      </button>
+      <div class="eg-hint" id="egHint">اضغط Enter أو الزر للدخول فوراً • جميع الصفحات مفتوحة وسريعة ⚡</div>
+    </div>
+  </div>
+
   <!-- Floating Glass Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -53,6 +123,7 @@
 
       <nav class="nav-links page-tabs" id="mainNav" aria-label="التنقل بين الصفحات">
         <a href="index.html" class="page-tab active-link" aria-current="page" data-i18n="navHomeTab">🏠 الرئيسية</a>
+        <a href="quran.html" class="page-tab" data-i18n="navQuranTab">🕌 القرآن</a>
         <a href="downloads.html" class="page-tab" data-i18n="navDownloadsTab">⬇️ التحميلات</a>
         <a href="media.html" class="page-tab" data-i18n="navMediaTab">🎬 الميديا</a>
         <a href="setups.html" class="page-tab" data-i18n="navSetupsTab">🖥️ التجميعات</a>
@@ -66,6 +137,9 @@
           <button type="button" class="theme-dot dot-kick" data-theme-btn="kick" title="كيك الأخضر" aria-label="Kick Theme"></button>
           <button type="button" class="theme-dot dot-cyan" data-theme-btn="cyan" title="سيان" aria-label="Cyan Theme"></button>
           <button type="button" class="theme-dot dot-gold" data-theme-btn="gold" title="ذهبي" aria-label="Gold Theme"></button>
+          <button type="button" class="theme-dot dot-crimson" data-theme-btn="crimson" title="قرمزي" aria-label="Crimson Theme"></button>
+          <button type="button" class="theme-dot dot-sakura" data-theme-btn="sakura" title="ساكورا" aria-label="Sakura Theme"></button>
+          <button type="button" class="theme-dot dot-emerald" data-theme-btn="emerald" title="زمردي" aria-label="Emerald Theme"></button>
         </div>
         <!-- Personal Owner Social Icons (Top Bar) -->
         <div class="nav-social-icons" aria-label="حساباتي الشخصية">
@@ -103,6 +177,7 @@
     <!-- Mobile / Tablet Responsive Drawer -->
     <div id="mobileDrawer" class="mobile-drawer" hidden>
       <a href="index.html" data-i18n="navHomeTab">🏠 الرئيسية</a>
+      <a href="quran.html" data-i18n="navQuranTab">🕌 مجلة القرآن</a>
       <a href="downloads.html" data-i18n="navDownloadsTab">⬇️ التحميلات</a>
       <a href="media.html" data-i18n="navMediaTab">🎬 الميديا</a>
       <a href="setups.html" data-i18n="navSetupsTab">🖥️ التجميعات</a>
@@ -170,6 +245,15 @@
               </svg>
               <span data-i18n="ctaCopy">نسخ رابط الدعوة</span>
             </button>
+
+            <a href="#giveaways" class="btn-hero-secondary btn-hero-gw">
+              <span>🎁</span>
+              <span data-i18n="ctaGiveaways">القيفواي والسحوبات</span>
+            </a>
+            <button id="replayEntryGateBtn" type="button" class="btn-hero-secondary btn-hero-intro" title="إعادة عرض واجهة الدخول">
+              <span>✨</span>
+              <span data-i18n="ctaIntro">بوابة الدخول</span>
+            </button>
           </div>
 
           <div class="hero-stream-bar" aria-label="حسابات البث المباشر">
@@ -187,7 +271,7 @@
 
           <div class="hero-quick-stats">
             <div class="qstat">
-              <strong id="statGamesTotalVal">100</strong>
+              <strong id="statGamesTotalVal">174</strong>
               <span data-i18n="statGames">لعبة في التحميلات</span>
             </div>
             <div class="qstat">
@@ -204,29 +288,23 @@
             </div>
           </div>
 
-          <!-- Two-Reciter Quran Audio Player -->
+          <!-- Multi-Reciter Hero Quran Audio Card -->
           <div class="quran-player-card" id="quranCard" role="region" aria-label="مشغل التلاوات القرآنية">
             <div class="quran-head">
               <div class="quran-title-wrap">
-                <span class="quran-badge-icon" aria-hidden="true">📖</span>
+                <span class="quran-badge-icon" aria-hidden="true">🕌</span>
                 <div>
-                  <strong class="quran-heading" data-i18n="quranTitle">تلاوات قرآنية هادئة</strong>
-                  <span id="quranNowPlaying" class="quran-sub">الشيخ بندر بليلة — التائبون العابدون الحامدون</span>
+                  <strong class="quran-heading" data-i18n="quranTitle">تلاوات قرآنية خاشعة • صدقة جارية</strong>
+                  <span id="quranNowPlaying" class="quran-sub">﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى﴾ — تلاوة خاشعة مطوّلة</span>
                 </div>
               </div>
-              <span id="quranStatusPill" class="quran-status-pill" data-i18n="quranReady">اضغط للاستماع</span>
+              <div class="quran-head-actions">
+                <a href="#quran-studio" class="quran-theater-chip" data-i18n="quranJumpTheater">📺 وضع يوتيوب</a>
+                <span id="quranStatusPill" class="quran-status-pill" data-i18n="quranReady">اضغط للاستماع</span>
+              </div>
             </div>
 
-            <div class="quran-reciters">
-              <button type="button" class="quran-reciter-pill active" data-track="0">
-                <span class="reciter-num">1</span>
-                <span class="reciter-label" data-i18n="reciter1">الشيخ بندر بليلة • التائبون العابدون</span>
-              </button>
-              <button type="button" class="quran-reciter-pill" data-track="1">
-                <span class="reciter-num">2</span>
-                <span class="reciter-label" data-i18n="reciter2">الشيخ ناصر القطامي • تلاوة خاشعة</span>
-              </button>
-            </div>
+            <div class="quran-reciters" id="heroQuranReciters"></div>
 
             <div class="quran-controls" dir="ltr">
               <button id="quranPlayBtn" type="button" class="quran-play-btn" aria-label="تشغيل أو إيقاف">▶</button>
@@ -237,7 +315,7 @@
               <input id="quranVol" class="quran-vol" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="مستوى الصوت" />
             </div>
 
-            <audio id="quranAudio" preload="none"></audio>
+            <audio id="quranAudio" preload="metadata"></audio>
           </div>
         </div>
 
@@ -269,7 +347,7 @@
         <span>👥 <strong data-live-members>356 Members</strong></span>
         <span>🟢 <strong>Kick Live • steexff</strong></span>
         <span>🔴 <strong>TikTok Live • @steexb1</strong></span>
-        <span>🎮 <strong>100 Official &amp; Direct Games</strong></span>
+        <span>🎮 <strong>174 Official &amp; Direct Games</strong></span>
         <span>🎬 <strong>Anime &amp; Manhwa Hub</strong></span>
         <span>🍿 <strong>Watch Party 96kbps</strong></span>
         <span>🏆 <strong>Tournaments &amp; Brackets</strong></span>
@@ -279,7 +357,7 @@
         <span>👥 <strong data-live-members>356 Members</strong></span>
         <span>🟢 <strong>Kick Live • steexff</strong></span>
         <span>🔴 <strong>TikTok Live • @steexb1</strong></span>
-        <span>🎮 <strong>100 Official &amp; Direct Games</strong></span>
+        <span>🎮 <strong>174 Official &amp; Direct Games</strong></span>
         <span>🎬 <strong>Anime &amp; Manhwa Hub</strong></span>
         <span>🍿 <strong>Watch Party 96kbps</strong></span>
         <span>🏆 <strong>Tournaments &amp; Brackets</strong></span>
@@ -290,8 +368,12 @@
     <!-- Quick Navigation Bar for Effortless Flow -->
     <div id="quickJumpBar" class="quick-jump-bar" aria-label="اختصار الأقسام">
       <div class="container qjb-inner">
+        <a href="#quran-studio" class="qjb-pill qjb-quran">🕌 القرآن الكريم</a>
         <a href="#live-discord" class="qjb-pill">🔴 رادار الفويس</a>
-        <a href="#hall-of-fame" class="qjb-pill">🏆 لفلات الأعضاء</a>
+        <a href="#giveaways" class="qjb-pill">🎁 القيفواي</a>
+        <a href="#real-photos" class="qjb-pill">📸 صور من الواقع</a>
+        <a href="#hall-of-fame" class="qjb-pill">🏆 لفلات Lurkr</a>
+        <a href="#security-shield" class="qjb-pill">🛡️ الحماية</a>
         <a href="#socials" class="qjb-pill">📡 لايفات الأونر</a>
         <a href="#server-map" class="qjb-pill">🗺️ خريطة السيرفر</a>
         <a href="#games" class="qjb-pill">🎮 الألعاب</a>
@@ -299,6 +381,125 @@
         <a href="#staff-team" class="qjb-pill">👑 الإدارة</a>
       </div>
     </div>
+
+    <!-- Dedicated YouTube-Style Quran Recitations Theater (#1 Featured Section right from the start!) -->
+    <section id="quran-studio" class="section quran-studio-section">
+      <div class="container">
+        <div class="section-head qt-section-head">
+          <span class="section-tag" data-i18n="qtSectionTag">🕌 QURAN KARIM • صدقة جارية • بحال يوتيوب</span>
+          <h2 data-i18n="qtSectionTitle">القرآن الكريم — مسرح التلاوات الخاشعة</h2>
+          <p data-i18n="qtSectionSub">استمع لتلاوات هادئة ومطوّلة (بدون صدى ومؤثرات) لأبرز القراء بأسلوب يوتيوب الحديث — استمع وشارك الرابط لتنال الأجر 🤍</p>
+        </div>
+
+        <div class="qt-watch-layout">
+          <!-- Main Video-Style Stage & Watch Info -->
+          <div class="qt-primary">
+            <div class="qt-player-stage" id="qtStageBox">
+              <img id="qtStageImg" src="assets/audio/thumb_makkah.webp" alt="Quran Recitation Backdrop" class="qt-stage-bg" decoding="async" />
+              <div class="qt-stage-scrim"></div>
+
+              <div class="qt-stage-top">
+                <span id="qtStageLivePill" class="qt-stage-live">📖 جاهز للاستماع</span>
+                <span id="qtStageBadge" class="qt-stage-spec">ساعة+ • تلاوة خاشعة</span>
+              </div>
+
+              <div class="qt-stage-center" id="qtStageCenterClick">
+                <div class="qt-verse-banner" id="qtVerseBanner">﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى﴾</div>
+                <button type="button" id="qtBigPlayBtn" class="qt-big-play" aria-label="تشغيل التلاوة">▶</button>
+                <div class="qt-wave-bars" id="qtWaveBars" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+
+              <div class="qt-ctrl-bar" dir="ltr">
+                <input id="qtSeek" class="qt-seek-slider" type="range" min="0" max="100" value="0" step="0.05" aria-label="شريط التقدم" />
+                <div class="qt-ctrl-row">
+                  <div class="qt-ctrl-left">
+                    <button type="button" id="qtPrevBtn" class="qt-icon-btn" title="السابق" aria-label="Previous Recitation">⏮</button>
+                    <button type="button" id="qtPlayBtn" class="qt-main-play" title="تشغيل / إيقاف" aria-label="Play or Pause">▶</button>
+                    <button type="button" id="qtNextBtn" class="qt-icon-btn" title="التالي" aria-label="Next Recitation">⏭</button>
+                    <button type="button" id="qtRewBtn" class="qt-skip-btn" title="-10s">-10s</button>
+                    <button type="button" id="qtFwdBtn" class="qt-skip-btn" title="+10s">+10s</button>
+                    <button type="button" id="qtMuteBtn" class="qt-icon-btn" title="كتم الصوت" aria-label="Mute">🔊</button>
+                    <input id="qtVol" class="qt-vol-slider" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="مستوى الصوت" />
+                    <span class="qt-time-lbl"><span id="qtTimeCur">0:00</span> / <span id="qtTimeDur">1:04:09</span></span>
+                  </div>
+                  <div class="qt-ctrl-right">
+                    <button type="button" id="qtLoopBtn" class="qt-pill-ctrl" title="تكرار السورة الحالية">🔁 <span id="qtLoopTxt">عادي</span></button>
+                    <button type="button" id="qtSpeedBtn" class="qt-pill-ctrl" title="سرعة التلاوة">1× Speed</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- YouTube-Style Title, Reciter Channel Row & Action Pills -->
+            <div class="qt-watch-meta">
+              <h3 id="qtTitle" class="qt-watch-title">﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى﴾ — تلاوة خاشعة مطوّلة</h3>
+
+              <div class="qt-channel-bar">
+                <div class="qt-channel-info">
+                  <div class="qt-channel-avatar" aria-hidden="true">🕌</div>
+                  <div>
+                    <strong id="qtReciterName" class="qt-channel-name">تلاوات مختارة خاشعة</strong>
+                    <span id="qtReciterSub" class="qt-channel-sub">تلاوة صافية ومؤثرة لسور إبراهيم والنجم • صدقة جارية</span>
+                  </div>
+                </div>
+
+                <div class="qt-action-pills">
+                  <button type="button" id="qtFavBtn" class="qt-act-btn">🤍 <span data-i18n="qtFavLbl">تفضيل</span></button>
+                  <button type="button" id="qtShareBtn" class="qt-act-btn is-ajr">📋 <span data-i18n="qtShareLbl">نسخ رابط الأجر</span></button>
+                  <a id="qtDownloadLink" href="assets/audio/wa-an-laysa-lil-insan.mp3" download class="qt-act-btn">⬇️ <span data-i18n="qtDlLbl">تحميل MP3</span></a>
+                  <button type="button" id="qtAutoBtn" class="qt-act-btn is-on" aria-pressed="true">♾️ <span data-i18n="qtAutoLbl">تلقائي: مفعّل</span></button>
+                </div>
+              </div>
+
+              <div class="qt-desc-card">
+                <div class="qt-desc-meta-line">
+                  <span id="qtDurationTag">⏱️ المدة: 01:04:09</span>
+                  <span>•</span>
+                  <span data-i18n="qtAjrNote">🤲 الدال على الخير كفاعله — شاركها بنية الأجر</span>
+                </div>
+                <p id="qtDescText">تلاوة مطوّلة تبعث الطمأنينة في القلب وتبدأ بآيات التوكل والصبر من سورة إبراهيم وسورة النجم. استمع أثناء التصفح أو المذاكرة وشاركها لتنال الأجر.</p>
+                <div class="qt-zikr-inline">
+                  <span id="qtZikrInlineText">سبحان الله وبحمده، سبحان الله العظيم 🤍</span>
+                  <button type="button" id="qtZikrNextBtn" title="ذكر آخر" aria-label="ذكر آخر">↻ ذكر آخر</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- YouTube-Style Playlist / Up Next Reciters Sidebar -->
+          <aside class="qt-playlist-panel" aria-label="قائمة التلاوات والقراء">
+            <div class="qt-pl-head">
+              <div>
+                <h3 data-i18n="qtPlTitle">📚 قائمة القراء والتلاوات</h3>
+                <span id="qtPlStats" class="qt-pl-stats">7 تلاوات • قرابة 7 ساعات متواصلة</span>
+              </div>
+            </div>
+            <div class="qt-pl-filters" id="qtPlFilters">
+              <button type="button" class="qt-pl-tab active" data-qcat="all">الكل (7)</button>
+              <button type="button" class="qt-pl-tab" data-qcat="long">طويلة (+30د)</button>
+              <button type="button" class="qt-pl-tab" data-qcat="pure">بدون صدى/مؤثرات</button>
+              <button type="button" class="qt-pl-tab" data-qcat="short">مختصرة</button>
+            </div>
+            <div id="qtPlaylistHost" class="qt-pl-list"></div>
+          </aside>
+        </div>
+
+        <!-- Quick World Qaris & Complete Magazine Access Bar -->
+        <div class="home-qaris-mag-bar">
+          <div class="hqm-top">
+            <div>
+              <strong>🎙️ أشهر القراء العالميين — اضغط لتشغيل سورة الكهف مباشرة (أو افتح أي سورة من الـ 114 في المجلة):</strong>
+              <span>القارئ ياسين الجزائري (ورش)، ماهر المعيقلي، ياسر الدوسري، بدر التركي، العفاسي، المنشاوي، عبد الباسط وغيرهم</span>
+            </div>
+            <a href="quran.html" class="btn-kick-primary">📚 فتح مجلة القرآن الكاملة (29 قارئاً • المصحف • الإذاعات) ←</a>
+          </div>
+          <div id="homeWorldRecitersStrip" class="home-qaris-strip"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- Live Discord Server Radar: Voice Channels & Online Activity -->
         <section id="live-discord" class="section live-radar-section">
@@ -333,6 +534,18 @@
       </div>
     </section>
 
+    <!-- Live Giveaways & Rewards Hub (Synced from Discord #giveaways!) -->
+    <section id="giveaways" class="section giveaways-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">🎁 GIVEAWAYS HUB • ECLIPSE DROPS</span>
+          <h2 id="gwSectionTitle">ركن القيفواي والسحوبات المباشرة</h2>
+          <p id="gwSectionDesc">سحوبات مستمرة على Nitro، رتب VIP، وهدايا ألعاب — اشترك بضغطة زر داخل غرفة القيفواي في ديسكورد وتابع العد التنازلي هنا لحظة بلحظة!</p>
+        </div>
+        <div id="giveawaysGrid" class="giveaways-grid"></div>
+      </div>
+    </section>
+
     <section id="hall-of-fame" class="section section-alt">
       <div class="container">
         <div class="section-head hof-crest-head">
@@ -347,6 +560,7 @@
           <div class="hof-sort-tabs" role="tablist">
             <button type="button" id="hofSortLevel" class="pill-btn active" data-hof-sort="level">🏆 حسب اللفل</button>
             <button type="button" id="hofSortVoice" class="pill-btn" data-hof-sort="voice">⏳ حسب ساعات الفويس</button>
+            <a href="#interactive" class="pill-btn hof-calc-jump">🧮 حاسبة لفل Lurkr</a>
           </div>
           <input id="hofSearch" type="search" class="form-control hof-search" placeholder="ابحث عن اسم عضو أو رتبة..." />
         </div>
@@ -562,7 +776,7 @@
           </article>
 
           <article class="feature-card has-art">
-            <div class="feat-art-wrap"><img src="assets/hero-poster.jpg" alt="Security & Tickets" loading="lazy" width="640" height="360" /><div class="feat-icon">🛡️</div></div>
+            <div class="feat-art-wrap"><img src="assets/tools/sec-security.webp" alt="Security & Tickets" loading="lazy" width="640" height="360" /><div class="feat-icon">🛡️</div></div>
             <h3 data-i18n="f5Title">أمان متواصل ونظام تذاكر منظم</h3>
             <p data-i18n="f5Desc">حماية قوية على مدار الساعة ونظام تذاكر خاص وسريع للرد على الاستفسارات والبلاغات وطلبات الشراكة.</p>
           </article>
@@ -1024,6 +1238,32 @@
       </div>
     </section>
 
+    <section id="security-shield" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">🛡️ ZERO-BYPASS SECURITY • ANTI-NUKE &amp; ANTI-DDOS</span>
+          <h2 id="secSectionTitle">منظومة الحماية القصوى للسيرفر والبوت</h2>
+          <p id="secSectionDesc">حدود رقمية صارمة على جميع الرتب تحت البوت، حظر تلقائي لإدخال البوتات وروابط السيرفرات الخارجية، ومقاومة السبام وهجمات الـ DDoS على مدار الساعة.</p>
+        </div>
+        <div id="securityShieldGrid" class="sec-shield-grid"></div>
+      </div>
+    </section>
+
+    <!-- Real-World Photography Gallery Preview Strip -->
+    <section id="real-photos" class="section real-photos-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">📸 REAL WORLD PHOTOGRAPHY • HD GALLERY</span>
+          <h2 id="realPhotosTitle">فوطوات حقيقية من الواقع (سيارات، فضاء وبطولات)</h2>
+          <p id="realPhotosSub">مختارات حقيقية بالكاميرا عالية الدقة — اضغط على أي صورة للتكبير في المعرض أو تصفّح الـ 34 صورة كاملة!</p>
+        </div>
+        <div id="homeRealPhotosGrid" class="real-photo-grid"></div>
+        <div style="text-align:center;margin-top:20px;">
+          <a href="media.html#wallpapersShowcase" class="btn-kick-primary" id="viewAllRealPhotosBtn">📸 استعراض كل الـ 34 صورة والخلفية HD ↗</a>
+        </div>
+      </div>
+    </section>
+
     <section id="staff-team" class="section">
       <div class="container">
         <div class="section-head">
@@ -1071,7 +1311,7 @@
             <span class="ps-ico">⬇️</span>
             <div>
               <strong data-i18n="switchDlTitle">صفحة تحميل الألعاب</strong>
-              <span data-i18n="switchDlSub">روابط رسمية ومباشرة لكل الـ 100 لعبة وأداة ومن وين تحمّلها</span>
+              <span data-i18n="switchDlSub">روابط رسمية ومباشرة لكل الـ 174 لعبة وسيارات وسلاسل</span>
             </div>
           </a>
           <a href="media.html" class="page-switch-card has-art">
@@ -1094,8 +1334,8 @@
             <img src="assets/banner-tools.webp" alt="" class="ps-art-bg" loading="lazy" decoding="async" />
             <span class="ps-ico">🌐</span>
             <div>
-              <strong data-i18n="switchToolsTitle">مكتبة المواقع والأدوات (15)</strong>
-              <span data-i18n="switchToolsSub">5 أقسام: أمان Sandbox، بورتات، AI، بثوث وإضافات كروم</span>
+              <strong data-i18n="switchToolsTitle">مكتبة المواقع والأدوات (36)</strong>
+              <span data-i18n="switchToolsSub">6 أقسام: أمان، AI، برمجة، تصميم، أدوات لاعبين وبثوث</span>
             </div>
           </a>
           <a href="live.html" class="page-switch-card has-art">
@@ -1132,14 +1372,28 @@
   </footer>
 
   <!-- Mobile Bottom Navigation Dock -->
-  <nav class="mobile-bottom-dock dock-6" aria-label="التنقل السريع">
+  <nav class="mobile-bottom-dock dock-7" aria-label="التنقل السريع">
     <a href="index.html" class="dock-item active"><span class="dock-ico">🏠</span><span data-i18n="dockHome">الرئيسية</span></a>
+    <a href="quran.html" class="dock-item"><span class="dock-ico">🕌</span><span data-i18n="dockQuran">القرآن</span></a>
     <a href="downloads.html" class="dock-item"><span class="dock-ico">⬇️</span><span data-i18n="dockDl">الألعاب</span></a>
     <a href="media.html" class="dock-item"><span class="dock-ico">🎬</span><span data-i18n="dockMedia">الميديا</span></a>
     <a href="setups.html" class="dock-item"><span class="dock-ico">🖥️</span><span data-i18n="dockSetups">التجميعات</span></a>
     <a href="tools.html" class="dock-item"><span class="dock-ico">🌐</span><span data-i18n="dockTools">المواقع</span></a>
     <a href="live.html" class="dock-item"><span class="dock-ico">🔴</span><span data-i18n="dockLive">اللايفات</span></a>
   </nav>
+
+  <!-- Floating Persistent YouTube-Style Mini Quran Bar (appears when scrolled while reciting) -->
+  <div id="qtMiniFloat" class="qt-mini-float" hidden role="region" aria-label="المشغل المصغّر للقرآن">
+    <img id="qtMiniThumb" src="assets/audio/thumb_makkah.webp" alt="" width="44" height="26" />
+    <div class="qt-mini-info">
+      <strong id="qtMiniTitle">﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَى﴾</strong>
+      <span id="qtMiniReciter">تلاوات مختارة خاشعة</span>
+    </div>
+    <button type="button" id="qtMiniPlayBtn" class="qt-mini-btn" data-quran-ctrl="1" aria-label="تشغيل / إيقاف">⏸</button>
+    <button type="button" id="qtMiniNextBtn" class="qt-mini-btn" data-quran-ctrl="1" aria-label="التالي">⏭</button>
+    <a href="quran.html" class="qt-mini-btn" title="مجلة القرآن الكاملة" aria-label="مجلة القرآن">🕌</a>
+    <button type="button" id="qtMiniCloseBtn" class="qt-mini-btn is-close" data-quran-ctrl="1" title="إخفاء" aria-label="إغلاق">✕</button>
+  </div>
 
   <button id="backTop" class="back-top" type="button" aria-label="العودة للأعلى">↑</button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1152,6 +1406,9 @@
   <script src="pro-community.js" defer></script>
   <script src="live-discord.js" defer></script>
   <script src="pro-toolbox.js" defer></script>
+  <script src="quran-data.js" defer></script>
+  <script src="quran-engine.js" defer></script>
+  <script src="quran-magazine.js" defer></script>
   <script src="app.js" defer></script>
   <script src="extras.js" defer></script>
   <script src="i18n-extra.js" defer></script>

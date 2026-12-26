@@ -2,32 +2,74 @@
 (function () {
   const DEFAULT_SETUPS = [
     {
+      id: "ref_starter", ref: true, plat: "pc", img: "assets/tools/sec-learn.webp",
+      owner: "🟢 تجميعة البداية الاقتصادية (~420$)", ownerEn: "🟢 Starter Esports PC (~$420)",
+      cpu: "Ryzen 5 5600G / i3-12100F", gpu: "GTX 1650 / RX 580 • 16GB DDR4",
+      monitor: "1080p 120Hz • NVMe 512GB", monitorEn: "1080p 120Hz • 512GB NVMe",
+      note: "Valorant, CS2, LoL, GTA V & Chained Together بسلاسة تامة!", noteEn: "Smooth Valorant, CS2, LoL, GTA V & Chained Together!", likes: 0
+    },
+    {
       id: "ref_budget", ref: true, plat: "pc", img: "assets/setups/budget.webp",
-      owner: "💡 تجميعة اقتصادية (~600$)", ownerEn: "💡 Budget Esports Build (~$600)",
-      cpu: "Ryzen 5 5500 / i3-12100F", gpu: "RX 6600 8GB • 16GB DDR4",
-      monitor: "1080p 144Hz-165Hz • NVMe 512GB", monitorEn: "1080p 144Hz-165Hz • 512GB NVMe",
-      note: "Valorant 240+ FPS • CS2 180+ FPS • Fortnite 160+ FPS", noteEn: "Valorant 240+ FPS • CS2 180+ FPS • Fortnite 160+ FPS", likes: 0
+      owner: "💡 تجميعة الفئة الاقتصادية القوية (~620$)", ownerEn: "💡 Budget Esports Build (~$620)",
+      cpu: "Ryzen 5 5500 / i5-12400F", gpu: "RX 6600 8GB / RTX 3060 • 16GB DDR4",
+      monitor: "1080p 165Hz • NVMe 512GB", monitorEn: "1080p 165Hz • 512GB NVMe",
+      note: "Valorant 260+ FPS • CS2 200+ FPS • Forza Horizon Ultra!", noteEn: "Valorant 260+ FPS • CS2 200+ FPS • Forza Horizon Ultra!", likes: 0
     },
     {
       id: "ref_mid", ref: true, plat: "pc", img: "assets/setups/mid.webp",
-      owner: "🔥 تجميعة متوسطة ممتازة (~1,100$)", ownerEn: "🔥 Mid-Range Sweet Spot (~$1,100)",
-      cpu: "Ryzen 5 7600 / i5-13400F", gpu: "RTX 4060 / RX 7700 XT • 32GB DDR5",
+      owner: "🔥 تجميعة متوسطة متوازنة (~1,100$)", ownerEn: "🔥 Mid-Range Sweet Spot (~$1,100)",
+      cpu: "Ryzen 5 7600 / i5-13400F", gpu: "RTX 4060 Ti / RX 7700 XT • 32GB DDR5",
       monitor: "1080p/1440p 180Hz • NVMe 1TB", monitorEn: "1080p/1440p 180Hz • 1TB NVMe",
-      note: "ممتازة لكل الألعاب والبث المباشر على Kick بجودة FHD!", noteEn: "Great for all AAA games & FHD Kick streaming!", likes: 0
+      note: "ممتازة لكل الألعاب الثقيلة والبث المباشر على Kick بجودة FHD!", noteEn: "Crushes heavy AAA games & crisp FHD Kick streaming!", likes: 0
+    },
+    {
+      id: "ref_stream", ref: true, plat: "pc", img: "assets/tools/sec-stream.webp",
+      owner: "🎥 سيت أب البثوث والمونتاج (~1,550$)", ownerEn: "🎥 Streamer & Creator Rig (~$1,550)",
+      cpu: "Ryzen 7 7700X / i5-14600K", gpu: "RTX 4070 Super 12GB • 32GB DDR5",
+      monitor: "Dual 1440p 240Hz + Stream Deck + Mic", monitorEn: "Dual 1440p 240Hz + Stream Deck + XLR",
+      note: "Kick + TikTok Live معاً بفضل NVENC + مونتاج 4K فوري!", noteEn: "Dual Kick + TikTok NVENC live streams & fast 4K editing!", likes: 0
+    },
+    {
+      id: "ref_esports_real", ref: true, plat: "pc", img: "assets/real/esports_arena.webp",
+      owner: "📸 تجميعة بطولات الإيسبورتس الواقعية (~1,900$)", ownerEn: "📸 Pro Esports Stage Rig (~$1,900)",
+      cpu: "Ryzen 7 7800X3D", gpu: "RTX 4070 Ti Super • 32GB 6000MHz",
+      monitor: "240Hz-360Hz BenQ ZOWIE • Wooting 60HE", monitorEn: "240Hz-360Hz BenQ ZOWIE • Wooting 60HE",
+      note: "أعلى فريمات ثابتة للمنافسات الرسمية (Valorant / CS2 / Fortnite)", noteEn: "Zero-stutter LAN tournament FPS for Valorant, CS2 & Fortnite", likes: 0
     },
     {
       id: "ref_pro", ref: true, plat: "pc", img: "assets/setups/pro.webp",
-      owner: "👑 تجميعة وحش ستريم وإيسبورتس (~2,000$+)", ownerEn: "👑 Flagship Pro Esports & Stream (~$2,000+)",
-      cpu: "Ryzen 7 7800X3D", gpu: "RTX 4070 Ti Super / 4080 • 32GB DDR5",
-      monitor: "240Hz-360Hz OLED / IPS • Mic XLR", monitorEn: "240Hz-360Hz OLED / IPS • XLR Mic",
-      note: "بث 1080p60 + ألعاب ثقيلة + مونتاج بدون أي دروب!", noteEn: "1080p60 streaming + heavy titles + editing with zero drops!", likes: 0
+      owner: "👑 تجميعة الوحش 4K OLED (~2,500$+)", ownerEn: "👑 Flagship 4K OLED Battlestation (~$2,500+)",
+      cpu: "Ryzen 7 9800X3D / i9-14900K", gpu: "RTX 4080 Super / RTX 4090 • 64GB DDR5",
+      monitor: "240Hz-360Hz QD-OLED • SM7B Mic", monitorEn: "240Hz-360Hz QD-OLED • SM7B Mic",
+      note: "أقوى إعداد 4K Ray Tracing + بث احترافي + ذكاء اصطناعي بدون حدود!", noteEn: "Maxed 4K Ray Tracing + zero-drop streaming & local AI power!", likes: 0
+    },
+    {
+      id: "ref_laptop", ref: true, plat: "laptop", img: "assets/tools/sec-gaming.webp",
+      owner: "💻 لابتوب قيمنق متنقل RTX 4060", ownerEn: "💻 Portable RTX 4060 Gaming Laptop",
+      cpu: "Ryzen 7 7840HS / Core i7-13700H", gpu: "RTX 4060 8GB (140W) • 16GB DDR5",
+      monitor: "16\" 165Hz IPS + مبرد احترافي + ماوس لاسلكي", monitorEn: "16\" 165Hz IPS + Cooling Pad + Wireless Mouse",
+      note: "مثالي للدراسة والجامعة واللعب بأعلى أداء في أي مكان!", noteEn: "Ideal balance for university, coding & high-FPS gaming anywhere!", likes: 0
     },
     {
       id: "ref_mobile", ref: true, plat: "mobile", img: "assets/setups/mobile.webp",
-      owner: "📱 سيت أب موبايل برو", ownerEn: "📱 Pro Mobile Gaming Setup",
-      cpu: "Snapdragon 8 Gen 2 / Dimensity 8300+", gpu: "8-12GB RAM • 120Hz AMOLED",
-      monitor: "مبرد هاتف + Triggers + سماعة IEM", monitorEn: "Phone Cooler + Triggers + IEM Earphones",
-      note: "PUBG 90/120 FPS • Blood Strike & CODM ثابت!", noteEn: "Steady 90/120 FPS in PUBG, Blood Strike & CODM!", likes: 0
+      owner: "📱 سيت أب موبايل برو (120 FPS)", ownerEn: "📱 Pro Mobile Gaming Setup (120 FPS)",
+      cpu: "Snapdragon 8 Gen 3 / Gen 2", gpu: "12GB LPDDR5X • 120Hz–144Hz AMOLED",
+      monitor: "مبرد هوائي + أصابع تحكم + سماعة IEM", monitorEn: "Phone Cooler + Finger Sleeves + IEM Earphones",
+      note: "PUBG 120 FPS • Blood Strike • CODM • CarX Street بلا حرارة!", noteEn: "Zero thermal throttling in PUBG 120 FPS, Blood Strike & CODM!", likes: 0
+    },
+    {
+      id: "ref_simracing", ref: true, plat: "pc", img: "assets/real/porsche_gt3.webp",
+      owner: "🏎️ تجميعة السباقات والدرفت (Sim Racing)", ownerEn: "🏎️ Pro Sim Racing & Drift Rig",
+      cpu: "Ryzen 5 7600X / i5-13600KF", gpu: "RTX 4070 • 32GB RAM • NVMe 2TB",
+      monitor: "Ultrawide 34\" 165Hz + عجلة Moza R5 / G29", monitorEn: "34\" Ultrawide 165Hz + Direct-Drive Wheel",
+      note: "مصمّمة خصيصاً لـ Assetto Corsa, Forza, CarX, BeamNG و F1 24!", noteEn: "Built for Assetto Corsa, Forza, CarX Drift Online, BeamNG & F1 24!", likes: 0
+    },
+    {
+      id: "ref_console", ref: true, plat: "console", img: "assets/gallery/wp_cyberpunk_sky.webp",
+      owner: "🎮 سيت أب PS5 / Xbox 120Hz للسهرات", ownerEn: "🎮 PS5 / Xbox 120Hz Lounge Setup",
+      cpu: "PlayStation 5 / Xbox Series X", gpu: "4K HDR • HDMI 2.1 • VRR",
+      monitor: "شاشة 120Hz-144Hz 27\"-32\" + سماعة ديسكورد", monitorEn: "27\"–32\" HDMI 2.1 144Hz + Discord Voice",
+      note: "شبك مباشر مع فويس ديسكورد من الجهاز ولعب Crossplay مع أصحاب الـ PC!", noteEn: "Native Discord voice chat on PS5/Xbox & seamless PC Crossplay!", likes: 0
     },
   ];
 
@@ -46,13 +88,17 @@
     { ico: "👀", tAr: "قاعدة 20-20-20 لصحة عينيك", dAr: "كل 20 دقيقة انظر لشيء بعيد لـ 20 ثانية — تحميك من الصداع وتخلي تركيزك أعلى في الرانك!", tEn: "20-20-20 Eye Care Rule", dEn: "Every 20 minutes look 20ft away for 20s to prevent fatigue & stay sharp." },
     { ico: "🔑", tAr: "احفظ أكواد استرجاع ديسكورد", dAr: "فعّل المصادقة الثنائية (2FA) واحفظ Backup Codes بعيداً حتى ما تخسر حسابك أبداً.", tEn: "Save Discord Backup Codes", dEn: "Enable 2FA and store recovery codes offline so you never lose your account." },
     { ico: "🖱️", tAr: "أطفئ Mouse Acceleration", dAr: "من إعدادات الماوس في Windows أطفئ Enhance pointer precision باش يتحسّن ذاكرة عضلات الأيم!", tEn: "Disable Mouse Acceleration", dEn: "Turn off 'Enhance pointer precision' in Windows for consistent muscle memory." },
+    { ico: "⚡", tAr: "خطة الطاقة High Performance", dAr: "اختر High Performance في Power Options لتجنب هبوط تردد المعالج فجأة وسط الفايت.", tEn: "High Performance Power Plan", dEn: "Keep Windows on High/Ultimate Performance so CPU clocks stay steady mid-fight." },
+    { ico: "🧹", tAr: "فحص المهام قبل البث أو البطولة", dAr: "أغلق تبويبات المتصفح الثقيلة وتحديثات Steam/Windows الخلفية لتثبيت الـ FPS والبينغ.", tEn: "Pre-Match Clean Checklist", dEn: "Pause background Steam downloads and heavy browser tabs before ranked or streaming." },
+    { ico: "🌡️", tAr: "تدفق الهواء في الكيسة (Airflow)", dAr: "مراوح أمامية تُدخل الهواء البارد + خلفية/علوية تُخرج الساخن تعطي فرقاً حتى 10°C!", tEn: "Balanced Case Airflow", dEn: "Front intake fans + rear/top exhaust drop GPU/CPU temps by up to 10°C." },
+    { ico: "🔊", tAr: "معدل المايك في ديسكورد (Krisp)", dAr: "فعّل إلغاء الضوضاء Krisp واستخدم Push-to-Talk أو حساسية دقيقة في الرومات المزدحمة.", tEn: "Crisp Discord Mic Tuning", dEn: "Enable Krisp noise suppression and proper input sensitivity so teammates hear clearly." },
   ];
 
   const I18N = {
     ar: {
       pageTitle: "التجميعات، السيت أب ونصائح المحترفين — ECLIPSE EC 🌑",
       navHome: "🏠 الرئيسية", navDl: "⬇️ التحميلات", navMedia: "🎬 الميديا", navLive: "🔴 اللايفات", navSetups: "🖥️ التجميعات", navTools: "🌐 المواقع", navJoin: "دخول الديسكورد",
-      navToolsPage: "🌐 مكتبة المواقع والأدوات (15)", navToolsSub: "5 أقسام: أمان، AI، تعلّم، بثوث وإضافات كروم",
+      navToolsPage: "🌐 مكتبة المواقع والأدوات (36)", navToolsSub: "6 أقسام: أمان، AI، تعلّم، بثوث، قيمنق وإضافات",
       dockHome: "الرئيسية", dockDl: "الألعاب", dockMedia: "الميديا", dockSetups: "التجميعات", dockTools: "المواقع", dockLive: "اللايفات",
       heroTag: "🖥️ PC Builds • Mobile Setups • Pro Tips", heroTitle: "ركن التجميعات ونصائح المحترفين",
       heroSub: "شارك مواصفات جهازك أو سيت أب الموبايل مع السكواد، انسخ بطاقتك الجاهزة لديسكورد، واحسب التوافق وإعدادات OBS ورفع الـ FPS!",
@@ -68,7 +114,7 @@
     en: {
       pageTitle: "PC Builds, Setups & Pro Tips — ECLIPSE EC 🌑",
       navHome: "🏠 Home", navDl: "⬇️ Downloads", navMedia: "🎬 Media", navLive: "🔴 Live", navSetups: "🖥️ Setups", navTools: "🌐 Websites", navJoin: "Join Discord",
-      navToolsPage: "🌐 Pro Websites & Tools (15)", navToolsSub: "5 sections: Security, AI, Learning, Streaming & Exts",
+      navToolsPage: "🌐 Pro Websites & Tools (36)", navToolsSub: "6 sections: Security, AI, Learning, Stream, Gaming & Exts",
       dockHome: "Home", dockDl: "Games", dockMedia: "Media", dockSetups: "Setups", dockTools: "Websites", dockLive: "Live",
       heroTag: "🖥️ PC Builds • Mobile Setups • Pro Tips", heroTitle: "Builds, Setups & Pro Tips Hub",
       heroSub: "Share your PC or mobile setup, copy a clean formatted card for Discord, check CPU/GPU balance & boost your FPS!",
